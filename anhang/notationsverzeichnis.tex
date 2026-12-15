@@ -2,13 +2,13 @@
 \addcontentsline{toc}{chapter}{Notation}
 \markboth{Notation}{Notation}
 
-\begin{center}
-\small\singlespacing
+{\small\singlespacing
 \renewcommand{\arraystretch}{1.0}
-\begin{tabular}{@{}>{$}l<{$}p{0.62\linewidth}@{}}
+\begin{longtable}{@{}>{$}l<{$}p{0.62\linewidth}@{}}
 \toprule
 \text{Symbol} & Bedeutung \\
 \midrule
+\endhead
 \vec{a},\ a=\abs{\vec a} & Vektor und sein Betrag \\
 \uv{a} = \vec a/a & Einheitsvektor in Richtung von $\vec a$ \\
 \uv{x},\uv{y},\uv{z} & kartesische Einheitsvektoren (in 2D zeigt $\uv y$ nach oben) \\
@@ -53,6 +53,15 @@ V_\tx{eff} & effektives Potential \\
 \omega_0,\ \omega & Eigenkreisfrequenz, Kreisfrequenz der gedämpften Schwingung \\
 \delta,\ b & Abklingkonstante $\delta = b/2m$, Reibungskoeffizient \\
 Q & Gütefaktor \\
+\midrule
+p,\ V,\ T & Druck, Volumen, absolute Temperatur (Kap.~7) \\
+N,\ \nu & Teilchenzahl, Stoffmenge \\
+k_\tx B,\ R,\ N_\tx A & Boltzmann-Konstante, Gaskonstante $R = N_\tx Ak_\tx B$, Avogadro-Konstante \\
+U,\ Q,\ W & innere Energie, zugeführte Wärme, am System verrichtete Arbeit (Kap.~7) \\
+C,\ C_{V,\tx{mol}},\ C_{p,\tx{mol}} & Wärmekapazität, molare Wärmekapazitäten bei konstantem Volumen bzw.\ Druck \\
+f,\ \kappa & Zahl der Freiheitsgrade, Adiabatenkoeffizient $\kappa = C_p/C_V$ \\
+T_\tx h,\ T_\tx k & Temperaturen des heissen und des kalten Reservoirs \\
+\eta,\ \varepsilon & Wirkungsgrad, Leistungszahl (Kap.~7) \\
+S,\ \Omega & Entropie, Multiplizität \\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{longtable}}

@@ -1864,21 +1864,30 @@ Je nach Vorzeichen des Radikanden gibt es drei Fälle:
 \begin{enumerate}
   \item $(a_1/2)^2>a_0$: zwei reelle, verschiedene Nullstellen,
         $y_\tx h = A\,e^{\lambda_1t} + B\,e^{\lambda_2t}$.
-  \item $(a_1/2)^2 = a_0$: eine doppelte Nullstelle $\lambda = -a_1/2$; die
-        zweite Lösung ist $t\,e^{\lambda t}$, also
+  \item $(a_1/2)^2 = a_0$: eine doppelte Nullstelle $\lambda = -a_1/2$. Der
+        Exponentialansatz liefert nur \emph{eine} Lösung $e^{\lambda t}$; für
+        die allgemeine Lösung einer DGL zweiter Ordnung braucht es aber zwei
+        linear unabhängige. Die zweite ist $t\,e^{\lambda t}$, also
         $y_\tx h = (A + Bt)\,e^{\lambda t}$.
 
-        \emph{Prüfung:} Mit $y = t\,e^{\lambda t}$ ist
+        \emph{Herleitung durch Variation der Konstanten}
+        (\cref{sec:variation-konstanten}): Man ersetzt die Konstante in
+        $C\,e^{\lambda t}$ durch eine Funktion, $y = c(t)\,e^{\lambda t}$.
+        Mit der Produktregel ist
         \begin{equation*}
-          \dot y = (1+\lambda t)\,e^{\lambda t},\qquad
-          \ddot y = (2\lambda + \lambda^2t)\,e^{\lambda t} ;
+          \dot y = (\dot c + \lambda c)\,e^{\lambda t},\qquad
+          \ddot y = (\ddot c + 2\lambda\dot c + \lambda^2c)\,e^{\lambda t} .
         \end{equation*}
-        eingesetzt ergibt sich
+        Eingesetzt in die homogene DGL und durch $e^{\lambda t}$ geteilt,
+        ergibt sich, nach Ableitungen von $c$ geordnet,
         \begin{equation*}
-          \bigl[t(\lambda^2 + a_1\lambda + a_0) + (2\lambda + a_1)\bigr]
-          e^{\lambda t} = 0 ,
+          \ddot c + (2\lambda + a_1)\,\dot c
+          + (\lambda^2 + a_1\lambda + a_0)\,c = 0 .
         \end{equation*}
-        da beide Klammern für die doppelte Nullstelle verschwinden.
+        Die letzte Klammer verschwindet, weil $\lambda$ Nullstelle ist, die
+        mittlere, weil $\lambda = -a_1/2$ \emph{doppelte} Nullstelle ist.
+        Es bleibt $\ddot c = 0$, also $c(t) = A + Bt$ und
+        $y = (A + Bt)\,e^{\lambda t}$.
   \item $(a_1/2)^2<a_0$: zwei komplex konjugierte Nullstellen
         $\lambda_{1,2} = \alpha\pm i\beta$, und
         \begin{equation*}
@@ -1997,15 +2006,150 @@ schwingt.}
 \label{fig:pendel-angetrieben}
 \end{figure}
 
-Bewährtes Vorgehen für physikalische Probleme (vgl.\ \cref{bem:rezept-dgl}):
+\subsection{Vom physikalischen Problem zur Lösung}
+\label{sec:dgl-vorgehen}
+
+Physikalisch ist eine DGL die Beschreibung eines Vorgangs durch eine gesuchte
+Funktion und ihre Ableitungen; in der Mechanik ist die gesuchte Funktion meist
+eine Ortskoordinate in Abhängigkeit von der Zeit ($x(t)$, $\varphi(t)$), ihre
+Ableitungen sind Geschwindigkeit und Beschleunigung. Bei allen Problemen
+der Vorlesung geht man in vier Schritten vor (vgl.\ \cref{bem:rezept-dgl}):
 \begin{enumerate}
-  \item Kräfte ansetzen und die Bewegungsgleichung aufstellen.
-  \item Falls nötig linearisieren (Taylorentwicklung, \cref{sec:taylor}).
-  \item Homogene Lösung mit dem Exponentialansatz, partikuläre Lösung mit einem
-        Ansatz vom Typ der rechten Seite bestimmen.
-  \item Die Konstanten aus den Anfangsbedingungen bestimmen und das Resultat
-        interpretieren.
+  \item \emph{DGL aufstellen}, in der Mechanik meist mit dem Kräfteansatz.
+  \item \emph{Allgemeine Lösung} bestimmen: Lösungsansatz wählen,
+        Ableitungen bilden, einsetzen, freie Parameter bestimmen. Falls
+        nötig vorher linearisieren (Taylorentwicklung, \cref{sec:taylor}).
+  \item \emph{Spezielle Lösung}: Die freien Konstanten aus den
+        Anfangsbedingungen bestimmen.
+  \item \emph{Frage beantworten} und das Ergebnis physikalisch deuten.
 \end{enumerate}
+Nach Schritt~2 kann man zwei Wege gehen: entweder das Verhalten des Systems
+allgemein untersuchen (unter welchen Bedingungen verhält es sich wie, welche
+Anfangsbedingungen führen zu einer gewünschten Bewegung), wie es in
+\cref{kap:schwingungen} für den harmonischen Oszillator geschieht, oder ein
+konkretes Problem lösen. Das folgende Beispiel zeigt den zweiten Weg an der
+einfachsten Bewegungsgleichung.
+
+\begin{beispiel}[Fallender Ball]\label{bsp:dgl-fall}
+Ein Ball ruht in der Höhe $h$ über dem Boden und wird losgelassen. Nach
+welcher Zeit trifft er auf den Boden ($x = 0$), wenn man die Reibung
+vernachlässigt?
+
+\schritt{1. DGL aufstellen}Die $x$-Achse zeige nach oben. Auf den Ball wirkt
+nur die Gewichtskraft, $\vec F = m\ddot x\,\uv x = -mg\,\uv x$, also
+\begin{equation*}
+  \ddot x = -g .
+\end{equation*}
+Das ist eine lineare, inhomogene DGL zweiter Ordnung (die Störfunktion ist die
+Konstante $-g$). Ihre allgemeine Lösung besteht nach dem Struktursatz aus zwei
+linear unabhängigen Lösungen der homogenen Gleichung $\ddot x = 0$ und einer
+partikulären Lösung.
+
+\schritt{2. Allgemeine Lösung}Die gesuchte Funktion kommt nur als zweite
+Ableitung vor; man kann daher direkt zweimal integrieren
+(\cref{sec:trennung-variablen}):
+\begin{equation*}
+  \dot x(t) = -gt + v_0 ,\qquad
+  x(t) = \underbrace{-\tfrac12gt^2}_{\text{partikulär}}
+       + \underbrace{v_0\,t + x_0}_{\text{homogen}} .
+\end{equation*}
+Die Funktionen $t$ und $1$ sind die beiden linear unabhängigen Lösungen von
+$\ddot x = 0$, mit den freien Konstanten $v_0$ und $x_0$.
+
+\schritt{3. Anfangsbedingungen}Der Ball startet in der Höhe $h$,
+$x(0) = x_0 = h$, und aus der Ruhe, $\dot x(0) = v_0 = 0$. Damit ist
+\begin{equation*}
+  x(t) = h - \tfrac12gt^2 .
+\end{equation*}
+\schritt{4. Frage beantworten}Gesucht ist $t_\tx F$ mit $x(t_\tx F) = 0$:
+\begin{equation*}
+  0 = h - \tfrac12gt_\tx F^2
+  \quad\Longrightarrow\quad
+  t_\tx F = \pm\sqrt{\frac{2h}g} .
+\end{equation*}
+Physikalisch sinnvoll ist nur die positive Lösung,
+$t_\tx F = \sqrt{2h/g}$; die negative gehört zu einer Wurfbahn, die vor dem
+Loslassen vom Boden aus gestartet wäre. \emph{Kontrolle:} $[\sqrt{h/g}] =
+\sqrt{\si{m}/(\si{m/s^2})} = \si{s}$; eine viermal grössere Höhe verdoppelt
+die Fallzeit.
+\end{beispiel}
+
+\paragraph{DGL aufstellen.}
+In der klassischen Mechanik liefert meist das Bewegungsgesetz
+$\vec F = \dd\vec p/\dd t$ die DGL, bei konstanter Masse
+$\vec F = m\ddot{\vec r}$. Dabei sind zwei Fragen zu klären:
+\begin{itemize}
+  \item Welche Kräfte wirken (Gewichtskraft, Reibung, rücktreibende Kräfte),
+        und in welche Richtung?
+  \item Welches Koordinatensystem macht das Problem möglichst einfach, im
+        besten Fall eindimensional?
+\end{itemize}
+Die Oszillatoren aus \cref{kap:schwingungen} zeigen, wie die Gleichung
+schrittweise reicher wird ($x = 0$ in der Ruhelage):
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Fall & Kräfte & Normalform \\
+\midrule
+ungedämpft & $m\ddot x = -Dx$ & $\ddot x + \omega_0^2x = 0$ \\
+gedämpft & $m\ddot x = -Dx - b\dot x$ & $\ddot x + 2\delta\dot x + \omega_0^2x = 0$ \\
+gedämpft, getrieben & $m\ddot x = -Dx - b\dot x + F_0\cos\Omega t$
+  & $\ddot x + 2\delta\dot x + \omega_0^2x = \frac{F_0}m\cos\Omega t$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Die Abkürzungen $\omega_0^2 = D/m$ und $2\delta = b/m$ sind so gewählt, dass
+die Parameter in der Lösung ihre physikalische Bedeutung direkt zeigen:
+$\omega_0$ ist die Eigenkreisfrequenz, $\delta$ die Abklingkonstante, beide
+in $\si{s^{-1}}$. Kennt man die Lösung der Normalform, so kann man
+$\omega_0 = \sqrt{D/m}$ an jeder neuen Gleichung dieser Gestalt sofort
+ablesen. Eine Phase $\phi_0$ im Antrieb $F_0\cos(\Omega t + \phi_0)$ darf man
+durch Wahl des Zeitnullpunkts ohne Einschränkung null setzen. Mehrere
+gekoppelte Körper führen auf ein System von DGL
+(\cref{sec:gekoppelte-pendel,sec:federkette}).
+
+\paragraph{Lösungsmethoden im Überblick.}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{0.27\textwidth}p{0.4\textwidth}l@{}}
+\toprule
+Methode & geeignet für & Abschnitt \\
+\midrule
+direkte Integration & $y^{(n)} = f(t)$, die Funktion selbst kommt nicht vor
+  & \ref{sec:trennung-variablen} \\
+Trennung der Variablen & $\dv yx = f(x)\,g(y)$ & \ref{sec:trennung-variablen} \\
+Exponentialansatz $e^{\lambda t}$ & homogene lineare DGL mit konstanten
+  Koeffizienten & \ref{sec:lineare-dgl} \\
+Variation der Konstanten & partikuläre Lösung; zweite Lösung bei doppelter
+  Nullstelle & \ref{sec:variation-konstanten} \\
+Ansatz vom Typ der rechten Seite & partikuläre Lösung, wenn die Störfunktion
+  ein Polynom, eine Exponential- oder Winkelfunktion ist & \ref{sec:lineare-dgl} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{beispiel}[Gedämpfter Oszillator mit dem Exponentialansatz]
+\schritt{Ansatz}In $\ddot x + 2\delta\dot x + \omega_0^2x = 0$ setzt man
+$x = e^{\lambda t}$, $\dot x = \lambda e^{\lambda t}$,
+$\ddot x = \lambda^2e^{\lambda t}$ ein und teilt durch $e^{\lambda t}\ne0$:
+\begin{equation*}
+  \lambda^2 + 2\delta\lambda + \omega_0^2 = 0
+  \quad\Longrightarrow\quad
+  \lambda_{1,2} = -\delta\pm\sqrt{\delta^2 - \omega_0^2} .
+\end{equation*}
+\schritt{Fallunterscheidung}
+\begin{itemize}
+  \item $\omega_0 > \delta$: $\lambda_{1,2} = -\delta\pm i\sqrt{\omega_0^2 - \delta^2}$,
+        Schwingfall;
+  \item $\omega_0 < \delta$: zwei reelle negative Nullstellen
+        $-\delta\pm\sqrt{\delta^2 - \omega_0^2}$, Kriechfall;
+  \item $\omega_0 = \delta$: nur $\lambda = -\delta$; die zweite Lösung
+        $t\,e^{-\delta t}$ liefert die Variation der Konstanten (siehe oben),
+        aperiodischer Grenzfall.
+\end{itemize}
+Die Deutung der drei Fälle steht in \cref{sec:gedaempft}.
+\end{beispiel}
 
 \subsection{Beispiel: Fadenpendel}
 \label{sec:dgl-pendel}
@@ -2130,4 +2274,72 @@ wieder zurück; gestrichelt die Einhüllenden
 $\pm\varphi_0\cos\bigl(\tfrac{\omega'-\omega_0}2t\bigr)$ und
 $\pm\varphi_0\sin\bigl(\tfrac{\omega'-\omega_0}2t\bigr)$.}
 \label{fig:schwebung}
+\end{figure}
+
+\subsection{Beispiel: Gekoppelte Federschwinger}
+\label{sec:federkette}
+
+Zwei gleiche Massen $m$ gleiten reibungsfrei zwischen zwei Wänden und sind
+durch drei gleiche Federn (Federkonstante $D$) miteinander und mit den Wänden
+verbunden (\cref{fig:federkette}). In der Ruhelage sind alle Federn entspannt;
+$x_1$ und $x_2$ sind die Auslenkungen der Massen aus der Ruhelage.
+
+\schritt{DGL aufstellen}Die linke Feder ist um $x_1$ gedehnt, die mittlere um
+$x_2 - x_1$, die rechte um $-x_2$. Die Kräfte auf die Massen sind
+\begin{align*}
+  m\ddot x_1 &= -Dx_1 - D\,(x_1 - x_2) , \\
+  m\ddot x_2 &= -Dx_2 - D\,(x_2 - x_1) .
+\end{align*}
+Die mittlere Feder zieht Masse~1 nach rechts, wenn $x_2 > x_1$ ist, und
+Masse~2 mit gleich grosser Kraft nach links (drittes Newtonsches Gesetz).
+Die beiden DGL sind gekoppelt: Jede enthält beide Unbekannten.
+
+\schritt{Entkopplung}Wie bei den gekoppelten Pendeln addieren und subtrahieren
+wir die Gleichungen. Die Summe $\alpha = x_1 + x_2$ und die Differenz
+$\beta = x_1 - x_2$ erfüllen
+\begin{align*}
+  m\ddot\alpha &= -Dx_1 - Dx_2 - D(x_1 - x_2) - D(x_2 - x_1) = -D\,\alpha ,\\
+  m\ddot\beta &= -Dx_1 + Dx_2 - 2D(x_1 - x_2) = -3D\,\beta .
+\end{align*}
+Das sind zwei unabhängige harmonische Oszillatoren mit den
+\emph{Eigenkreisfrequenzen}
+\begin{equation*}
+  \omega_1 = \sqrt{\frac Dm} ,\qquad \omega_2 = \sqrt{\frac{3D}m} .
+\end{equation*}
+\schritt{Deutung}In der ersten Normalmode ($\beta = 0$, also $x_1 = x_2$)
+schwingen die Massen gleichphasig; die mittlere Feder bleibt unverändert, und
+jede Masse spürt nur ihre äussere Feder. In der zweiten ($\alpha = 0$, also
+$x_1 = -x_2$) schwingen sie gegenphasig; die mittlere Feder wird um
+$2\abs{x_1}$ gedehnt, und auf jede Masse wirkt die Rückstellkraft $3D\abs{x_1}$.
+
+\schritt{Kontrolle mit dem Exponentialansatz}Ohne die Kombinationen zu raten,
+setzt man $x_1 = a_1e^{i\omega t}$, $x_2 = a_2e^{i\omega t}$ an. Mit
+$\ddot x_j = -\omega^2x_j$ wird aus den DGL ein lineares Gleichungssystem für
+die Amplituden:
+\begin{equation*}
+  \begin{pmatrix} 2D - m\omega^2 & -D \\ -D & 2D - m\omega^2 \end{pmatrix}
+  \begin{pmatrix} a_1 \\ a_2 \end{pmatrix} = \vec 0 .
+\end{equation*}
+Es hat nur dann eine Lösung $(a_1,a_2)\ne\vec0$, wenn die Determinante
+verschwindet:
+\begin{equation*}
+  (2D - m\omega^2)^2 - D^2 = 0
+  \quad\Longleftrightarrow\quad
+  2D - m\omega^2 = \pm D
+  \quad\Longleftrightarrow\quad
+  m\omega^2 = D\ \text{oder}\ 3D .
+\end{equation*}
+Für $m\omega^2 = D$ liefert die erste Zeile $Da_1 - Da_2 = 0$, also
+$a_1 = a_2$; für $m\omega^2 = 3D$ ist $-Da_1 - Da_2 = 0$, also $a_1 = -a_2$.
+Das sind genau die beiden Normalmoden. Die allgemeine Lösung ist ihre
+Überlagerung mit vier freien Konstanten, die aus $x_1(0)$, $x_2(0)$,
+$\dot x_1(0)$ und $\dot x_2(0)$ folgen.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/federkette}
+\caption{Zwei gleiche Massen, gekoppelt durch drei gleiche Federn zwischen
+zwei Wänden. In der Ruhelage sind alle Federn entspannt; $x_1$ und $x_2$ sind
+die Auslenkungen.}
+\label{fig:federkette}
 \end{figure}

@@ -10,7 +10,7 @@ ETH Zürich · Herbstsemester 2026 · Physik, Mathematik und Interdisziplinäre 
 [![Vorschlag machen](https://img.shields.io/badge/Vorschlag-machen-27AE60?style=for-the-badge&logo=github&logoColor=white)](https://github.com/physik1/Skript/issues/new?template=2-vorschlag.yml)
 [![Diskutieren](https://img.shields.io/badge/Fragen-%26%20Diskussion-8E44AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/physik1/Skript/discussions)
 
-![Stand](https://img.shields.io/badge/Stand-Vorlesung%2026%20(10.12.2026)-555)
+![Stand](https://img.shields.io/badge/Stand-Vorlesung%2027%20(15.12.2026)-555)
 ![Sprache](https://img.shields.io/badge/Sprache-Deutsch%20(CH)-555)
 
 <img src="docs/vorschau.png" alt="Vorschau: Titelseite, Kapitelanfang und zwei Inhaltsseiten" width="100%">
@@ -71,7 +71,7 @@ Was das Skript zum Lernen bietet:
 | Anhang A–D | Mathematische Hilfsmittel (inkl. Mathematik-Crashkurs), Vorlesungsübersicht, Bezeichnungen der Formelsammlung, Lösungen der Verständnisfragen |
 
 Das Skript wird während des Semesters laufend ergänzt. Aktuell sind die
-**Vorlesungen 1 bis 26** eingearbeitet.
+**Vorlesungen 1 bis 27** eingearbeitet.
 
 ## PDF erhalten
 

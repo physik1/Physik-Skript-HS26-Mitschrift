@@ -167,3 +167,100 @@ def ruechardt():
     s.mass(P(-r, y0 + H + 0.25), P(r, y0 + H + 0.25), r"$A$", anker="n",
            hilfslinien=False)
     return s
+
+
+def _reservoir(s, x0, y0, b, h, farbe, label):
+    s.flaeche([P(x0, y0), P(x0 + b, y0), P(x0 + b, y0 + h), P(x0, y0 + h)],
+              farbe=mische(farbe, (1, 1, 1), 0.82), kontur=farbe, lw=0.8,
+              z=1)
+    s.text(P(x0 + b / 2, y0 + h / 2), label, farbe=farbe, z=11)
+
+
+def _maschine(s, m, r, label):
+    s.flaeche(np.array([m + r * P(np.cos(t), np.sin(t))
+                        for t in np.linspace(0, 2 * np.pi, 120)]),
+              farbe=KOERPER_HELL, kontur=KONTUR, lw=0.8, z=2)
+    s.text(m, label, z=11)
+
+
+@abbildung("waermekraftmaschine")
+def waermekraftmaschine():
+    """Energiefluss einer Wärmekraftmaschine (a) und einer Wärmepumpe bzw.
+    eines Kühlschranks (b) zwischen zwei Wärmereservoirs."""
+    s = Skizze("waermekraftmaschine")
+    b, h, r = 3.4, 0.9, 0.8
+    for dx, wkm in ((0.0, True), (6.4, False)):
+        _reservoir(s, dx, 4.0, b, h, KRAFT, r"$T_\mathrm{h}$")
+        _reservoir(s, dx, 0.0, b, h, ORT, r"$T_\mathrm{k}$")
+        m = P(dx + b / 2, 2.45)
+        _maschine(s, m, r, "WKM" if wkm else "WP/KS")
+        oben, unten = P(m[0], 4.0 - 0.08), P(m[0], h + 0.08)
+        if wkm:
+            s.pfeil(oben, m + P(0, r + 0.06), farbe=ENERGIE, lw=1.4)
+            s.pfeil(m - P(0, r + 0.06), unten, farbe=ENERGIE, lw=1.4)
+            s.pfeil(m + P(r + 0.06, 0), m + P(r + 1.15, 0), farbe=TEXT,
+                    lw=1.4)
+            s.text(P(m[0] + 0.2, (oben[1] + m[1] + r) / 2),
+                   r"$Q_\mathrm{zu}$", anker="e", farbe=ENERGIE)
+            s.text(P(m[0] + 0.2, (unten[1] + m[1] - r) / 2),
+                   r"$Q_\mathrm{ab}$", anker="e", farbe=ENERGIE)
+            s.text(m + P(r + 1.25, 0), r"$W$", anker="e")
+            s.text(P(dx + b / 2, -0.45), r"(a) Wärmekraftmaschine",
+                   anker="s")
+        else:
+            s.pfeil(m + P(0, r + 0.06), oben, farbe=ENERGIE, lw=1.4)
+            s.pfeil(unten, m - P(0, r + 0.06), farbe=ENERGIE, lw=1.4)
+            s.pfeil(m + P(r + 1.15, 0), m + P(r + 0.06, 0), farbe=TEXT,
+                    lw=1.4)
+            s.text(P(m[0] + 0.2, (oben[1] + m[1] + r) / 2),
+                   r"$Q_\mathrm{ab}$", anker="e", farbe=ENERGIE)
+            s.text(P(m[0] + 0.2, (unten[1] + m[1] - r) / 2),
+                   r"$Q_\mathrm{zu}$", anker="e", farbe=ENERGIE)
+            s.text(m + P(r + 1.25, 0), r"$W$", anker="e")
+            s.text(P(dx + b / 2, -0.45), r"(b) Wärmepumpe, Kühlschrank",
+                   anker="s")
+    return s
+
+
+def _kasten(s, x0, b, h, wd=0.12):
+    """Thermisch isolierter Behälter (dicke Wand) von x0 bis x0 + b."""
+    aussen = [P(x0 - wd, -wd), P(x0 + b + wd, -wd), P(x0 + b + wd, h + wd),
+              P(x0 - wd, h + wd)]
+    s.flaeche(aussen, farbe=METALL, kontur=METALL_DUNKEL, lw=0.6, z=1)
+    s.flaeche([P(x0, 0), P(x0 + b, 0), P(x0 + b, h), P(x0, h)],
+              farbe=(1, 1, 1), kontur=None, z=1.5)
+
+
+@abbildung("freie-expansion")
+def freie_expansion():
+    """Freie Expansion: (a) Gas im Teilvolumen V_1 eines isolierten
+    Behälters V_0, rechts Vakuum; (b) nach Öffnen der Trennwand füllt das
+    Gas das ganze Volumen."""
+    s = Skizze("freie-expansion")
+    b, h = 4.2, 2.4
+    gas = mische(ORT, (1, 1, 1), 0.86)
+    teilchen = mische(ORT, (1, 1, 1), 0.25)
+    rng = np.random.default_rng(11)
+    for dx, nachher in ((0.0, False), (5.6, True)):
+        _kasten(s, dx, b, h)
+        xb = b if nachher else b / 2
+        s.flaeche([P(dx, 0), P(dx + xb, 0), P(dx + xb, h), P(dx, h)],
+                  farbe=gas, kontur=None, z=1.6)
+        if not nachher:
+            s.flaeche([P(dx + b / 2 - 0.05, 0), P(dx + b / 2 + 0.05, 0),
+                       P(dx + b / 2 + 0.05, h), P(dx + b / 2 - 0.05, h)],
+                      farbe=METALL_DUNKEL, kontur=None, z=3)
+            s.text(P(dx + 3 * b / 4, h / 2), r"Vakuum", farbe=HILF)
+            s.mass(P(dx, -0.8), P(dx + b / 2, -0.8), r"$V_1$", anker="n",
+                   hilfslinien=False)
+        n = 0
+        while n < 26:
+            q = P(rng.uniform(dx + 0.18, dx + xb - 0.18),
+                  rng.uniform(0.18, h - 0.18))
+            n += 1
+            s.punkt(q, farbe=teilchen, r=0.05, z=4)
+        s.mass(P(dx, -1.7), P(dx + b, -1.7), r"$V_0$", anker="n",
+               hilfslinien=False)
+        s.text(P(dx + b / 2, -2.4),
+               r"(b) nachher" if nachher else r"(a) vorher", anker="n")
+    return s

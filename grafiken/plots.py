@@ -628,7 +628,7 @@ def gradient():
             k = 0.62
             ax.annotate("", xy=(xp + k * gx / 2, yp + k * gy / 2),
                         xytext=(xp - k * gx / 2, yp - k * gy / 2),
-                        arrowprops=dict(arrowstyle="-|>", color=ORT, lw=0.8,
+                        arrowprops=dict(arrowstyle="<|-", color=ORT, lw=0.8,
                                         shrinkA=0, shrinkB=0,
                                         mutation_scale=6), zorder=3)
     ax.set_xlim(-3.0, 3.0)
@@ -1118,6 +1118,220 @@ def kreisprozess():
     speichern(fig, "kreisprozess")
 
 
+def zustandsflaeche():
+    """(a) Zustandsfläche p(V, T) = nu R T / V des idealen Gases im
+    (V, T, p)-Raum mit Isothermen und Isochoren und einem Prozess 1-2-3
+    (isotherme Expansion, isochore Abkühlung); (b), (c) seine Projektionen
+    in die pV- und die pT-Ebene."""
+    from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
+    import matplotlib.patheffects as pe
+    halo = [pe.withStroke(linewidth=2.2, foreground="white")]
+    fig = plt.figure(figsize=(15.0 * CM, 6.0 * CM))
+    ax = fig.add_axes([0.0, 0.0, 0.44, 1.0], projection="3d")
+    ax.view_init(elev=22, azim=-58)
+    Vmin, Vmax, Tmin, Tmax = 0.8, 4.0, 0.6, 3.0
+    pmax = 2.6
+
+    def p(V, T):
+        return T / V
+
+    V = np.linspace(Vmin, Vmax, 60)
+    T = np.linspace(Tmin, Tmax, 60)
+    VV, TT = np.meshgrid(V, T)
+    PP = np.minimum(p(VV, TT), pmax)
+    ax.plot_surface(VV, TT, PP, color=mische_hell(ORT, 0.75), alpha=0.55,
+                    lw=0, antialiased=True, shade=False)
+    for Tk in np.linspace(Tmin, Tmax, 7):
+        Vk = np.linspace(max(Vmin, Tk / pmax), Vmax, 80)
+        ax.plot(Vk, np.full_like(Vk, Tk), p(Vk, Tk), color=ORT, lw=0.5)
+    for Vk in np.linspace(Vmin, Vmax, 7):
+        Tk = np.linspace(Tmin, min(Tmax, pmax * Vk), 80)
+        ax.plot(np.full_like(Tk, Vk), Tk, p(Vk, Tk), color=GESCHW, lw=0.5)
+    T1, V1, V2, T3 = 2.4, 1.4, 2.4, 1.4
+    Va = np.linspace(V1, V2, 40)
+    Tb = np.linspace(T1, T3, 40)
+    bahnV = np.concatenate([Va, np.full_like(Tb, V2)])
+    bahnT = np.concatenate([np.full_like(Va, T1), Tb])
+    bahnp = p(bahnV, bahnT)
+    ax.plot(bahnV, bahnT, bahnp, color=KRAFT, lw=1.7, zorder=10)
+    punkte = (((V1, T1), "1"), ((V2, T1), "2"), ((V2, T3), "3"))
+    for (Vx, Tx), lab in punkte:
+        ax.scatter([Vx], [Tx], [p(Vx, Tx)], color="black", s=6,
+                   depthshade=False, zorder=11)
+        ax.text(Vx + 0.12, Tx, p(Vx, Tx) + 0.12, lab, ha="left",
+                va="bottom", fontsize=9, zorder=12, path_effects=halo)
+    ax.set_xlim(0, Vmax)
+    ax.set_ylim(0, Tmax)
+    ax.set_zlim(0, pmax)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_zticks([])
+    ax.set_xlabel(r"$V$", labelpad=-12)
+    ax.set_ylabel(r"$T$", labelpad=-12)
+    ax.set_zlabel(r"$p$", labelpad=-12)
+    for a in (ax.xaxis, ax.yaxis, ax.zaxis):
+        a.pane.set_facecolor((1, 1, 1, 0))
+        a.pane.set_edgecolor(HILF)
+        a._axinfo["grid"]["linewidth"] = 0
+    ax.set_box_aspect((1.25, 1.0, 0.85))
+    fig.text(0.22, 0.0, r"(a) Zustandsfläche", ha="center", va="top")
+    # (b) pV-Projektion
+    b = fig.add_axes([0.52, 0.16, 0.2, 0.7])
+    Vs = np.linspace(0.9, 3.2, 100)
+    for Tk, f in ((T1, 1.0), (T3, 1.0)):
+        b.plot(Vs, Tk / Vs, color=ORT, lw=0.6, ls=DASH_HILF)
+    b.plot(bahnV, bahnp, color=KRAFT, lw=1.4)
+    pfeil_auf_kurve(b, Va, p(Va, T1), 20, KRAFT)
+    pfeil_auf_kurve(b, np.full_like(Tb, V2), p(V2, Tb), 20, KRAFT)
+    for (Vx, Tx), lab in punkte:
+        b.plot([Vx], [p(Vx, Tx)], "o", color="black", ms=2.5)
+        b.annotate(lab, (Vx, p(Vx, Tx)), xytext=(4, 3),
+                   textcoords="offset points", ha="left", va="bottom",
+                   fontsize=9)
+    b.set_xlim(0, 3.4)
+    b.set_ylim(0, 2.3)
+    physikachsen(b, r"$V$", r"$p$")
+    fig.text(0.62, 0.0, r"(b) $pV$-Ebene", ha="center", va="top")
+    # (c) pT-Projektion
+    c = fig.add_axes([0.8, 0.16, 0.2, 0.7])
+    Ts = np.linspace(0, 3.0, 50)
+    for Vk in (V1, V2):
+        c.plot(Ts, Ts / Vk, color=GESCHW, lw=0.6, ls=DASH_HILF)
+    c.plot(bahnT, bahnp, color=KRAFT, lw=1.4)
+    pfeil_auf_kurve(c, np.full_like(Va, T1), p(Va, T1), 20, KRAFT)
+    pfeil_auf_kurve(c, Tb, p(V2, Tb), 20, KRAFT)
+    for (Vx, Tx), lab in punkte:
+        c.plot([Tx], [p(Vx, Tx)], "o", color="black", ms=2.5)
+        c.annotate(lab, (Tx, p(Vx, Tx)), xytext=(5, 0),
+                   textcoords="offset points", ha="left", va="center",
+                   fontsize=9)
+    c.set_xlim(0, 3.0)
+    c.set_ylim(0, 2.3)
+    physikachsen(c, r"$T$", r"$p$")
+    fig.text(0.9, 0.0, r"(c) $pT$-Ebene", ha="center", va="top")
+    speichern(fig, "zustandsflaeche")
+
+
+def _kreis_pfeile(ax, V, p, farbe, idx=(0.5,)):
+    for f in idx:
+        i = int(f * (len(V) - 1))
+        i = min(max(i, 1), len(V) - 2)
+        pfeil_auf_kurve(ax, V, p, i, farbe)
+
+
+def stirling():
+    """Idealisierter Stirling-Prozess im pV-Diagramm: zwei Isothermen und
+    zwei Isochoren, rechtsläufig (Wärmekraftmaschine)."""
+    fig, ax = plt.subplots(figsize=(8.0 * CM, 5.6 * CM))
+    Th, Tk, V1, V2 = 2.2, 1.1, 1.0, 2.4
+    Va = np.linspace(V1, V2, 200)
+    ax.fill(np.concatenate([Va, Va[::-1]]),
+            np.concatenate([Th / Va, Tk / Va[::-1]]), color=ORT, alpha=0.14,
+            lw=0)
+    ax.plot(Va, Th / Va, color=KRAFT, lw=1.3)
+    ax.plot(Va, Tk / Va, color=ORT, lw=1.3)
+    ax.plot([V2, V2], [Tk / V2, Th / V2], color=HILF, lw=1.3)
+    ax.plot([V1, V1], [Tk / V1, Th / V1], color=HILF, lw=1.3)
+    _kreis_pfeile(ax, Va, Th / Va, KRAFT)
+    _kreis_pfeile(ax, Va[::-1], Tk / Va[::-1], ORT)
+    n = 50
+    pfeil_auf_kurve(ax, np.full(n, V2), np.linspace(Th / V2, Tk / V2, n),
+                    25, HILF)
+    pfeil_auf_kurve(ax, np.full(n, V1), np.linspace(Tk / V1, Th / V1, n),
+                    25, HILF)
+    pts = {"1": (V1, Th / V1), "2": (V2, Th / V2), "3": (V2, Tk / V2),
+           "4": (V1, Tk / V1)}
+    off = {"1": (-6, 4, "right", "bottom"), "2": (5, 3, "left", "bottom"),
+           "3": (5, -3, "left", "top"), "4": (-6, -3, "right", "top")}
+    for k, (x, y) in pts.items():
+        ax.plot([x], [y], "o", color="black", ms=3)
+        dx, dy, ha, va = off[k]
+        ax.annotate(k, (x, y), xytext=(dx, dy), textcoords="offset points",
+                    ha=ha, va=va)
+    ax.text(1.75, Th / 1.75 + 0.12, r"$T_\mathrm{h}$", color=KRAFT,
+            ha="left", va="bottom")
+    ax.text(1.75, Tk / 1.75 - 0.12, r"$T_\mathrm{k}$", color=ORT,
+            ha="right", va="top")
+    ax.text(V2 + 0.1, (Th + Tk) / 2 / V2, r"isochor", color=HILF,
+            ha="left", va="center", fontsize=8)
+    ax.text(V1 - 0.1, (Th + Tk) / 2 / V1, r"isochor", color=HILF,
+            ha="right", va="center", fontsize=8)
+    for Vx, lab in ((V1, r"$V_1$"), (V2, r"$V_2$")):
+        hilfslinie(ax, [Vx, Vx], [0, Tk / Vx])
+        ax.text(Vx, -0.07, lab, ha="center", va="top")
+    ax.set_xlim(0, 3.2)
+    ax.set_ylim(0, 2.6)
+    physikachsen(ax, r"$V$", r"$p$")
+    speichern(fig, "stirling")
+
+
+def carnot():
+    """Carnot-Prozess im pV-Diagramm: Isothermen bei T_h und T_k, dazwischen
+    Adiabaten (kappa = 5/3), rechtsläufig."""
+    fig, ax = plt.subplots(figsize=(10.0 * CM, 6.4 * CM))
+    k = 5 / 3
+    Th, Tk = 1.7, 1.0
+    V1, V2 = 0.8, 1.7
+    # Adiabaten: T V^(k-1) = const
+    V4 = V1 * (Th / Tk) ** (1 / (k - 1))
+    V3 = V2 * (Th / Tk) ** (1 / (k - 1))
+    s = 1.0 / V3 * 3.7  # Massstab in V für die Zeichnung
+    V1, V2, V3, V4 = (x * s for x in (V1, V2, V3, V4))
+    c = 1.25 * V1  # p = c T / V
+    def iso(T, Va, Vb):
+        V = np.linspace(Va, Vb, 200)
+        return V, c * T / V
+    def adia(Va, Vb, T0):
+        V = np.linspace(Va, Vb, 200)
+        return V, c * T0 / Va * (Va / V) ** k
+    a12 = iso(Th, V1, V2)
+    a23 = adia(V2, V3, Th)
+    a34 = iso(Tk, V3, V4)
+    a41 = adia(V4, V1, Tk)
+    Vr = np.concatenate([a12[0], a23[0], a34[0], a41[0]])
+    pr = np.concatenate([a12[1], a23[1], a34[1], a41[1]])
+    ax.fill(Vr, pr, color=ORT, alpha=0.14, lw=0)
+    for (V, p), farbe in ((a12, KRAFT), (a23, HILF), (a34, ORT),
+                          (a41, HILF)):
+        ax.plot(V, p, color=farbe, lw=1.3)
+        pfeil_auf_kurve(ax, V, p, 100, farbe)
+    # Verlängerte Isothermen gestrichelt
+    for T, farbe in ((Th, KRAFT), (Tk, ORT)):
+        V = np.linspace(0.55 * V1, 4.0, 200)
+        ax.plot(V, c * T / V, color=farbe, lw=0.6, ls=DASH_HILF, zorder=0.5)
+    pts = {"1": (V1, c * Th / V1), "2": (V2, c * Th / V2),
+           "3": (V3, c * Tk / V3), "4": (V4, c * Tk / V4)}
+    off = {"1": (-5, 3, "right", "bottom"), "2": (5, 4, "left", "bottom"),
+           "3": (5, -2, "left", "top"), "4": (-5, -4, "right", "top")}
+    for kk, (x, y) in pts.items():
+        ax.plot([x], [y], "o", color="black", ms=3)
+        dx, dy, ha, va = off[kk]
+        ax.annotate(kk, (x, y), xytext=(dx, dy), textcoords="offset points",
+                    ha=ha, va=va)
+    Vm = (V1 + V2) / 2
+    ax.annotate(r"$Q_\mathrm{zu}$", xy=(Vm, c * Th / Vm + 0.05),
+                xytext=(Vm + 0.35, c * Th / Vm + 0.75), color=KRAFT,
+                ha="left", va="bottom",
+                arrowprops=dict(arrowstyle="-|>", color=KRAFT, lw=0.8,
+                                mutation_scale=7, shrinkA=1, shrinkB=1))
+    Vm = (V3 + V4) / 2
+    ax.annotate(r"$Q_\mathrm{ab}$", xy=(Vm, c * Tk / Vm - 0.03),
+                xytext=(Vm + 0.5, 0.07), color=ORT, ha="left", va="center",
+                arrowprops=dict(arrowstyle="<|-", color=ORT, lw=0.8,
+                                mutation_scale=7, shrinkA=1, shrinkB=1))
+    ax.text(4.05, c * Th / 4.0, r"$T_\mathrm{h}$", color=KRAFT, ha="left",
+            va="center")
+    ax.text(4.05, c * Tk / 4.0, r"$T_\mathrm{k}$", color=ORT, ha="left",
+            va="center")
+    Vw = 0.5 * (V2 + V4)
+    ax.text(Vw, 0.5 * (c * Th / V2 + c * Tk / V4), r"$W$", color=ORT,
+            ha="center", va="center", fontsize=9)
+    ax.set_xlim(0, 4.4)
+    ax.set_ylim(0, c * Th / V1 * 1.12)
+    physikachsen(ax, r"$V$", r"$p$")
+    speichern(fig, "carnot")
+
+
 def mische_hell(c, f=0.45):
     return tuple(1 - (1 - x) * (1 - f) for x in c)
 
@@ -1152,6 +1366,9 @@ ALLE = {
     "waermekapazitaet-n2": waermekapazitaet_n2,
     "zustandsaenderungen": zustandsaenderungen,
     "kreisprozess": kreisprozess,
+    "zustandsflaeche": zustandsflaeche,
+    "stirling": stirling,
+    "carnot": carnot,
 }
 
 if __name__ == "__main__":

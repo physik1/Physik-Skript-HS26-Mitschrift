@@ -481,3 +481,35 @@ def torus():
            anker="e")
     s.text(o + P(0, -2.3), r"(b) rechteckiger Querschnitt", anker="s")
     return s
+
+
+@abbildung("federkette")
+def federkette():
+    """Zwei gleiche Massen zwischen zwei Wänden, verbunden durch drei
+    gleiche Federn; Auslenkungen x_1, x_2 aus der Ruhelage."""
+    from abb.koerper import klotz
+    s = Skizze("federkette")
+    L, b, h = 9.0, 1.0, 0.8
+    # Wände
+    for x, seite in ((0.0, 1), (L, -1)):
+        s.boden(P(x, -0.1), P(x, h + 0.7), seite=seite)
+    s.boden(P(0, 0), P(L, 0), seite=-1)
+    m1, m2 = 3.0, 6.0
+    for xm in (m1, m2):
+        klotz(s, P(xm, 0), b, h)
+    yf = h / 2
+    s.feder(P(0, yf), P(m1 - b / 2, yf), windungen=7, breite=0.24)
+    s.feder(P(m1 + b / 2, yf), P(m2 - b / 2, yf), windungen=7, breite=0.24)
+    s.feder(P(m2 + b / 2, yf), P(L, yf), windungen=7, breite=0.24)
+    for xm, lab in ((m1, r"$m$"), (m2, r"$m$")):
+        s.text(P(xm, h / 2), lab, z=11)
+    for xf, lab in ((m1 / 2, r"$D$"), ((m1 + m2) / 2, r"$D$"),
+                    ((m2 + L) / 2, r"$D$")):
+        s.text(P(xf, yf + 0.35), lab, anker="n")
+    # Auslenkungen
+    for xm, lab in ((m1, r"$x_1$"), (m2, r"$x_2$")):
+        s.hilfslinie([P(xm, h + 0.1), P(xm, h + 1.05)])
+        s.pfeil(P(xm, h + 0.85), P(xm + 0.75, h + 0.85), farbe=ORT,
+                lw=0.9, klein=True)
+        s.text(P(xm + 0.85, h + 0.85), lab, anker="e", farbe=ORT)
+    return s

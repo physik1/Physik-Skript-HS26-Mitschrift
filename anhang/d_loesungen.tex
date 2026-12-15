@@ -686,3 +686,72 @@ Wärme \enquote{vervielfacht}: Sie treibt nur den Transport von
 $\SI{3}{kJ}$ Wärme vom kalten zum warmen Reservoir an und wird selbst
 zusätzlich als Wärme abgegeben. Die Energiebilanz $\SI{3}{kJ} + \SI{1}{kJ}
 = \SI{4}{kJ}$ ist erfüllt.
+
+\loesung{k7-11}
+Auf den Adiabaten wird keine Wärme ausgetauscht, und weil beide dieselbe
+Temperaturdifferenz $T_\tx h - T_\tx k$ in entgegengesetzter Richtung
+überbrücken, ist $W_{23} = \nu C_{V,\tx{mol}}(T_\tx k - T_\tx h) = -W_{41}$:
+Ihre Arbeiten heben sich über einen Umlauf auf. Die Nettoarbeit
+$W = Q_\tx{zu} - Q_\tx{ab}$ stammt allein aus den Isothermen. Die Adiabaten
+legen nur die Volumina der Eckpunkte fest; $\kappa$ geht in beide
+Poisson-Gleichungen gleich ein, und ihr Quotient ergibt
+$V_2/V_1 = V_3/V_4$ unabhängig von $\kappa$. Dann kürzen sich die
+Logarithmen in $Q_\tx{ab}/Q_\tx{zu} = T_\tx k\ln(V_3/V_4)/\bigl(T_\tx h\ln(V_2/V_1)\bigr)$,
+und es bleibt $T_\tx k/T_\tx h$. Allgemeiner folgt aus dem zweiten
+Hauptsatz, dass alle reversiblen Maschinen zwischen denselben Reservoirs
+denselben Wirkungsgrad haben, gleichgültig, mit welchem Stoff sie arbeiten.
+
+\loesung{k7-12}
+Behauptet ist $\eta = \SI{300}{J}/\SI{1000}{J} = 0.30$. Der
+Carnot-Wirkungsgrad ist $\eta_\tx C = 1 - 300/400 = 0.25$. Da keine Maschine
+$\eta_\tx C$ übertrifft, ist die Behauptung falsch. Entropiebilanz pro Umlauf:
+Das heisse Reservoir verliert $\SI{1000}{J}/\SI{400}{K} = \SI{2.5}{J/K}$, das
+kalte erhält $Q_\tx{ab}/T_\tx k = \SI{700}{J}/\SI{300}{K}\approx\SI{2.33}{J/K}$.
+Die Gesamtentropie nähme um $\SI{0.17}{J/K}$ ab, im Widerspruch zu
+$\Delta S_\tx{isoliert}\ge0$. Höchstens möglich wären $\SI{250}{J}$ Arbeit.
+
+\loesung{k7-13}
+Auf der isochoren Erwärmung $4\to1$ steht das Gas mit dem Reservoir der
+Temperatur $T_\tx h$ in Kontakt, während es selbst die Temperatur $T$ mit
+$T_\tx k\le T<T_\tx h$ hat; ebenso auf $2\to3$ mit dem kalten Reservoir. Das
+Gas mag dabei quasistatisch durch Gleichgewichtszustände laufen, aber die
+Wärme fliesst über eine endliche Temperaturdifferenz zwischen Gas und
+Reservoir, und dieser Wärmeübertrag ist irreversibel: Kehrt man den Umlaufsinn
+um, so fliesst die Wärme nicht zurück vom kälteren Gas ins heissere Reservoir.
+Reversibilität verlangt, dass \emph{System und Umgebung} zurückkehren können;
+der Regenerator stellt das her, indem er die Wärme jeweils bei passender
+Temperatur speichert und zurückgibt. Mit ihm erreicht der Prozess $\eta_\tx C$.
+
+\loesung{k7-14}
+Mit $T_\tx k = \SI{255}{K}$ und $T_\tx h = \SI{295}{K}$ ist
+$\varepsilon_\tx{KS,C} = T_\tx k/(T_\tx h - T_\tx k) = 255/40\approx6.4$: Pro
+Joule Arbeit können höchstens etwa $\SI{6.4}{J}$ Wärme aus dem Innenraum
+entfernt werden. Ist die Rückwand schlecht belüftet, so erwärmt sich die Luft
+dort, und das Kältemittel muss die Wärme bei einer höheren Temperatur
+$T_\tx h$ abgeben. Die Temperaturdifferenz wächst, $\varepsilon$ sinkt, und für
+dieselbe entnommene Wärme braucht es mehr Arbeit.
+
+\loesung{k7-15}
+Die Entropie soll eine extensive Zustandsgrösse sein: Für zwei unabhängige
+Teilsysteme soll $S_{AB} = S_A + S_B$ gelten, wie für Masse, Volumen oder
+innere Energie. Die Multiplizitäten multiplizieren sich aber,
+$\Omega_{AB} = \Omega_A\Omega_B$, weil jeder Mikrozustand von $A$ mit jedem
+von $B$ kombiniert werden kann. Nur der Logarithmus verwandelt ein Produkt in
+eine Summe. $k_\tx B\,\Omega$ wäre nicht additiv und würde zudem exponentiell
+mit $N$ wachsen (für das ideale Gas $\Omega\propto V^N$), während
+$k_\tx B\ln\Omega\propto N$ proportional zur Systemgrösse ist. Die Konstante
+$k_\tx B$ gibt $S$ die Einheit $\si{J/K}$ und macht die statistische Entropie
+mit $\dd S = \delta Q_\tx{rev}/T$ verträglich.
+
+\loesung{k7-16}
+$\Delta S$ hängt als Zustandsgrösse nur vom Anfangs- und Endzustand ab, nicht
+davon, ob und wie viel Wärme auf dem tatsächlichen Weg ausgetauscht wurde. Die
+Gleichung $\dd S = \delta Q/T$ gilt nur für reversible Prozesse; die freie
+Expansion ist irreversibel, deshalb ist $\int\delta Q/T = 0<\Delta S$.
+Man berechnet $\Delta S$ längs eines reversiblen Ersatzwegs zwischen
+denselben Zuständen: Da $\Delta U = 0$ und damit $\Delta T = 0$, ist das die
+isotherme Expansion von $V_1$ auf $V_2$ mit
+$\Delta S = Q_\tx{rev}/T = \nu R\ln(V_2/V_1)$, für eine Verdopplung
+$\nu R\ln2$. Statistisch: Jedes Teilchen hat doppelt so viel Platz, $\Omega$
+wächst um den Faktor $2^N$, und $\Delta S = Nk_\tx B\ln2$.
+
