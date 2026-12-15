@@ -1,0 +1,318 @@
+% ======================================================================
+\chapter{Einführung}
+\label{kap:einfuehrung}
+% ======================================================================
+\kapiteluebersicht
+
+Gegenstand der Vorlesung Physik~I ist die \emph{klassische Mechanik}\index{Mechanik!klassische}: die
+Beschreibung der Bewegung von Körpern und die Frage nach deren Ursachen.
+Den Abschluss bildet eine kurze Einführung in die Thermodynamik.
+Dieses erste Kapitel legt die methodischen Grundlagen, auf die sich alle
+weiteren Kapitel stützen: Was ist ein physikalisches Modell und wann ist es
+gültig? Wie werden Grössen gemessen und angegeben? Und wie lässt sich ein
+Ergebnis prüfen, bevor man es mit einem Experiment vergleicht?
+
+\experiment{Magnetschwebebahn («Mag-lev»); «Welche Bahn ist schneller?»}
+
+% ----------------------------------------------------------------------
+\section{Methoden der Physik}
+\label{sec:methoden}
+% ----------------------------------------------------------------------
+
+Die Physik beschreibt Naturvorgänge quantitativ. Sie verbindet
+\emph{Experiment}\index{Experiment} und \emph{Theorie}\index{Theorie}: Messungen liefern Zahlenwerte
+physikalischer Grössen, Modelle stellen zwischen diesen Grössen
+mathematische Zusammenhänge her, und die Vorhersagen der Modelle werden
+wiederum experimentell geprüft. Ein Modell ist dabei stets eine
+Idealisierung, deren Gültigkeitsbereich anzugeben ist; ein typisches Beispiel
+ist der Massenpunkt in \cref{kap:kinematik}.
+
+Ein Modell vernachlässigt Effekte, deren relative Grösse durch einen kleinen
+dimensionslosen Parameter beschrieben wird. Für die Bahn der Erde um die Sonne
+ist das Verhältnis von Erdradius zu Bahnradius, $r_E/\SI{1}{AE}\approx4\cdot10^{-5}$,
+und die Erde darf als Punkt behandelt werden. Für Ebbe und Flut ist gerade die
+Variation der Gravitation über den Erddurchmesser entscheidend
+(\cref{sec:gezeiten}), und das Punktmodell versagt. Zu jedem Ergebnis gehört
+deshalb die Angabe seiner Voraussetzungen und des Parameters, der klein sein
+muss.
+
+\experiment{Messung einer Projektilgeschwindigkeit.}
+
+% ----------------------------------------------------------------------
+\section{Physikalische Grössen und Einheiten}
+\label{sec:groessen}
+% ----------------------------------------------------------------------
+
+Ein quantitatives Modell setzt voraus, dass die beteiligten Grössen als
+Zahlen angegeben werden können. Eine Zahl allein ist aber nicht
+aussagekräftig: «$1$» kann einen Meter oder einen Kilometer bedeuten. Jede
+Messung ist ein Vergleich mit einer vereinbarten Referenz, der Einheit.
+
+\begin{definition}[Physikalische Grösse]\index{Physikalische Grösse}
+\label{def:groesse}
+Eine \emph{physikalische Grösse}\index{physikalische Grösse} $X$ ist das Produkt aus einem Zahlenwert
+$\{X\}$ und einer Einheit $\einh{X}$:
+\begin{equation}
+  X = \{X\}\cdot\einh{X}.
+\end{equation}
+\end{definition}
+
+\begin{beispiel}
+Ein Abstand $\ell = \SI{1}{m}$ hat den Zahlenwert $1$ und die Einheit
+$\einh{\ell} = \si{m}$; eine Flugzeit $t = \SI{10.1}{ms}$ hat die Einheit
+$\einh{t} = \si{s}$, wobei das Präfix «m» (milli) für den Faktor $10^{-3}$ steht.
+\end{beispiel}
+
+Formeln geben quantitative Zusammenhänge zwischen Grössen an, etwa
+$v = \ell/t$ mit $\einh{v} = \si{m/s}$. Dabei werden Einheiten wie
+algebraische Faktoren behandelt: Sie werden multipliziert, dividiert und
+gekürzt. Grundlage ist das Internationale Einheitensystem (SI) mit den
+Basiseinheiten Meter, Kilogramm, Sekunde, Ampere, Kelvin, Mol und Candela.
+Seit 2019 sind sie über festgelegte Werte von Naturkonstanten definiert, etwa
+die Sekunde über eine Übergangsfrequenz des Cäsiumatoms und der Meter über die
+Lichtgeschwindigkeit; damit ist jede Einheit überall im Labor reproduzierbar.
+
+Der Zahlenwert $\{X\}$ hängt von der gewählten Einheit ab, die Grösse $X$
+selbst nicht: Ersetzt man $\einh X$ durch $k\,\einh X$, so wird
+$\{X\}\to\{X\}/k$, und das Produkt bleibt gleich. Physikalische Gesetze
+müssen deshalb so gebaut sein, dass sie bei jeder Wahl der Einheiten gelten;
+genau das ist der Inhalt der dimensionellen Konsistenz unten. Man rechnet daher
+am besten mit Grössen samt Einheit und setzt Zahlen erst am Schluss ein. So bleiben die Einheiten bis zum Ende
+kontrollierbar, und man sieht an der Formel, wie das Ergebnis von den
+Eingangsgrössen abhängt.
+
+\subsection{Dimensionsanalyse}
+\label{sec:dimension}
+
+Die Wahl der Einheit ist Konvention; dass eine Länge eine Länge ist, ist es
+nicht. Diese Unterscheidung zwischen Einheit und Art einer Grösse liefert ein
+Prüfwerkzeug, das ohne jede Rechnung auskommt.
+
+\begin{definition}[Dimension]\index{Dimension}
+Die \emph{Dimension} einer Grösse gibt an, von welcher Art sie ist,
+unabhängig von der gewählten Einheit. So hat $\ell$ die Dimension einer
+Länge; als Einheit kommen etwa Meter, Meilen oder Lichtjahre in Frage.
+\end{definition}
+
+Jede physikalisch sinnvolle Gleichung muss dimensionell konsistent sein.
+Dies liefert eine einfache, aber wirksame Kontrolle:
+\begin{enumerate}[label=(\roman*)]
+  \item Beide Seiten einer Gleichung haben dieselbe Dimension.
+  \item Alle Summanden haben dieselbe Dimension.
+  \item Argumente transzendenter Funktionen wie $\mathrm{e}^{(\cdot)}$,
+        $\sin(\cdot)$, $\ln(\cdot)$ sind dimensionslos.
+\end{enumerate}
+\schritt{Begründung von (ii)}Die Regel folgt aus der Unabhängigkeit von der
+Einheitenwahl. Ändert man etwa die Längeneinheit um den Faktor $k$, so ändert
+sich der Zahlenwert eines Summanden in Metern um $1/k$, der eines Summanden in
+Sekunden aber nicht. Die Summe der Zahlenwerte hinge dann von der
+Einheitenwahl ab und beschriebe keine physikalische Grösse.
+
+\schritt{Begründung von (iii)}Sie folgt aus (ii), denn etwa
+\begin{equation*}
+  \mathrm e^x = 1 + x + \tfrac12x^2 + \dots
+\end{equation*}
+ist eine Summe von Potenzen von $x$; hätte $x$ eine Einheit, so hätten die
+Summanden verschiedene Einheiten. Deshalb steht in einer Exponentialfunktion immer ein Verhältnis, etwa
+$\mathrm e^{-t/\tau}$ mit einer charakteristischen Zeit $\tau$, und im Sinus
+ein Winkel, etwa $\sin(\omega t)$ mit $\einh{\omega} = \si{1/s}$.
+
+\paragraph{Dimensionsanalyse.}
+Durch Koeffizientenvergleich der Einheiten lassen sich zudem unbekannte
+Einheiten bestimmen. Die Dimensionsanalyse leistet aber noch mehr: Sie
+verrät oft schon die \emph{Form} eines Ergebnisses, bevor man
+irgendetwas rechnet.
+
+Hängt etwa die Schwingungsdauer $T$ eines Fadenpendels nur von der
+Fadenlänge $l$ (\si{m}), der Masse $m$ (\si{kg}) und der
+Fallbeschleunigung $g$ (\si{m/s^2}) ab, so gilt:
+\begin{itemize}
+  \item $\sqrt{l/g}$ ist die einzige Kombination mit der Einheit Sekunde.
+  \item Die Masse kann nicht vorkommen, weil keine andere Grösse die Einheit
+        \si{kg} kompensieren könnte.
+\end{itemize}
+Also muss
+\begin{equation*}
+  T \propto \sqrt{\frac lg}
+\end{equation*}
+gelten; die genaue Rechnung in \cref{sec:pendel} liefert nur noch den
+Zahlenfaktor $2\pi$.
+
+Ein Ergebnis, das diese
+Probe nicht besteht, ist sicher falsch; eines, das sie besteht, ist
+zumindest plausibel.
+
+\begin{beispiel}[Luftwiderstandsbeiwert]
+\label{bsp:cw}
+Die Luftreibungskraft auf einen Körper mit Querschnittsfläche $A$, der sich mit
+der Geschwindigkeit $v$ durch Luft der Dichte $\rho$ bewegt, ist
+(vgl.\ \cref{sec:reibung})
+\begin{equation}
+  F_\tx{Luft} = \tfrac12\, c_w\, \rho\, A\, v^2 .
+\end{equation}
+
+\schritt{Gesucht}Die Einheit des Beiwerts $c_w$.
+
+\schritt{Idee}Beide Seiten der Gleichung müssen dieselbe Einheit haben (Regel~(i)).
+Wir setzen die bekannten Einheiten $\einh{F} = \si{N} = \si{kg.m/s^2}$,
+$\einh{\rho} = \si{kg/m^3}$, $\einh{A} = \si{m^2}$ und $\einh{v} = \si{m/s}$ ein
+(der Faktor $\tfrac12$ ist eine reine Zahl) und kürzen:
+\begin{equation*}
+  \si{\frac{kg.m}{s^2}}
+  = \einh{c_w}\cdot\si{\frac{kg}{m^3}}\cdot\si{m^2}\cdot\si{\frac{m^2}{s^2}}
+  = \einh{c_w}\cdot\si{\frac{kg.m}{s^2}}
+  \quad\Longrightarrow\quad \einh{c_w} = 1 .
+\end{equation*}
+Der Luftwiderstandsbeiwert ist also dimensionslos. Das passt zu seiner Rolle:
+Er enthält nur die \emph{Form} des Körpers, nicht seine Grösse, die bereits
+in $A$ steckt.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/luftwiderstand}
+\caption{Fallschirmspringer in Bauchlage: Die Luftreibungskraft $\vec F_\tx{Luft}$ wirkt der Geschwindigkeit $\vec v$ entgegen und hängt von der Querschnittsfläche $A$ ab, der Projektion des Körpers auf eine Ebene senkrecht zu $\vec v$.}
+\label{fig:luftwiderstand}
+\end{figure}
+
+Eine verwandte Technik ist die \emph{Abschätzung der Grössenordnung}\index{Grössenordnung}: Aus den
+charakteristischen Grössen eines Problems bildet man die einzige Kombination
+mit der richtigen Dimension und erhält so den Wert bis auf einen Faktor der
+Ordnung eins. Für die Fallzeit aus der Höhe $h$ ist das $\sqrt{h/g}$; bei
+$h = \SI{1}{m}$ also etwa \SI{0.3}{s} (exakt $\sqrt{2h/g}\approx\SI{0.45}{s}$).
+Ein Ergebnis, das um Zehnerpotenzen davon abweicht, ist falsch. Die Beispiele
+in diesem Skript enden deshalb mit einer \emph{Kontrolle}: Dimension,
+Vorzeichen, Grenzfälle und Grössenordnung.
+
+\begin{bemerkung}
+Physikalische Grössen sind \emph{immer} mit Einheit anzugeben. Die Verwechslung
+von Einheiten hat wiederholt zu folgenschweren Fehlern geführt; bekannt ist
+der Verlust des \emph{Mars Climate Orbiter}\index{Mars Climate Orbiter} (1999), bei dem zwei Teams
+unterschiedliche Einheitensysteme verwendeten.
+\end{bemerkung}
+
+% ----------------------------------------------------------------------
+\section{Aufbau der klassischen Mechanik}
+\label{sec:aufbau}
+% ----------------------------------------------------------------------
+
+Mit Modell, Grösse und Dimension sind die Werkzeuge bereit. Es bleibt die
+Frage, in welcher Reihenfolge die Mechanik aufgebaut wird. Die Mechanik fragt,
+\emph{wie} und \emph{warum} sich Körper bewegen. Das Skript folgt dabei drei
+Leitgedanken:
+\begin{itemize}
+  \item Die \emph{Kinematik}\index{Kinematik} (\cref{kap:kinematik}) beschreibt Bewegungen:
+        Ort, Geschwindigkeit und Beschleunigung, Würfe und Kreisbewegungen.
+  \item Die \emph{Dynamik}\index{Dynamik} (\cref{kap:dynamik}) nennt mit den Newtonschen
+        Axiomen und den Kraftgesetzen die Ursachen der Bewegung. Die
+        Bewegungsgleichung $\vec F(\vec r,\dot{\vec r},t) = m\ddot{\vec r}$
+        ist eine Differentialgleichung, deren Lösung zusammen mit den
+        Anfangsbedingungen die Bahn festlegt.
+  \item Die \emph{Erhaltungsgrössen}\index{Erhaltungsgrösse} Energie, Impuls und Drehimpuls
+        (\cref{kap:erhaltung}) liefern einfache und weitreichende Einsichten,
+        oft ohne dass die Bewegungsgleichung gelöst werden muss.
+\end{itemize}
+Die Modelle werden schrittweise verfeinert: vom Massenpunkt über Systeme von
+Massenpunkten zu kontinuierlichen Massenverteilungen, zunächst starren
+(\cref{kap:starr}), später deformierbaren Körpern. Darauf bauen die
+Anwendungen auf: Schwingungen (\cref{kap:schwingungen}), Resonanz und Wellen
+sowie die Thermodynamik (\cref{kap:thermo}).
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/aufbau}
+\caption{Aufbau der klassischen Mechanik: Beschreibung, Ursachen und Erhaltungsgrössen (oben) werden auf immer allgemeinere Modelle angewandt (unten).}
+\label{fig:aufbau}
+\end{figure}
+
+Je nach Problem verwendet man verschiedene \emph{Koordinatensysteme}\index{Koordinatensystem}
+(kartesisch, polar, Zylinder- und Kugelkoordinaten) und
+\emph{Bezugssysteme}\index{Bezugssystem} (Inertialsystem, Laborsystem, mitbewegtes,
+beschleunigtes oder Schwerpunktsystem). Eine geschickte Wahl vereinfacht die
+Rechnung oft erheblich.
+
+Der rote Faden lässt sich so zusammenfassen:
+\begin{itemize}
+  \item Die Kinematik stellt die Sprache bereit, in der man Bewegungen
+        überhaupt formulieren kann.
+  \item Die Dynamik sagt, welche Bewegung tatsächlich stattfindet, führt aber
+        auf Differentialgleichungen, die nicht immer lösbar sind.
+  \item Die Erhaltungssätze umgehen dieses Problem oft: Statt den ganzen
+        Verlauf zu berechnen, vergleicht man nur Anfang und Ende.
+\end{itemize}
+
+\paragraph{Zum Arbeiten mit diesem Skript.}
+Die Abschnitte sind nach demselben Muster gebaut:
+\begin{enumerate}
+  \item die physikalische Frage, die eine neue Grösse oder ein neues Gesetz
+        nötig macht;
+  \item Definition oder Satz;
+  \item die Herleitung mit allen Zwischenschritten;
+  \item die Deutung des Ergebnisses, mit Gültigkeitsbereich, Grenzfällen und
+        Querverweisen.
+\end{enumerate}
+Die Beispiele sind in Schritte gegliedert (Gesucht, Modell, Rechnung, \dots)
+und enden mit einer Kontrolle (Dimension, Vorzeichen, Grenzfälle,
+Grössenordnung).
+
+Jedes Kapitel schliesst mit einem \emph{Rückblick}, der die Kernaussagen und
+ihre Zusammenhänge im Fliesstext ordnet, einer \emph{Formelübersicht}, die
+die zentralen Formeln mit ihren Gültigkeitsbedingungen und der Seite ihrer
+Herleitung tabelliert, und \emph{Verständnisfragen} mit Lösungen in \cref{anh:loesungen}.
+
+Zur Vorbereitung auf die Prüfung eignet sich folgendes Vorgehen:
+\begin{enumerate}
+  \item den Rückblick lesen;
+  \item jede Formel der Formelübersicht ohne Vorlage herleiten und ihre Gültigkeitsbedingungen begründen;
+  \item erst bei einer Lücke den entsprechenden Abschnitt nachschlagen.
+\end{enumerate}
+
+% ----------------------------------------------------------------------
+\rueckblick
+
+Physik ist quantitative Beschreibung durch Modelle, und jedes Modell ist
+eine Näherung mit einem Gültigkeitsbereich, der sich meist durch einen
+kleinen dimensionslosen Parameter angeben lässt. Physikalische Grössen sind
+Produkte aus Zahlenwert und Einheit; die Gesetze verknüpfen Grössen, nicht
+Zahlenwerte, und müssen deshalb in jedem Einheitensystem gelten.
+
+Daraus folgt
+die Forderung der dimensionellen Konsistenz, die zugleich das wichtigste
+Kontrollmittel ist und oft die Form eines Ergebnisses bis auf einen
+Zahlenfaktor festlegt, wie beim Fadenpendel $T\propto\sqrt{l/g}$.
+
+Die Mechanik selbst wird in drei Stufen aufgebaut: Beschreibung (Kinematik),
+Ursachen (Dynamik) und Erhaltungssätze, angewandt auf zunehmend allgemeinere
+Modelle. Das nächste Kapitel beginnt mit der ersten Stufe: Wie beschreibt man
+eine Bewegung präzise?
+
+\begin{formeluebersicht}
+\fu{Physikalische Grösse}{Grösse $=$ Zahlenwert $\times$ Einheit, $G = \{G\}\,\einh G$}
+  {Summen und Gleichungen nur zwischen Grössen gleicher Dimension}{def:groesse}
+\fu{Dimensionsanalyse}{Ansatz $X = a^\alpha b^\beta c^\gamma$, Exponentenvergleich der Basiseinheiten}
+  {liefert Potenzgesetze bis auf dimensionslose Faktoren}{sec:dimension}
+\fu{Argumente von Funktionen}{$e^x$, $\sin x$, $\ln x$ nur mit dimensionslosem $x$}
+  {stets; folgt aus der Reihendarstellung}{sec:groessen}
+\fu{Aufbau der Mechanik}{Kinematik $\to$ Dynamik $\to$ Erhaltungsgrössen; Massenpunkt, System, starrer Körper}
+  {klassische Mechanik: $v\ll c$, makroskopische Körper}{sec:aufbau}
+\end{formeluebersicht}
+
+% ----------------------------------------------------------------------
+\verstaendnisfragen
+\begin{fragen}
+\frage{k1-1}{Die Fluchtgeschwindigkeit $v$ von einem Himmelskörper hängt nur von
+  der Gravitationskonstanten $G$ ($\einh G = \si{m^3/(kg.s^2)}$), seiner Masse
+  $M$ und dem Startabstand $r$ von seinem Mittelpunkt ab. Bestimmen Sie die Form
+  von $v(G,M,r)$ mit der Dimensionsanalyse.}
+\frage{k1-2}{Warum muss das Argument einer Exponentialfunktion dimensionslos
+  sein? Folgt daraus, dass in $\sin(\omega t)$ die Grösse $\omega$ die Einheit
+  \si{1/s} hat?}
+\frage{k1-3}{Jemand erhält für einen senkrechten Wurf nach oben
+  $z(t) = v_0t + gt^2$. Die Gleichung ist dimensionell konsistent. Wie erkennt
+  man trotzdem, dass sie falsch ist, und welche Fehler kann die
+  Dimensionsanalyse grundsätzlich nicht aufdecken?}
+\frage{k1-4}{Nennen Sie den kleinen dimensionslosen Parameter, der rechtfertigt,
+  (a) die Erde für ihre Bahn um die Sonne als Massenpunkt zu behandeln und
+  (b) beim Fall eines Steins aus $h = \SI{10}{m}$ Höhe mit konstantem $g$ zu
+  rechnen. Wie gross ist er jeweils?}
+\end{fragen}

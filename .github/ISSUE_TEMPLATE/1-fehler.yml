@@ -1,0 +1,38 @@
+name: Fehler im Skript
+description: Falsche Formel, Rechenfehler, Tippfehler, fehlerhafte Abbildung oder unklarer Verweis
+title: "[Fehler] "
+labels: ["fehler"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke fürs Melden! Je genauer die Stelle angegeben ist, desto schneller ist der Fehler behoben.
+        Seitenzahlen beziehen sich auf die gedruckte Seitenzahl unten rechts im PDF.
+  - type: input
+    id: stand
+    attributes:
+      label: Stand des PDFs
+      description: Steht auf der Titelseite, z. B. «Vorlesung 26 (10. Dezember 2026)».
+      placeholder: Vorlesung 26
+    validations:
+      required: false
+  - type: input
+    id: stelle
+    attributes:
+      label: Stelle
+      description: Seite, Abschnitt, Gleichungs- oder Abbildungsnummer
+      placeholder: "S. 142, Abschnitt 6.3, Gl. (6.41)"
+    validations:
+      required: true
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist falsch?
+      description: Was steht im Skript, und was müsste dort stehen? Formeln gern in LaTeX, z. B. $\omega_0 = \sqrt{D/m}$.
+    validations:
+      required: true
+  - type: textarea
+    id: quelle
+    attributes:
+      label: Begründung oder Quelle (optional)
+      description: z. B. Vorlesungsfolie, Übungsblatt, Lehrbuch, kurze Rechnung

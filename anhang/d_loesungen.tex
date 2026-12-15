@@ -1,0 +1,688 @@
+% ======================================================================
+\chapter{Lösungen der Verständnisfragen}
+\label{anh:loesungen}
+% ======================================================================
+
+Die Lösungen sind ausführlicher als für die Antwort selbst nötig: Sie nennen
+das verwendete Prinzip, führen die Rechnung mit allen Zwischenschritten aus
+und deuten das Ergebnis. Der Verweis hinter jeder Nummer führt zur Frage
+zurück.
+
+% ----------------------------------------------------------------------
+\section{Einführung}
+% ----------------------------------------------------------------------
+
+\loesung{k1-1}
+Ansatz $v = G^\alpha M^\beta r^\gamma$. Einsetzen der Einheiten:
+\begin{equation*}
+  \si{m.s^{-1}} = \bigl(\si{m^3.kg^{-1}.s^{-2}}\bigr)^\alpha\,\si{kg}^\beta\,\si{m}^\gamma
+  = \si{m}^{3\alpha+\gamma}\,\si{kg}^{\beta-\alpha}\,\si{s}^{-2\alpha} .
+\end{equation*}
+Koeffizientenvergleich der Exponenten: Sekunde $-1 = -2\alpha$, also
+$\alpha = \frac12$; Kilogramm $0 = \beta - \alpha$, also $\beta = \frac12$; Meter
+$1 = 3\alpha + \gamma$, also $\gamma = -\frac12$. Damit ist
+$v\propto\sqrt{GM/r}$. Die Lösung ist eindeutig, weil drei Gleichungen für drei
+Exponenten vorliegen. Die Energiebilanz (\cref{sec:potential}) liefert den
+Zahlenfaktor: $v = \sqrt{2GM/r}$. Die Masse des Probekörpers kann nicht
+auftreten, denn keine andere Grösse könnte ihre Einheit kompensieren.
+
+\loesung{k1-2}
+Die Exponentialfunktion ist durch ihre Reihe
+$e^x = 1 + x + \frac{x^2}2 + \dots$ definiert. Hätte $x$ eine Einheit, so
+hätten die Summanden die Einheiten $1$, $\einh x$, $\einh x^2$, \dots, und die
+Summe wäre nicht definiert (Regel~(ii) in \cref{sec:groessen}). Dasselbe gilt
+für $\sin$, $\cos$ und $\ln$. In $\sin(\omega t)$ muss also $\omega t$
+dimensionslos sein, und $\einh\omega = \si{1/s}$. Die Angabe \si{rad/s} ist
+gleichwertig, denn der Radiant ist als Verhältnis zweier Längen
+dimensionslos (\cref{def:bogenmass}); er wird nur geschrieben, um anzuzeigen,
+dass es sich um eine Winkelgeschwindigkeit handelt.
+
+\loesung{k1-3}
+Eine Kontrolle über Ableitungen und Grenzfälle deckt den Fehler auf: Zweimal
+abgeleitet ergibt sich $\ddot z = 2g$. Die Beschleunigung müsste aber $-g$
+sein (nach unten, Betrag $g$). Richtig ist
+$z(t) = v_0t - \frac12gt^2$. Ebenso zeigt der Grenzfall: Nach der falschen
+Formel steigt der Körper für alle $t>0$ immer weiter, ein Umkehrpunkt fehlt.
+Die Dimensionsanalyse prüft nur die Einheiten. Reine Zahlenfaktoren wie
+$\frac12$ oder $2\pi$, Vorzeichen sowie dimensionslose Funktionen eines
+dimensionslosen Arguments (etwa $\sin\alpha$ statt $\cos\alpha$) bleiben
+unentdeckt. Deshalb gehört zu jeder Kontrolle neben der Dimension auch der
+Vergleich mit Grenzfällen und bekannten Spezialfällen.
+
+\loesung{k1-4}
+(a) Der Parameter ist das Verhältnis von Erdradius zu Bahnradius,
+$r_E/\SI{1}{AE} = \SI{6.4e6}{m}/\SI{1.5e11}{m}\approx4\cdot10^{-5}$. Die
+Gravitationskraft der Sonne variiert über die Ausdehnung der Erde relativ um
+etwa $2r_E/\SI{1}{AE}$; für die Bahn spielt das keine Rolle (für die Gezeiten
+dagegen schon, \cref{sec:gezeiten}).
+
+(b) Nach dem Gravitationsgesetz ist $g(h) = GM_E/(r_E + h)^2
+= g_0\,(1 + h/r_E)^{-2}\approx g_0\,(1 - 2h/r_E)$. Der Parameter ist
+$h/r_E = \SI{10}{m}/\SI{6.4e6}{m}\approx1.6\cdot10^{-6}$; die relative Änderung
+von $g$ über die Fallstrecke beträgt $2h/r_E\approx3\cdot10^{-6}$ und ist
+weit kleiner als typische Messunsicherheiten. Bei diesem Fall ist der
+Luftwiderstand der grössere vernachlässigte Effekt.
+
+% ----------------------------------------------------------------------
+\section{Kinematik}
+% ----------------------------------------------------------------------
+
+\loesung{k2-1}
+Ja, beides ist möglich, weil $\vec a$ die Änderung des \emph{Vektors}
+$\vec v$ beschreibt. Bei der gleichförmigen Kreisbewegung ist $\abs{\vec v}$
+konstant, aber $\vec a = -\omega^2R\,\uv r\ne\vec0$
+(\cref{sec:kreis-gleichfoermig}). Im höchsten Punkt eines senkrechten Wurfs ist
+$\vec v = \vec0$ und $\vec a = \vec g$. Allgemein gilt
+\begin{equation*}
+  \dv{}{t}\abs{\vec v}^2 = \dv{}{t}(\vec v\cdot\vec v) = 2\,\vec v\cdot\vec a .
+\end{equation*}
+Der Betrag ist also genau dann konstant, wenn $\vec a\perp\vec v$ zu jeder
+Zeit (oder $\vec a = \vec0$). Die Beschleunigungskomponente längs $\vec v$
+ändert den Betrag, die Komponente senkrecht dazu nur die Richtung.
+
+\loesung{k2-2}
+Die Verschiebung ist null, weil Start- und Endpunkt zusammenfallen; die mittlere
+Geschwindigkeit $\mittel{\vec v} = \Delta\vec r/\Delta t$ ist also der
+Nullvektor. Der mittlere Geschwindigkeitsbetrag ist die Bogenlänge pro Zeit,
+$s/\Delta t = \SI{400}{m}/\SI{50}{s} = \SI{8}{m/s}$. Da die Gerade die kürzeste
+Verbindung zweier Punkte ist, gilt stets $\abs{\Delta\vec r}\le s$ und damit
+$\abs{\mittel{\vec v}}\le s/\Delta t$, mit Gleichheit genau für eine
+geradlinige Bewegung ohne Richtungsumkehr.
+
+\loesung{k2-3}
+Für die Weite $R$ gilt mit $x = v_0\cos\alpha\,t$ und
+$y = y_0 + v_0\sin\alpha\,t - \frac12gt^2$ nach Elimination von $t$ und mit
+$1/\cos^2\alpha = 1 + \tan^2\alpha$ die Landebedingung
+\begin{equation*}
+  F(R,\alpha) = y_0 + R\tan\alpha - \frac{gR^2}{2v_0^2}\,(1 + \tan^2\alpha) = 0 .
+\end{equation*}
+Im Maximum von $R(\alpha)$ ist $\dd R/\dd\alpha = 0$; implizites Ableiten von
+$F(R(\alpha),\alpha) = 0$ ergibt dann $\partial F/\partial\alpha = 0$, also
+\begin{equation*}
+  \frac{R}{\cos^2\alpha} - \frac{gR^2}{v_0^2}\,\frac{\tan\alpha}{\cos^2\alpha} = 0
+  \quad\Longrightarrow\quad
+  \tan\alpha^* = \frac{v_0^2}{gR} .
+\end{equation*}
+Eingesetzt in $F = 0$: $y_0 + \frac{v_0^2}{g} - \frac{gR^2}{2v_0^2}
+- \frac{v_0^2}{2g} = 0$, also $R_\tx{max} = \frac{v_0}{g}\sqrt{v_0^2 + 2gy_0}$ und
+\begin{equation*}
+  \tan\alpha^* = \frac{v_0}{\sqrt{v_0^2 + 2gy_0}} < 1
+  \quad\Longrightarrow\quad \alpha^* < 45^\circ .
+\end{equation*}
+Kontrolle: Für $y_0 = 0$ folgt $\tan\alpha^* = 1$ und $R_\tx{max} = v_0^2/g$.
+Deutung: Bei erhöhtem Abwurf gewinnt der Körper Flugzeit auch ohne steilen
+Winkel; ein grösserer Anteil von $v_0$ kann deshalb in die Horizontale gehen.
+
+\loesung{k2-4}
+Bei konstantem Tempo ist die Beschleunigung rein zentripetal,
+$a = v^2/R$ (\cref{sec:kreis-gleichfoermig}). Halbiert sich $R$, so verdoppelt
+sich $a$. Damit $a$ gleich bleibt, muss $v^2/R$ konstant sein, also
+$v\propto\sqrt R$: Das Tempo ist um den Faktor $1/\sqrt2\approx0.71$ zu
+verringern. Da die Haftreibung die Zentripetalkraft liefert und durch
+$\mu_\tx HF_N$ begrenzt ist, bestimmt diese Beziehung die Grenzgeschwindigkeit
+in einer Kurve.
+
+\loesung{k2-5}
+Mit $\ddot r = 0$ und $\ddot\varphi = 0$ folgt aus \cref{satz:polar-allgemein}
+\begin{equation*}
+  \ddot{\vec r} = -r\omega^2\,\uv r + 2u\omega\,\uv\varphi .
+\end{equation*}
+Die radiale Komponente ist die Zentripetalbeschleunigung des momentanen
+Kreises. Die azimutale Komponente $2u\omega$ hat zwei gleich grosse Ursachen:
+Erstens dreht sich die radiale Geschwindigkeit $u\,\uv r$ mit, und
+$\dv{}{t}(u\,\uv r) = u\omega\,\uv\varphi$. Zweitens wächst die
+Bahngeschwindigkeit $r\omega$ mit $r$, $\dv{}{t}(r\omega) = u\omega$. Die Stange
+muss deshalb eine Kraft $2mu\omega$ senkrecht zu sich auf die Perle ausüben;
+im mitrotierenden System erscheint diese als Corioliskraft
+(\cref{sec:rotierende-bs}).
+
+\loesung{k2-6}
+Komponentenweise ist
+\begin{equation*}
+  \vec\omega\times\vec r = \spv00\omega\times\spv R0h
+  = \spv{0\cdot h - \omega\cdot0}{\omega R - 0\cdot h}{0\cdot0 - 0\cdot R}
+  = \spv0{\omega R}0 .
+\end{equation*}
+Die Geschwindigkeit ist tangential zum Kreis vom Radius $R$ um die $z$-Achse,
+mit Betrag $\omega R$. Die Komponente $h$ von $\vec r$ parallel zur Achse
+liefert keinen Beitrag, weil $\vec\omega\times\vec r_\parallel = \vec0$ für
+$\vec r_\parallel\parallel\vec\omega$. Massgebend ist nur der Abstand
+$r_\perp = \abs{\vec r}\sin\theta$ zur Drehachse, nicht der Abstand zum
+Ursprung: Alle Punkte auf einer Parallelen zur Achse durchlaufen Kreise
+desselben Radius.
+
+% ----------------------------------------------------------------------
+\section{Dynamik von Massenpunkten}
+% ----------------------------------------------------------------------
+
+\loesung{k3-1}
+Die Gewichtskraft ist die Gravitationskraft der Erde auf das Buch. Ihre
+Gegenkraft nach \cref{ax:newton3} ist die Gravitationskraft des Buches auf
+die Erde: Die beiden Kräfte gehören zur selben Wechselwirkung und greifen an
+verschiedenen Körpern an. Die Normalkraft des Tisches greift dagegen am Buch
+selbst an und gehört zur Kontaktwechselwirkung zwischen Buch und Tisch; ihre
+Gegenkraft ist die Kraft, mit der das Buch auf den Tisch drückt. Dass
+Normalkraft und Gewicht gleich gross sind, folgt aus dem \emph{zweiten} Axiom
+mit $\vec a = \vec0$, nicht aus dem dritten. Im beschleunigten Aufzug sind sie
+verschieden, die Paare des dritten Axioms aber weiterhin gleich gross.
+
+\loesung{k3-2}
+Kräfte auf die Person (positive Richtung nach unten): Gewicht $mg$ nach unten,
+Normalkraft $F_N$ der Waage nach oben. Das Bewegungsgesetz lautet
+$mg - F_N = ma$, also $F_N = m(g - a)$. Die Waage misst $F_N$ und zeigt
+$m(g-a)/g$ statt $m$ an. Im freien Fall, $a = g$, ist $F_N = 0$. Für $a>g$
+wäre $F_N<0$; eine Waage kann aber nur drücken, nicht ziehen. Die
+Normalkraft ist eine Zwangskraft (\cref{sec:zwangskraefte}), die nur
+existiert, solange die Zwangsbedingung «Kontakt» besteht. Für $a>g$ löst sich
+die Person von der Waage, und $F_N = 0$; sie fällt mit $g$ und bleibt hinter
+dem Aufzugsboden zurück.
+
+\loesung{k3-3}
+Parallel zur Ebene wirkt die Hangabtriebskraft $mg\sin\alpha$, senkrecht dazu
+die Normalkraft $F_N = mg\cos\alpha$ (Gleichgewicht senkrecht zur Ebene). Der
+Klotz haftet, solange die Haftreibung die Hangabtriebskraft ausgleichen kann,
+$mg\sin\alpha\le\mu_\tx HF_N = \mu_\tx Hmg\cos\alpha$. Er beginnt zu rutschen bei
+\begin{equation*}
+  \tan\alpha_\tx{krit} = \mu_\tx H .
+\end{equation*}
+Die Masse kürzt sich, weil sowohl der Antrieb als auch die maximale Reibung
+proportional zu $mg$ sind: Die Reibung ist proportional zur Normalkraft, und
+diese ist proportional zum Gewicht. Die Messung von $\alpha_\tx{krit}$ ist
+deshalb eine einfache Methode, $\mu_\tx H$ zu bestimmen.
+
+\loesung{k3-4}
+Nach dem Beispiel in \cref{sec:lineare-dgl} ist
+$v(t) = \frac{mg}{b}\bigl(1 - e^{-t/\tau}\bigr)$ mit $\tau = m/b$. Die
+Differenz zur Grenzgeschwindigkeit, $v_\infty - v = v_\infty e^{-t/\tau}$,
+nimmt exponentiell ab und wird für kein endliches $t$ null. Der Grund liegt
+in der Struktur der Gleichung: Die Beschleunigung
+$\dot v = (b/m)(v_\infty - v)$ ist proportional zum verbleibenden Abstand und
+wird mit ihm beliebig klein. Nach $t = \tau$ ist der Abstand auf $1/e$
+gefallen, nach $5\tau$ auf unter \SI{1}{\percent}. Einheit:
+$\einh b = \einh F/\einh v = \si{kg/s}$, also $\einh{m/b} = \si{s}$.
+
+\loesung{k3-5}
+
+\schritt{Inertialsystem}Am Pendelkörper wirken die Gewichtskraft $mg$ nach unten
+und die Fadenkraft $F_S$ unter dem Winkel $\theta$ gegen die Vertikale. Der
+Körper beschleunigt mit dem Zug: horizontal $F_S\sin\theta = mA$, vertikal
+$F_S\cos\theta = mg$. Division ergibt $\tan\theta = A/g$; der Faden steht
+entgegen der Beschleunigungsrichtung schräg.
+
+\schritt{Zugsystem}Der Körper ruht. Zu Gewicht und Fadenkraft kommt die
+Trägheitskraft $-m\vec A$ (\cref{sec:traegheitskraft}); Gleichgewicht verlangt
+dieselben zwei Gleichungen, nur mit $mA$ auf der anderen Seite. Beide
+Beschreibungen liefern $\tan\theta = A/g$, wie es sein muss: Die
+Trägheitskraft ist keine neue Kraft, sondern der Term $m\vec A$ des
+Inertialsystems auf die andere Seite der Gleichung gebracht.
+
+\loesung{k3-6}
+Die ISS und die Astronauten bewegen sich frei im Gravitationsfeld, also mit
+derselben Beschleunigung $\vec g(\vec r)$; die Bahn ist eine Kreisbahn, deren
+Zentripetalbeschleunigung genau diese Fallbeschleunigung ist. Im
+Bezugssystem der Station hebt die Trägheitskraft $-m\vec g$ die Gravitation
+für jeden Körper exakt auf (\cref{sec:schwerelosigkeit}), weil beide
+proportional zur Masse sind. Gewicht im Sinne einer Messung ist die
+Kontaktkraft, die eine Unterlage aufbringen muss; sie ist null, weil Körper
+und Unterlage gleich beschleunigt werden. Nicht die Gravitation fehlt,
+sondern die Relativbeschleunigung.
+
+\loesung{k3-7}
+Für die Gezeiten zählt nicht die Kraft selbst, sondern ihre Änderung über den
+Erddurchmesser. Nach \cref{satz:gezeiten} ist die Gezeitenkraft proportional
+zu $M/r^3$, die Gravitationskraft zu $M/r^2$. Damit ist für die Gravitationskräfte $F$ und die Gezeitenkräfte $\Delta F$
+\begin{align*}
+  \frac{F_\odot}{F_\tx{Mond}} &= \frac{M_\odot}{M_\tx{Mond}}
+  \Bigl(\frac{r_\tx{Mond}}{r_\odot}\Bigr)^2
+  \approx 2.7\cdot10^7\cdot(2.56\cdot10^{-3})^2\approx180, \\
+  \frac{\Delta F_\odot}{\Delta F_\tx{Mond}} &= \frac{M_\odot}{M_\tx{Mond}}
+  \Bigl(\frac{r_\tx{Mond}}{r_\odot}\Bigr)^3
+  \approx 2.7\cdot10^7\cdot(2.56\cdot10^{-3})^3\approx0.46 .
+\end{align*}
+Die zusätzliche Potenz von $r$ entsteht, weil die Gezeitenkraft eine Differenz
+von Kräften an zwei um $2r_E$ entfernten Punkten ist, also die Ableitung
+$\dd F/\dd r\propto M/r^3$ enthält. Die Sonne trägt knapp halb so viel zu den
+Gezeiten bei wie der Mond. Stehen beide auf einer Linie, addieren sich die
+Beiträge (Springflut), stehen sie im rechten Winkel, schwächen sie sich ab
+(Nippflut).
+
+% ----------------------------------------------------------------------
+\section{Erhaltungsgrössen der Mechanik}
+% ----------------------------------------------------------------------
+
+\loesung{k4-1}
+Auf den Körper wirken die Gewichtskraft und die Normalkraft. Die Normalkraft
+steht stets senkrecht zur Bahn, also zu $\vec v$, und verrichtet keine Arbeit,
+$\vec F_N\cdot\dd\vec r = 0$. Die Gewichtskraft ist konservativ; ihre Arbeit
+ist $mgh$, unabhängig vom Weg. Nach dem Arbeitssatz (\cref{satz:arbeitssatz})
+ist $\frac12mv^2 = mgh$, also $v = \sqrt{2gh}$, für jede Bahnform. Die Form
+bestimmt dagegen die \emph{Dauer}: Die Zeit ist $\int\dd s/v(s)$, und
+$v(s)$ hängt davon ab, wie schnell Höhe verloren wird. Der Energiesatz
+verknüpft Zustände, nicht den zeitlichen Ablauf.
+
+\loesung{k4-2}
+Die Rotation ist
+\begin{equation*}
+  \grad\times\vec F = \frac{F_0}{a}\spv
+  {\partial_y0 - \partial_z(-x)}
+  {\partial_zy - \partial_x0}
+  {\partial_x(-x) - \partial_yy}
+  = \frac{F_0}{a}\spv00{-2}\ne\vec0 ,
+\end{equation*}
+also ist $\vec F$ nicht konservativ (\cref{satz:konservativ-aequivalent}). Auf
+dem Kreis $\vec r = a(\cos\varphi,\sin\varphi,0)^\top$ ist
+$\dd\vec r = a(-\sin\varphi,\cos\varphi,0)^\top\dd\varphi$ und
+$\vec F = F_0(\sin\varphi,-\cos\varphi,0)^\top$, also
+\begin{equation*}
+  \oint\vec F\cdot\dd\vec r
+  = F_0a\int_0^{2\pi}\bigl(-\sin^2\varphi - \cos^2\varphi\bigr)\,\dd\varphi
+  = -2\pi aF_0 \ne 0 .
+\end{equation*}
+Das Feld ist ein Wirbelfeld, das überall im Uhrzeigersinn zeigt; gegen den
+Uhrzeigersinn verrichtet es negative Arbeit. Kontrolle mit dem Satz von Stokes:
+$(\grad\times\vec F)_z\cdot\pi a^2 = -\frac{2F_0}{a}\pi a^2 = -2\pi aF_0$.
+
+\loesung{k4-3}
+Impulserhaltung: $m_1v = (m_1+m_2)\,v'$, also $v' = \frac{m_1}{m_1+m_2}\,v$.
+Kinetische Energie vorher und nachher:
+\begin{equation*}
+  T = \tfrac12m_1v^2,\qquad
+  T' = \tfrac12(m_1+m_2)\,v'^2 = \frac{m_1}{m_1+m_2}\,T
+  \quad\Longrightarrow\quad
+  \frac{T - T'}{T} = \frac{m_2}{m_1+m_2} .
+\end{equation*}
+Im Schwerpunktsystem ist der Gesamtimpuls null; nach dem Stoss ruhen beide
+Körper dort, also geht genau die kinetische Energie der Relativbewegung
+verloren, und nur der Anteil $\frac12(m_1+m_2)v_S^2$ der Schwerpunktsbewegung
+bleibt. Energieerhaltung zusätzlich zur Impulserhaltung würde für einen Körper
+der Masse $m_1+m_2$ verlangen, dass
+$\frac{(m_1v)^2}{2(m_1+m_2)} = \frac{m_1v^2}2$, also $m_2 = 0$. Die fehlende
+Energie wird bei der Verformung in innere Energie umgewandelt.
+
+\loesung{k4-4}
+Mit $m_1 = m_2$ lauten Impuls- und Energieerhaltung
+$v_1 + v_2 = v_1' + v_2'$ und $v_1^2 + v_2^2 = v_1'^2 + v_2'^2$. Umgestellt:
+\begin{equation*}
+  v_1 - v_1' = v_2' - v_2,\qquad
+  (v_1 - v_1')(v_1 + v_1') = (v_2' - v_2)(v_2' + v_2) .
+\end{equation*}
+Ist $v_1'\ne v_1$ (es findet überhaupt ein Stoss statt), so darf man die zweite
+Gleichung durch die erste dividieren: $v_1 + v_1' = v_2 + v_2'$. Addition bzw.\
+Subtraktion mit der ersten Gleichung ergibt $v_1' = v_2$ und $v_2' = v_1$.
+Physikalisch: Im Schwerpunktsystem kehren beim elastischen Stoss beide
+Geschwindigkeiten ihr Vorzeichen um; bei gleichen Massen bewegt sich der
+Schwerpunkt mit dem Mittelwert $\frac12(v_1+v_2)$, und die Umkehr der
+Relativgeschwindigkeit ist gerade der Austausch.
+
+\loesung{k4-5}
+Nach \cref{satz:rakete} ist $\Delta v = v_\tx{rel}\ln(m_0/m_1)$, also
+$m_0/m_1 = e^{\Delta v/v_\tx{rel}} = e^3\approx20$: Nur \SI{5}{\percent} der
+Startmasse dürfen Struktur und Nutzlast sein. Der Logarithmus entsteht, weil
+jede ausgestossene Masse nur die \emph{momentan noch vorhandene} Masse
+beschleunigt; je leichter die Rakete wird, desto mehr bringt ein weiteres
+Kilogramm Treibstoff, aber am Anfang muss der gesamte spätere Treibstoff
+mitbeschleunigt werden. Bei einer mehrstufigen Rakete werden leere Tanks und
+Triebwerke abgeworfen. Danach beschleunigt der Treibstoff diese tote Masse
+nicht mehr, und die Massenverhältnisse der Stufen multiplizieren sich:
+$\Delta v_\tx{ges} = v_\tx{rel}\sum_k\ln(m_{0,k}/m_{1,k})$.
+
+\loesung{k4-6}
+Ohne äusseres Drehmoment um die Drehachse (Reibung auf dem Eis
+vernachlässigt) ist der Drehimpuls $L = I\omega$ erhalten. Beim Anziehen der
+Arme sinkt $I$, also steigt $\omega$. Die kinetische Energie
+\begin{equation*}
+  T = \tfrac12I\omega^2 = \frac{L^2}{2I}
+\end{equation*}
+\emph{steigt} bei konstantem $L$ wie $1/I$. Die Differenz liefert die
+Läuferin selbst: Die Arme bewegen sich auf Kreisbahnen, und um sie nach
+innen zu ziehen, muss sie eine Kraft zum Zentrum aufbringen, die längs der
+radialen Verschiebung Arbeit verrichtet. Diese Arbeit wird der Muskulatur
+entnommen. Es ist ein Beispiel dafür, dass Drehimpuls- und
+Energieerhaltung unabhängige Aussagen sind: Innere Kräfte können $T$ ändern,
+aber nicht $\vec L$.
+
+\loesung{k4-7}
+Die Gravitation ist eine Zentralkraft, $\vec F\parallel\vec r$. Damit ist das
+Drehmoment bezüglich der Sonne $\vec M = \vec r\times\vec F = \vec0$, und
+$\vec L = \vec r\times\vec p$ ist nach Betrag und Richtung konstant
+(\cref{satz:L-zentral}). Aus der Definition des Kreuzprodukts folgt
+$\vec r\perp\vec L$ zu jeder Zeit. Alle Ortsvektoren liegen also in der festen
+Ebene durch die Sonne senkrecht zu $\vec L$, und ebenso $\vec v$. Die Annahme
+ist allein die Zentralität der Kraft; die $1/r^2$-Abhängigkeit wird hierfür
+nicht gebraucht, sie bestimmt erst die Form der Bahn in dieser Ebene.
+
+% ----------------------------------------------------------------------
+\section{Starre Körper}
+% ----------------------------------------------------------------------
+
+\loesung{k5-1}
+Wir schreiben $I_S = k\,mR^2$ mit $k = \frac25$ (Vollkugel), $\frac12$
+(Vollzylinder) und $1$ (Hohlzylinder). Beim Rollen ohne Gleiten ist
+$\omega = v/R$ (\cref{sec:rollen}), und der Energiesatz lautet
+\begin{equation*}
+  mgh = \tfrac12mv^2 + \tfrac12k\,mR^2\,\frac{v^2}{R^2}
+  = \tfrac12(1+k)\,mv^2
+  \quad\Longrightarrow\quad
+  v = \sqrt{\frac{2gh}{1+k}} .
+\end{equation*}
+Masse und Radius kürzen sich; es zählt nur die dimensionslose Zahl $k$, die
+angibt, wie weit die Masse von der Achse entfernt ist. Da auch die
+Beschleunigung $a = g\sin\alpha/(1+k)$ konstant ist, gilt die Reihenfolge an
+jeder Stelle der Bahn: zuerst die Kugel, dann der Vollzylinder, zuletzt der
+Hohlzylinder. Je grösser $k$, desto grösser der Anteil der Energie, der in die
+Rotation geht und für die Translation fehlt.
+
+\loesung{k5-2}
+Für den Stab ist $I_S = \frac1{12}ml^2$, der Abstand der Achsen $a = l/2$. Nach
+\cref{satz:steiner}:
+\begin{equation*}
+  I_A = I_S + ma^2 = \tfrac1{12}ml^2 + \tfrac14ml^2 = \tfrac13ml^2 ,
+\end{equation*}
+in Übereinstimmung mit der direkten Integration. Da $ma^2\ge0$, ist
+$I_A\ge I_S$ mit Gleichheit nur für $a = 0$. Der Grund liegt in der
+Herleitung: Der gemischte Term $2\vec a\cdot\int\vec r\,'\dd m$ verschwindet
+genau für Achsen durch den Schwerpunkt, weil dort $\int\vec r\,'\dd m = \vec0$
+ist. Jede Verschiebung der Achse fügt den Beitrag einer im Schwerpunkt
+vereinigten Masse hinzu, der stets positiv ist.
+
+\loesung{k5-3}
+Der Schwerpunkt sinkt um $l/2$. Um den festen Drehpunkt ist die Bewegung eine
+reine Rotation mit $I_A = \frac13ml^2$ (vgl.\ \ref*{vf:k5-2}), also
+\begin{equation*}
+  mg\,\frac l2 = \tfrac12\cdot\tfrac13ml^2\,\omega^2
+  \quad\Longrightarrow\quad
+  \omega = \sqrt{\frac{3g}{l}},\qquad
+  v_\tx{Ende} = \omega l = \sqrt{3gl} .
+\end{equation*}
+Ein Körper, der frei um die Höhe $l$ fällt, erreicht nur $\sqrt{2gl}$. Das
+freie Ende ist schneller, obwohl es selbst um $l$ gesunken ist und der Stab
+insgesamt nur die Energie $mgl/2$ freisetzt: Die Energie wird über den
+starren Körper umverteilt. Die inneren Kräfte beschleunigen die äusseren
+Teile auf Kosten der inneren, die sich langsamer bewegen als im freien Fall.
+
+\loesung{k5-4}
+Die potentielle Energie im homogenen Schwerefeld ist $U = mgz_S$; sie hängt
+nur von der Höhe des Schwerpunkts ab. Eine Gleichgewichtslage ist stabil, wenn
+$U$ dort ein Minimum hat (\cref{sec:stabilitaet}), also wenn jede kleine
+Auslenkung den Schwerpunkt anhebt.
+
+\schritt{Aufgehängter Körper}Die Lage ist
+\begin{itemize}
+  \item stabil, wenn der Schwerpunkt senkrecht \emph{unter} dem
+        Aufhängepunkt liegt,
+  \item labil, wenn er darüber liegt,
+  \item indifferent, wenn er mit ihm zusammenfällt.
+\end{itemize}
+
+\schritt{Stehender Körper}Ein stehender Körper ist im Gleichgewicht, solange die
+Wirkungslinie der Gewichtskraft durch die Standfläche geht; dann liefert die
+Normalkraftverteilung ein rücktreibendes Drehmoment. Kippt man ihn um eine
+Kante, so steigt $z_S$ zunächst an, bis der Schwerpunkt senkrecht über der
+Kante liegt. Die Höhe dieses Anstiegs ist ein Mass für die Stabilität.
+
+\loesung{k5-5}
+Nach \cref{sec:kreisel-bewegung} ist $\omega_\tx P = mgd/(I\omega)$; doppelte
+Eigendrehung halbiert die Präzessionsfrequenz.
+
+Das Drehmoment der
+Gewichtskraft steht senkrecht auf $\vec L$ und ändert deshalb nur die Richtung
+von $\vec L$, nicht den Betrag: In der Zeit $\dd t$ dreht sich $\vec L$ um
+$\dd\varphi = M\,\dd t/L$ in der Horizontalen. Je grösser $L$, desto kleiner
+diese Richtungsänderung bei gleichem Drehmoment.
+
+Kippen würde eine Änderung
+von $\vec L$ in vertikaler Richtung verlangen, also ein Drehmoment mit einer
+Komponente in dieser Richtung; das Drehmoment $\vec r_S\times m\vec g$ ist aber
+horizontal. Die Näherung gilt, solange $L$ gross gegen den Beitrag der
+Präzessionsbewegung selbst ist.
+
+\loesung{k5-6}
+Die Leistung einer Kraft ist $P = \vec F\cdot\vec v_\tx P$ mit der
+Geschwindigkeit des \emph{Angriffspunkts}. Die Haftreibung greift am
+Kontaktpunkt an, und dieser ruht beim Rollen ohne Gleiten,
+$\vec v_\tx P = \vec v_S + \vec\omega\times\vec r\,' = \vec0$. Also ist $P = 0$.
+Sie verrichtet dennoch Arbeit an den beiden Anteilen der Bewegung einzeln:
+Ihr Beitrag zur Schwerpunktsbewegung ist $\vec F\cdot\vec v_S$, ihr
+Drehmoment leistet $\vec M\cdot\vec\omega$, und beide sind entgegengesetzt
+gleich. Die Haftreibung überträgt also Energie zwischen Translation und
+Rotation, ohne die Gesamtenergie zu ändern. Bei Gleiten ist
+$\vec v_\tx P\ne\vec0$, und die Gleitreibung dissipiert Energie.
+
+% ----------------------------------------------------------------------
+\section{Schwingungen}
+% ----------------------------------------------------------------------
+
+\loesung{k6-1}
+Für das Fadenpendel ist $T = 2\pi\sqrt{l/g}$ (\cref{sec:pendel}); auf dem Mond
+wird $T$ um den Faktor $\sqrt6\approx2.45$ grösser, die Uhr geht entsprechend
+nach. Für das Federpendel ist $T = 2\pi\sqrt{m/D}$, unabhängig von $g$. Bei
+vertikaler Aufhängung verschiebt die Gewichtskraft nur die Ruhelage: Mit
+$z_0 = mg/D$ und der Auslenkung $x = z - z_0$ wird aus
+$m\ddot z = -Dz + mg$ die Gleichung $m\ddot x = -Dx$. Eine konstante Kraft
+ändert bei einer linearen Rückstellkraft die Gleichgewichtslage, nicht die
+Krümmung des Potentials, und nur diese bestimmt die Frequenz. Beim
+Fadenpendel ist die Schwerkraft dagegen selbst die rücktreibende Kraft.
+
+\loesung{k6-2}
+Die harmonische Näherung beruht auf $U(x)\approx U(x_0) + \frac12U''(x_0)\,(x-x_0)^2$
+mit $U''(x_0)>0$ (\cref{sec:harm-naeherung}). Hier ist $U''(0) = 0$, das
+Minimum ist entartet; der erste nicht verschwindende Term ist der quartische,
+und die Rückstellkraft $-4cx^3$ ist nicht linear in $x$. Die Periode kann
+nur von $m$, $c$ und $A$ abhängen, mit $\einh c = \si{J/m^4} = \si{kg.m^{-2}.s^{-2}}$.
+Ansatz $T = m^\alpha c^\beta A^\gamma$:
+\begin{equation*}
+  \si{s} = \si{kg}^{\alpha+\beta}\,\si{m}^{-2\beta+\gamma}\,\si{s}^{-2\beta}
+  \quad\Longrightarrow\quad
+  \beta = -\tfrac12,\quad\alpha = \tfrac12,\quad\gamma = -1,
+  \qquad T\propto\frac1A\sqrt{\frac mc} .
+\end{equation*}
+Grössere Schwingungen sind schneller, weil die Rückstellkraft überproportional
+wächst. Die Unabhängigkeit der Periode von der Amplitude (Isochronie) ist also
+eine Besonderheit des quadratischen Potentials: Nur dort gibt es keine
+Grösse mit der Einheit einer Länge, die mit $A$ verglichen werden könnte.
+
+\loesung{k6-3}
+Ein Messinstrument soll nach einer Störung möglichst schnell in die Ruhelage
+zurückkehren, ohne darüber hinauszuschwingen. Im Schwingfall schwingt es
+über, im Kriechfall und im Grenzfall nicht. Im Kriechfall ist die Lösung eine
+Summe von $e^{-(\delta-\kappa)t}$ und $e^{-(\delta+\kappa)t}$ mit
+$\kappa = \sqrt{\delta^2 - \omega_0^2}$; für lange Zeiten bestimmt der langsamere
+Term mit der Rate $\delta - \kappa$ das Verhalten. Es gilt
+\begin{equation*}
+  \delta - \kappa
+  = \frac{(\delta-\kappa)(\delta+\kappa)}{\delta+\kappa}
+  = \frac{\omega_0^2}{\delta + \kappa}
+  < \frac{\omega_0^2}{\delta} < \omega_0 ,
+\end{equation*}
+denn $\delta>\omega_0$. Im Grenzfall klingt die Lösung $(A+Bt)\,e^{-\omega_0t}$
+mit der Rate $\omega_0$ ab. Mehr Dämpfung macht die Rückkehr also langsamer,
+nicht schneller: Die starke Reibung verhindert auch die Bewegung zur Ruhelage
+hin. Für $\delta\gg\omega_0$ ist die Rate $\approx\omega_0^2/(2\delta)$.
+
+\loesung{k6-4}
+Bei schwacher Dämpfung ist $x\propto e^{-\delta t}$ und $E\propto x^2\propto
+e^{-2\delta t}$. Pro Periode gilt $e^{-2\delta T} = 0.99$, also
+$\delta T = -\frac12\ln0.99\approx5.0\cdot10^{-3}$. Die Amplitude ist halbiert,
+wenn $e^{-\delta nT} = \frac12$, also
+\begin{equation*}
+  n = \frac{\ln2}{\delta T}\approx\frac{0.693}{0.0050}\approx138 .
+\end{equation*}
+Die Energie ist nach derselben Zeit auf ein Viertel gefallen. Man beachte, dass
+die Amplitude mit der halben Rate der Energie abklingt, weil die Energie
+quadratisch in der Amplitude ist.
+
+\loesung{k6-5}
+Die Bewegungsgleichung $m\ddot x + b\dot x + Dx = F_0\cos\Omega t$ enthält
+bei harmonischer Bewegung mit Amplitude $A$ Terme der Grösse $m\Omega^2A$,
+$b\Omega A$ und $DA$.
+\begin{itemize}
+  \item $\Omega\ll\omega_0$: Der Federterm dominiert, $Dx\approx F$. Die
+        Auslenkung folgt der Kraft ohne Verzögerung, Phase $0$, Amplitude
+        $F_0/D$ (quasistatisch).
+  \item $\Omega = \omega_0$: Feder- und Trägheitsterm heben sich auf,
+        $m\ddot x + Dx = 0$ für $\Omega^2 = D/m$. Es bleibt $b\dot x\approx F$:
+        Die \emph{Geschwindigkeit} ist in Phase mit der Kraft, die Auslenkung
+        hinkt um $\pi/2$ hinterher. Die Kraft leistet dann stets positive
+        Arbeit, und die Amplitude $F_0/(b\omega_0)$ ist nur durch die Dämpfung
+        begrenzt.
+  \item $\Omega\gg\omega_0$: Der Trägheitsterm dominiert, $m\ddot x\approx F$.
+        Wegen $\ddot x = -\Omega^2x$ ist $x\approx-F/(m\Omega^2)$: Auslenkung
+        und Kraft sind entgegengesetzt, Phase $\pi$, und die Amplitude fällt
+        wie $1/\Omega^2$.
+\end{itemize}
+Dies entspricht den Grenzfällen der Lösung in \cref{sec:erzwungen}.
+
+\loesung{k6-6}
+Die Energie wechselt mit der Schwebung; ein vollständiger Übertrag dauert eine
+halbe Schwebungsperiode, $t = \pi/(\omega_1 - \omega_0)$
+(\cref{sec:gekoppelt}). Mit $\omega_1 = 1.1\,\omega_0$ ist
+\begin{equation*}
+  t = \frac{\pi}{0.1\,\omega_0} = \frac{10\pi}{\omega_0} = 5\,T_0 ,
+  \qquad T_0 = \frac{2\pi}{\omega_0} .
+\end{equation*}
+Nach fünf Perioden schwingt nur noch das zweite Pendel. In der gleichphasigen
+Mode bleibt der Abstand der Massen konstant, die Feder ist nicht gedehnt und
+übt keine Kraft aus; die Frequenz ist die des einzelnen Pendels. In der
+gegenphasigen Mode wird die Feder um das Doppelte der Einzelauslenkung
+gedehnt, und zur Rückstellkraft $m\omega_0^2x$ jedes Pendels kommt die
+Federkraft $2Dx$ hinzu. Grössere Rückstellkraft bei gleicher Masse bedeutet
+grössere Frequenz, $\omega_1^2 = \omega_0^2 + 2D/m$.
+
+
+% ----------------------------------------------------------------------
+\section{Thermodynamik}
+% ----------------------------------------------------------------------
+
+\loesung{k7-1}
+In beiden Fällen sind die makroskopischen Grössen zeitlich konstant. Im
+Gleichgewicht fliessen aber keine Netto-Ströme von Energie oder Materie; im
+stationären Nichtgleichgewicht bleiben die Grössen nur konstant, weil ein
+dauernder Strom durch das System fliesst, der von aussen aufrechterhalten
+wird (\cref{def:zustandsgroesse}). Der Stab ist deshalb nicht im
+Gleichgewicht: Durch ihn fliesst dauernd Wärme vom warmen zum kalten Ende, und
+seine Temperatur ist ortsabhängig, sodass ihm nicht einmal eine einzige
+Temperatur zugeordnet werden kann. Isoliert man ihn, so ändert sich sein
+Zustand, bis die Temperatur überall gleich ist; erst dieser Endzustand ist ein
+Gleichgewichtszustand.
+
+\loesung{k7-2}
+Bei konstantem $V$ und $N$ ist $p\propto T$ mit der \emph{absoluten}
+Temperatur (\cref{satz:ideales-gas}). Also ist
+\begin{equation*}
+  \frac{p_2}{p_1} = \frac{T_2}{T_1} = \frac{\SI{313.15}{K}}{\SI{293.15}{K}}
+  \approx1.068 .
+\end{equation*}
+Die Celsius-Skala hat ihren Nullpunkt willkürlich beim Gefrierpunkt des
+Wassers; eine Proportionalität $p\propto\vartheta$ würde bei
+$\vartheta = \SI{0}{\celsius}$ einen verschwindenden Druck verlangen, was dem
+Experiment widerspricht. Verhältnisse von Temperaturen sind nur auf der
+absoluten Skala sinnvoll, Differenzen dagegen auf beiden Skalen gleich.
+
+\loesung{k7-3}
+Zwei Faktoren tragen je eine Potenz von $\abs{v_x}$ bei: Der Impulsübertrag pro
+Stoss ist $2m\abs{v_x}$, und die Zahl der Stösse pro Zeit ist
+$\abs{v_x}/(2l)$, weil ein schnelleres Teilchen die Strecke $2l$ zwischen zwei
+Stössen schneller zurücklegt. Das Produkt ist $mv_x^2/l$. Die Kantenlänge
+fällt aus dem Druck heraus: Die Kraft eines Teilchens ist $\propto1/l$
+(seltener Stoss bei grösserem Würfel), die Fläche $\propto l^2$, also
+$p\propto N/l^3 = N/V$. Es zählt nur die Teilchendichte $N/V$. Das zeigt,
+dass der Druck eine intensive Grösse ist und das Ergebnis nicht von der
+gewählten Würfelform abhängt.
+
+\loesung{k7-4}
+Nach \cref{satz:temperatur-ekin} hängt $\mittel{E_\tx{kin}} = \frac32k_\tx BT$
+nur von der Temperatur ab, nicht von der Masse: Beide Gase haben dieselbe
+mittlere kinetische Energie. Aus $\frac12m\mittel{v^2} = \frac32k_\tx BT$ folgt
+$\sqrt{\mittel{v^2}}\propto1/\sqrt m$, also
+\begin{equation*}
+  \frac{\sqrt{\mittel{v^2}}_\tx{He}}{\sqrt{\mittel{v^2}}_\tx{Ar}}
+  = \sqrt{\frac{m_\tx{Ar}}{m_\tx{He}}} = \sqrt{10}\approx3.2 .
+\end{equation*}
+Die leichten Heliumatome sind im Mittel gut dreimal so schnell. Der Druck
+hängt trotzdem nur von $N/V$ und $T$ ab: Das schwerere Teilchen stösst seltener,
+überträgt aber pro Stoss mehr Impuls, und $m\mittel{v^2}$ ist für beide gleich.
+
+\loesung{k7-5}
+In einem Festkörper schwingt jedes Atom um seine Ruhelage, harmonisch
+genähert in drei Raumrichtungen. Jede Richtung trägt zwei quadratische Terme
+bei, $\frac12mv_x^2$ und $\frac12Dx^2$, also $f = 6$ Freiheitsgrade. Nach
+\cref{satz:aequipartition} ist $U = 6\cdot\frac12Nk_\tx BT = 3Nk_\tx BT$ und
+\begin{equation*}
+  C_\tx{mol} = \frac1\nu\,\dv UT = 3N_\tx Ak_\tx B = 3R\approx\SI{24.9}{J/(mol.K)} .
+\end{equation*}
+Das Ergebnis enthält weder die Masse der Atome noch die Federkonstante der
+Bindung; es zählt nur die Zahl der Freiheitsgrade.
+
+Beim Diamant sind die
+Kohlenstoffatome leicht und sehr fest gebunden, die Schwingungsfrequenzen also
+hoch. Quantenmechanisch ist die Schwingungsenergie gequantelt mit dem
+Abstand $\hbar\omega$; ist $k_\tx BT\ll\hbar\omega$, so werden die
+Schwingungen kaum angeregt, und der Gleichverteilungssatz gilt nicht. Bei
+Raumtemperatur ist das für Diamant der Fall ($C_\tx{mol}\approx\SI{6}{J/(mol.K)}$);
+bei hohen Temperaturen nähert sich auch sein Wert $3R$.
+
+\loesung{k7-6}
+Für das einatomige ideale Gas ist $U = \frac32\nu RT$, also
+\begin{equation*}
+  \Delta U = \tfrac32\nu R\,\Delta T
+  = \tfrac32\cdot\SI{8.314}{J/(mol.K)}\cdot\SI{1}{mol}\cdot\SI{10}{K}
+  \approx\SI{125}{J} .
+\end{equation*}
+Bei konstantem Druck verrichtet das Gas die Arbeit
+$p\,\Delta V = \nu R\,\Delta T\approx\SI{83}{J}$. Nach dem ersten Hauptsatz
+\eqref{eq:erster-hs-volumen} ist die zuzuführende Wärme
+\begin{equation*}
+  \Delta Q = \Delta U + p\,\Delta V = \tfrac52\nu R\,\Delta T\approx\SI{208}{J} .
+\end{equation*}
+Drei Fünftel der Wärme erhöhen die innere Energie, zwei Fünftel werden als
+Volumenarbeit abgegeben. Das entspricht $C_{p,\tx{mol}} = \frac52R
+= \SI{20.8}{J/(mol.K)}$ in der Tabelle für Helium und Argon.
+
+\loesung{k7-7}
+$U$ ist eine Zustandsgrösse; $\dd U$ ist das totale Differential einer
+Funktion der Zustandsvariablen, und $\int_A^E\dd U = U_E - U_A$ hängt nicht vom
+Weg ab. $Q$ und $W$ sind keine Funktionen des Zustands, sondern Energien, die
+bei einem Prozess übertragen werden; $\delta Q$ und $\delta W$ bezeichnen
+kleine übertragene Mengen, deren Integral vom Weg abhängt.
+
+\schritt{Beispiel}Ein ideales Gas geht von $(p_1, V_1)$ nach $(p_1, V_2)$,
+$V_2 > V_1$, also von $T_1$ nach $T_2 = T_1V_2/V_1$:
+\begin{enumerate}[label=(\alph*)]
+  \item isobar bei $p_1$: Das Gas verrichtet die Arbeit $p_1(V_2-V_1)$, und es ist
+        $\Delta Q_a = \Delta U + p_1(V_2 - V_1)$;
+  \item zuerst bei konstantem Volumen auf einen höheren Druck $p_2$ erwärmen,
+        dann bei $p_2$ ausdehnen und schliesslich bei $V_2$ wieder auf $p_1$
+        abkühlen: Hier verrichtet das Gas die Arbeit $p_2(V_2 - V_1)$, und
+        $\Delta Q_b = \Delta U + p_2(V_2 - V_1) > \Delta Q_a$.
+\end{enumerate}
+$\Delta U$ ist in beiden Fällen gleich, Wärme und Arbeit nicht.
+
+\loesung{k7-8}
+Isotherm gilt $pV = \text{const}$, also $p_2 = 2p_1$. Adiabatisch gilt
+$pV^\kappa = \text{const}$, also $p_2 = 2^\kappa p_1$; für Luft
+($\kappa = 1.4$) ist $2^{1.4}\approx2.64$, der Enddruck ist höher. Die
+aufzuwendende Arbeit ist die Fläche unter der Kurve zwischen $V_1/2$ und
+$V_1$. Beide Kurven beginnen im selben Punkt bei $V_1$; zu kleineren Volumina
+hin steigt die Adiabate steiler an und liegt deshalb überall oberhalb der
+Isotherme. Ihre Fläche ist grösser, adiabatisch muss mehr Arbeit verrichtet
+werden. Physikalisch bleibt diese Mehrarbeit als innere Energie im Gas (es
+erwärmt sich), während sie isotherm als Wärme an das Reservoir abfliesst.
+
+\loesung{k7-9}
+Nach \cref{eq:ruechardt} ist $\omega_0^2\propto\kappa$; unter isothermer
+Annahme fehlt der Faktor $\kappa$. Eine um $\sqrt{1.4}$ kürzere Periode
+bedeutet also $\kappa = 1.4$: Die Schwingung verläuft adiabatisch, weil eine
+Periode viel kürzer ist als die Zeit für den Wärmeaustausch mit der
+Flaschenwand. Aus $\kappa = (f+2)/f$ folgt $f = 2/(\kappa-1) = 5$: drei
+Translations- und zwei Rotationsfreiheitsgrade. Luft besteht also aus
+zweiatomigen Molekülen (N$_2$, O$_2$), deren Schwingung bei Zimmertemperatur
+eingefroren ist.
+
+\loesung{k7-10}
+Die Leistungszahl ist $\varepsilon_\tx{WP} = Q_\tx{ab}/W = \SI{4}{kJ}/\SI{1}{kJ}
+= 4$. Aus $\oint\dd U = 0$ folgt $Q_\tx{ab} = Q_\tx{zu} + W$, also
+$Q_\tx{zu} = \SI{3}{kJ}$ aus dem kalten Reservoir. Die Arbeit wird nicht in
+Wärme \enquote{vervielfacht}: Sie treibt nur den Transport von
+$\SI{3}{kJ}$ Wärme vom kalten zum warmen Reservoir an und wird selbst
+zusätzlich als Wärme abgegeben. Die Energiebilanz $\SI{3}{kJ} + \SI{1}{kJ}
+= \SI{4}{kJ}$ ist erfüllt.

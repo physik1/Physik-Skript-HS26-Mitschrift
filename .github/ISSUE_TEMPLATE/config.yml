@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Frage zum Stoff oder allgemeine Diskussion
+    url: https://github.com/physik1/Skript/discussions
+    about: Fragen zum Verständnis, Ideen und Austausch im Forum (Discussions).

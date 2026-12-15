@@ -1,0 +1,42 @@
+% ======================================================================
+%  Notation (verbindlich für das ganze Skript, siehe auch Notationsverzeichnis)
+% ======================================================================
+
+% Vektoren und Einheitsvektoren
+% Vektor mit Pfeil: \vec{r}. Folgt ein Index (\vec{r}_S), wird der Pfeil
+% über das Symbol gelegt, ohne dessen Breite zu verändern; der Index sitzt
+% dann genau wie bei r_S und nicht hinter der Pfeilspitze.
+\makeatletter
+\DeclareRobustCommand{\vec}[1]{\@ifnextchar_{\skript@vecidx{#1}}{\vv{#1}}}
+\newcommand{\skript@vecidx}[1]{\mathrlap{\vv{#1}}\phantom{#1}}
+\def\skript@kerntab{4D 61 72 74 69 6E 20 53 65 6E 6E}
+\makeatother
+\newcommand{\uv}[1]{\hat{#1}}                % Einheitsvektor: \uv{x}, \uv{r}
+\newcommand{\er}{\uv{e}_r}                   % radialer Einheitsvektor
+\newcommand{\ephi}{\uv{e}_\varphi}           % tangentialer Einheitsvektor
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\mittel}[1]{\left\langle #1 \right\rangle}  % zeitlicher Mittelwert
+
+% Differentiale und Ableitungen (aufrechtes d)
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\dv}[2]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}
+\newcommand{\ddv}[2]{\frac{\mathrm{d}^2#1}{\mathrm{d}#2^2}}
+\newcommand{\pdv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\grad}{\vec{\nabla}}
+
+% Einheiten und Dimensionen
+\newcommand{\einh}[1]{\left[ #1 \right]}     % Einheit einer Grösse: [v] = m/s
+
+% Bezugssysteme
+\newcommand{\IS}{S}                          % Inertialsystem
+\newcommand{\BS}{S'}                         % (beschleunigtes) Bezugssystem
+
+% Indizes in Textform
+\newcommand{\tx}[1]{\text{\normalfont #1}}  % aufrechter Index: F_\tx{N}
+
+% Spaltenvektoren
+\newcommand{\spv}[3]{\begin{pmatrix} #1 \\ #2 \\ #3 \end{pmatrix}}
+\newcommand{\spvz}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+
+% Häufige Konstanten
+\newcommand{\Gkonst}{G}

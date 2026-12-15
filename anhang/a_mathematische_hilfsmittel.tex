@@ -1,0 +1,2133 @@
+% ======================================================================
+\chapter{Mathematische Hilfsmittel}
+\label{anh:mathe}
+% ======================================================================
+
+Dieser Anhang stellt die mathematischen Werkzeuge zusammen, die in der
+Vorlesung gebraucht werden. Er folgt dem Mathematik-Crashkurs, der die
+Vorlesung begleitet, und ergänzt ihn um die mathematischen Einschübe aus der
+Vorlesung selbst. Der Stoff ist thematisch geordnet: zuerst Vektoren, Analysis
+einer Variablen und Taylorentwicklung, dann Koordinatentransformationen,
+krummlinige Koordinaten und mehrdimensionale Integrale, schliesslich
+Vektoranalysis, Kegelschnitte, komplexe Zahlen und Differentialgleichungen. Wo
+ein Werkzeug in der Physik verwendet wird, verweisen die Abschnitte auf die
+entsprechende Stelle im Skript.
+
+% ======================================================================
+\section{Vektoren}
+\label{sec:vektoren}
+% ======================================================================
+
+Ort, Geschwindigkeit, Kraft und Drehimpuls haben eine Richtung. Die
+Grundgesetze der Mechanik sind deshalb Vektorgleichungen, und ihre Aussage
+darf nicht davon abhängen, wie man das Koordinatensystem legt. Die
+Vektorrechnung stellt die Operationen bereit, die diese Unabhängigkeit
+gewährleisten: Summe, Skalarprodukt (Projektion, Arbeit) und Kreuzprodukt
+(Drehmoment, Drehimpuls).
+
+\subsection{Vektoren und Koordinaten}
+
+Eine \emph{vektorielle Grösse}\index{Vektor} hat einen Betrag und eine
+Richtung, etwa der Ortsvektor (\cref{def:ortsvektor}), die Geschwindigkeit
+oder die Kraft. In einem \emph{rechtshändigen kartesischen
+Koordinatensystem}\index{Koordinatensystem!rechtshändiges} (Daumen, Zeige- und
+Mittelfinger der rechten Hand zeigen in $x$-, $y$- und $z$-Richtung) schreibt
+man einen Vektor als Spaltenvektor seiner Komponenten,
+\begin{equation}
+  \vec a = \spv{a_x}{a_y}{a_z}\in\mathbb R^3,\qquad
+  \abs{\vec a} = a = \sqrt{a_x^2 + a_y^2 + a_z^2} .
+\end{equation}
+Der \emph{Betrag} $\abs{\vec a}$ ist die Länge des Pfeils. Beim Ortsvektor ist
+er der Abstand vom Ursprung, bei der Geschwindigkeit der Geschwindigkeitsbetrag.
+
+\begin{definition}[Einheitsvektor, Basisvektoren]\index{Einheitsvektor}\index{Basisvektoren}
+Ein Vektor der Länge~1 heisst \emph{Einheitsvektor}. Zu jedem
+$\vec a\ne\vec0$ gehört der Einheitsvektor $\uv a = \vec a/\abs{\vec a}$; er
+trägt nur die Richtungsinformation, und es gilt $\vec a = a\,\uv a$. Die
+Einheitsvektoren in Richtung der Koordinatenachsen,
+\begin{equation}
+  \uv x = \spv100,\qquad \uv y = \spv010,\qquad \uv z = \spv001 ,
+\end{equation}
+heissen \emph{Basisvektoren}. Jeder Vektor lässt sich eindeutig aus ihnen
+zusammensetzen:
+\begin{equation}
+  \vec a = a_x\,\uv x + a_y\,\uv y + a_z\,\uv z .
+\end{equation}
+\end{definition}
+
+So ist etwa $\vec a = (5,7,3)^\top = 5\,\uv x + 7\,\uv y + 3\,\uv z$.
+
+\subsection{Rechnen mit Vektoren}
+
+Vektoren werden komponentenweise addiert und mit einer Zahl
+$k\in\mathbb R$ (einem \emph{Skalar}) multipliziert:
+\begin{equation}
+  \vec a\pm\vec b = \spv{a_x\pm b_x}{a_y\pm b_y}{a_z\pm b_z},\qquad
+  k\,\vec a = \spv{k\,a_x}{k\,a_y}{k\,a_z},\qquad
+  \abs{k\,\vec a} = \abs k\,\abs{\vec a} .
+\end{equation}
+Geometrisch setzt man bei der Addition die Pfeile aneinander
+(Parallelogramm, \cref{fig:vektor-addition}). Die Differenz
+$\vec a - \vec b = \vec a + (-\vec b)$ ist die Addition des Gegenvektors; sie
+zeigt von der Spitze von $\vec b$ zur Spitze von $\vec a$. So entsteht etwa die
+Verschiebung $\Delta\vec r_{12} = \vec r_2 - \vec r_1$ (\cref{sec:ort}). Es
+gelten die gewohnten Rechenregeln:
+\begin{align*}
+  \vec a + \vec b &= \vec b + \vec a, &
+  (\vec a + \vec b) + \vec c &= \vec a + (\vec b + \vec c), \\
+  k\,(\vec a + \vec b) &= k\,\vec a + k\,\vec b, &
+  (k + l)\,\vec a &= k\,\vec a + l\,\vec a,\qquad
+  (kl)\,\vec a = k\,(l\,\vec a) .
+\end{align*}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/vektor-addition}
+\caption{(a) Addition: $\vec a_1 + \vec a_2$ ist die Diagonale des von
+$\vec a_1$ und $\vec a_2$ aufgespannten Parallelogramms; beide Reihenfolgen
+führen zur selben Spitze. (b) Subtraktion: $\vec a_1 - \vec a_2$ zeigt von der
+Spitze von $\vec a_2$ zur Spitze von $\vec a_1$, denn
+$\vec a_2 + (\vec a_1-\vec a_2) = \vec a_1$.}
+\label{fig:vektor-addition}
+\end{figure}
+
+\begin{definition}[Parallel, antiparallel, kollinear]\index{kollinear}
+Zwei Vektoren $\vec a,\vec b\ne\vec0$ heissen \emph{kollinear}, wenn es ein
+$k\in\mathbb R$ gibt mit $\vec b = k\,\vec a$. Für $k>0$ sind sie
+\emph{parallel} ($\vec a\upuparrows\vec b$), für $k<0$ \emph{antiparallel}
+($\vec a\uparrow\downarrow\vec b$).
+\end{definition}
+
+\begin{beispiel}[Parallelität prüfen]
+Sind $\vec a_1 = (2,1,-1)^\top$ und $\vec a_2 = (4,2,-2)^\top$ parallel? Aus
+der $x$-Komponente folgt $k = 4/2 = 2$, und tatsächlich ist
+$2\,\vec a_1 = (4,2,-2)^\top = \vec a_2$. Da $k>0$ ist, sind die Vektoren
+parallel.
+\end{beispiel}
+
+\subsection{Skalarprodukt}
+\label{sec:skalarprodukt}
+
+\begin{definition}[Skalarprodukt]\index{Skalarprodukt}
+Das \emph{Skalarprodukt} zweier Vektoren ist die Zahl
+\begin{equation}
+  \vec a\cdot\vec b = \abs{\vec a}\abs{\vec b}\cos\theta
+  = a_x b_x + a_y b_y + a_z b_z ,
+\end{equation}
+wobei $\theta$ der von $\vec a$ und $\vec b$ eingeschlossene Winkel ist.
+\end{definition}
+
+Die Komponentenform folgt aus der geometrischen Form, wenn man
+$\vec a = \sum_i a_i\,\uv e_i$ und $\vec b = \sum_j b_j\,\uv e_j$
+ausmultipliziert und die Skalarprodukte der Basisvektoren verwendet:
+$\uv x\cdot\uv x = \uv y\cdot\uv y = \uv z\cdot\uv z = 1$ (Winkel $0$) und
+$\uv x\cdot\uv y = \uv y\cdot\uv z = \uv z\cdot\uv x = 0$ (Winkel $90^\circ$).
+Es gelten
+\begin{equation*}
+  \vec a\cdot\vec b = \vec b\cdot\vec a,\qquad
+  \vec a\cdot(\vec b + \vec c) = \vec a\cdot\vec b + \vec a\cdot\vec c,\qquad
+  \vec a\cdot\vec a = a^2 .
+\end{equation*}
+
+\paragraph{Projektion.}
+Ist $\uv e$ ein Einheitsvektor, so ist $\vec a\cdot\uv e = a\cos\theta$ die
+Länge der senkrechten Projektion von $\vec a$ auf die Richtung $\uv e$
+(\cref{fig:vektor-produkte}\,(a)). Allgemein ist $\vec a\cdot\vec b$ die Länge
+von $\vec a$ mal die Länge der Projektion von $\vec b$ auf $\vec a$. So zählt
+bei der Arbeit $W = \vec F\cdot\Delta\vec r$ nur die Kraftkomponente längs des
+Wegs (\cref{def:arbeit}).
+
+\paragraph{Folgerungen.}
+Zwei vom Nullvektor verschiedene Vektoren stehen genau dann senkrecht
+aufeinander (\emph{orthogonal}), wenn $\vec a\cdot\vec b = 0$ ist
+($\cos90^\circ = 0$). Für parallele Vektoren ist
+$\vec a\cdot\vec b = \abs{\vec a}\abs{\vec b}$. Wegen $\abs{\cos\theta}\le1$
+gilt stets $\abs{\vec a\cdot\vec b}\le\abs{\vec a}\abs{\vec b}$
+(Cauchy-Schwarz-Ungleichung).
+
+\paragraph{Unabhängigkeit vom Koordinatensystem.}
+Die geometrische Form enthält nur Längen und einen Winkel, also Grössen, die
+sich bei einer Drehung des Koordinatensystems nicht ändern. Die Komponenten
+$a_i$, $b_i$ ändern sich bei einer Drehung zwar, die Summe $\sum_ia_ib_i$
+aber nicht (\cref{sec:drehmatrix}). Deshalb sind Grössen, die als
+Skalarprodukt definiert sind, etwa die Arbeit $\vec F\cdot\Delta\vec r$ oder
+die kinetische Energie $\tfrac12m\,\vec v\cdot\vec v$, unabhängig davon, wie
+man die Achsen legt.
+
+\subsection{Kreuzprodukt}
+\label{sec:kreuzprodukt}
+
+\begin{definition}[Kreuzprodukt]\index{Kreuzprodukt}\index{Vektorprodukt}
+Das \emph{Kreuzprodukt} (Vektorprodukt) zweier Vektoren im $\mathbb R^3$ ist
+der Vektor
+\begin{equation}
+  \vec a\times\vec b = \spv{a_y b_z - a_z b_y}{a_z b_x - a_x b_z}{a_x b_y - a_y b_x} .
+\end{equation}
+Er steht senkrecht auf $\vec a$ und $\vec b$, hat den Betrag
+$\abs{\vec a\times\vec b} = \abs{\vec a}\abs{\vec b}\sin\theta$ und bildet mit
+$\vec a$ und $\vec b$ ein Rechtssystem (Rechte-Hand-Regel: Daumen $\vec a$,
+Zeigefinger $\vec b$, Mittelfinger $\vec a\times\vec b$).
+\end{definition}
+
+Der Betrag ist der Flächeninhalt des von $\vec a$ und $\vec b$ aufgespannten
+Parallelogramms (\cref{fig:vektor-produkte}\,(b)). Daraus folgt: Für
+kollineare Vektoren ist $\vec a\times\vec b = \vec0$, für orthogonale ist
+$\abs{\vec a\times\vec b} = \abs{\vec a}\abs{\vec b}$. Für die Basisvektoren
+gilt
+\begin{equation*}
+  \uv x\times\uv x = \uv y\times\uv y = \uv z\times\uv z = \vec0,\qquad
+  \uv x\times\uv y = \uv z,\quad \uv y\times\uv z = \uv x,\quad
+  \uv z\times\uv x = \uv y ,
+\end{equation*}
+und bei vertauschter Reihenfolge ändert sich das Vorzeichen. Das Kreuzprodukt
+ist \emph{nicht kommutativ}, aber distributiv:
+\begin{equation*}
+  \vec a\times\vec b = -\,\vec b\times\vec a,\qquad
+  \vec a\times(\vec b + \vec c) = \vec a\times\vec b + \vec a\times\vec c .
+\end{equation*}
+Mit diesen Regeln ergibt das Ausmultiplizieren von
+$(a_x\uv x + a_y\uv y + a_z\uv z)\times(b_x\uv x + b_y\uv y + b_z\uv z)$ genau
+die Komponentenform. Als Merkhilfe schreibt man beide Vektoren zweimal
+untereinander und bildet die «Kreuze» der jeweils nächsten zwei Zeilen: Die
+$x$-Komponente ist $a_yb_z - a_zb_y$ (zweite und dritte Zeile), die
+$y$-Komponente $a_zb_x - a_xb_z$ (dritte und erste), die $z$-Komponente
+$a_xb_y - a_yb_x$ (erste und zweite).
+
+Für das doppelte Kreuzprodukt gilt («BAC-CAB»)
+\begin{equation*}
+  \vec a\times(\vec b\times\vec c) = \vec b\,(\vec a\cdot\vec c) - \vec c\,(\vec a\cdot\vec b) ;
+\end{equation*}
+es liegt in der von $\vec b$ und $\vec c$ aufgespannten Ebene, senkrecht zu
+$\vec a$. Physikalisch tritt das Kreuzprodukt beim Drehmoment
+$\vec M = \vec r\times\vec F$, beim Drehimpuls $\vec L = \vec r\times\vec p$
+und bei der Bahngeschwindigkeit $\vec v = \vec\omega\times\vec r$ auf.
+
+Zwei Eigenheiten unterscheiden das Kreuzprodukt vom Skalarprodukt. Erstens
+existiert es nur im dreidimensionalen Raum: Nur dort ist die Richtung senkrecht
+zu zwei nicht parallelen Vektoren (bis auf das Vorzeichen) eindeutig. Zweitens
+hängt das Vorzeichen von der Wahl eines Rechtssystems ab. Spiegelt man alle
+Vektoren an einer Ebene, so geht $\vec a\times\vec b$ nicht in das Spiegelbild
+von $\vec a\times\vec b$ über, sondern in dessen Negatives. Grössen wie
+$\vec\omega$, $\vec L$ und $\vec M$ heissen deshalb \emph{axiale Vektoren}\index{axialer Vektor}
+(Pseudovektoren); sie beschreiben einen Drehsinn und keine Richtung im
+eigentlichen Sinn.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/vektor-produkte}
+\caption{(a) Skalarprodukt als Projektion: $\vec a\cdot\uv e = a\cos\theta$ ist
+die Länge des Schattens von $\vec a$ auf die Richtung $\uv e$. (b)
+Kreuzprodukt: $\vec a\times\vec b$ steht senkrecht auf der von $\vec a$ und
+$\vec b$ aufgespannten Ebene (Rechte-Hand-Regel); sein Betrag ist der
+Flächeninhalt $ab\sin\theta$ des Parallelogramms.}
+\label{fig:vektor-produkte}
+\end{figure}
+
+% ======================================================================
+\section{Differential- und Integralrechnung}
+\label{sec:analysis}
+% ======================================================================
+
+Geschwindigkeit und Beschleunigung sind Ableitungen, Weg und Arbeit sind
+Integrale. Die Mechanik verwendet beide Operationen in beide Richtungen: Aus
+der Bahn folgen durch Ableiten die Kräfte, aus den Kräften durch Integrieren
+die Bahn.
+
+\subsection{Ableitung}
+\label{sec:ableitung}
+
+Die Ableitung beschreibt die \emph{lokale Änderung} einer Funktion, bei einer
+zeitabhängigen Grösse also die momentane Änderungsrate. Für eine Gerade
+$f(x) = mx + n$ ist die Steigung überall dieselbe,
+$m = \Delta y/\Delta x$. Bei einer gekrümmten Kurve hängt die Steigung vom Ort
+ab. Man nähert sie durch die Sekante zwischen $x_0$ und $x_0+\Delta x$ und lässt
+$\Delta x$ gegen null gehen; die Sekante wird dabei zur Tangente
+(\cref{fig:ableitung-tangente}).
+
+\begin{definition}[Ableitung]\index{Ableitung}
+Die \emph{Ableitung} von $f$ an der Stelle $x_0$ ist der Grenzwert des
+Differenzenquotienten
+\begin{equation}
+  f'(x_0) = \dv{f}{x}(x_0) = \lim_{\Delta x\to0}\frac{f(x_0+\Delta x) - f(x_0)}{\Delta x} ,
+\end{equation}
+falls er existiert. Geometrisch ist $f'(x_0)$ die Steigung der Tangente an den
+Graphen im Punkt $(x_0, f(x_0))$.
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/ableitung-tangente}
+\caption{Ableitung als Grenzwert: Die Sekante durch $(x_0, f(x_0))$ und
+$(x_0+\Delta x, f(x_0+\Delta x))$ hat die Steigung $\Delta y/\Delta x$. Für
+$\Delta x\to0$ geht sie in die Tangente mit der Steigung $f'(x_0)$ über.}
+\label{fig:ableitung-tangente}
+\end{figure}
+
+\begin{beispiel}[Ableitung von $x^2$]
+Für $f(x) = x^2$ ist
+\begin{equation*}
+  f'(x_0) = \lim_{\Delta x\to0}\frac{(x_0+\Delta x)^2 - x_0^2}{\Delta x}
+  = \lim_{\Delta x\to0}\frac{2x_0\,\Delta x + (\Delta x)^2}{\Delta x}
+  = \lim_{\Delta x\to0}\bigl(2x_0 + \Delta x\bigr) = 2x_0 .
+\end{equation*}
+\end{beispiel}
+
+Die Ableitung der Ableitung ist die \emph{zweite Ableitung}
+$f''(x) = (f'(x))'$, allgemein $f^{(n)}(x) = (f^{(n-1)}(x))'$ für
+$n\in\mathbb N$, $n>1$. Für die Ableitungen sind drei Schreibweisen üblich:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+Lagrange & $f'(x),\ f''(x),\ \dots,\ f^{(n)}(x)$ & \\
+Leibniz & $\dv{f}{x},\ \ddv{f}{x},\ \dots,\ \dfrac{\mathrm d^nf}{\mathrm dx^n}$ & \\
+Newton & $\dot f,\ \ddot f$ & nur für Ableitungen nach der Zeit $t$
+\end{tabular}
+\end{center}
+In der Physik ist die Leibniz-Schreibweise besonders nützlich, weil sie die
+Variable nennt, nach der abgeleitet wird, und weil man mit den Differentialen
+$\dd x$, $\dd y$ in vielen Rechnungen wie mit Brüchen umgehen darf
+(Kettenregel, Substitution, Trennung der Variablen).
+
+\subsection{Ableitungsregeln}
+\label{sec:ableitungsregeln}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Regel & Funktion & Ableitung \\
+\midrule
+Konstante & $c$ & $0$ \\
+Potenzregel & $x^n$ & $n\,x^{n-1}$ \\
+Konstanter Faktor & $c\,f(x)$ & $c\,f'(x)$ \\
+Summenregel & $f(x)\pm g(x)$ & $f'(x)\pm g'(x)$ \\
+Produktregel & $f(x)\,g(x)$ & $f'(x)\,g(x) + f(x)\,g'(x)$ \\
+Quotientenregel & $\dfrac{f(x)}{g(x)}$ & $\dfrac{f'(x)\,g(x) - f(x)\,g'(x)}{g(x)^2}$ \\
+Kettenregel & $g\bigl(f(x)\bigr)$ & $g'\bigl(f(x)\bigr)\cdot f'(x)$ \\
+\midrule
+& $e^x,\quad \ln x$ & $e^x,\quad 1/x$ \\
+& $\sin x,\quad \cos x$ & $\cos x,\quad -\sin x$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Bei der Kettenregel heisst $f'$ die \emph{innere}, $g'$ die \emph{äussere}
+Ableitung. In Leibniz-Schreibweise lautet sie
+$\dv{g}{x} = \dv{g}{f}\,\dv{f}{x}$. Beispiele:
+\begin{align*}
+  h(x) &= x^4 + 3 & h'(x) &= 4x^3, \\
+  h(x) &= x^2\,(x^4+3) & h'(x) &= 2x\,(x^4+3) + x^2\cdot4x^3 = 6x^5 + 6x, \\
+  h(x) &= (x^2+5)^4 & h'(x) &= 4\,(x^2+5)^3\cdot 2x .
+\end{align*}
+
+\paragraph{Ableitung von Vektoren.}
+Ein zeitabhängiger Vektor wird komponentenweise abgeleitet; die Basisvektoren
+$\uv x,\uv y,\uv z$ sind konstant:
+\begin{equation}
+  \dv{\vec r}{t} = \dv{}{t}\spv{x(t)}{y(t)}{z(t)}
+  = \dot x\,\uv x + \dot y\,\uv y + \dot z\,\uv z = \spv{\dot x}{\dot y}{\dot z} .
+\end{equation}
+So entstehen Geschwindigkeit und Beschleunigung (\cref{sec:geschwindigkeit,%
+sec:beschleunigung}). Summen-, Produkt- und Kettenregel gelten auch für
+Vektoren, etwa $\dv{}{t}(f\,\vec a) = \dot f\,\vec a + f\,\dot{\vec a}$ und
+$\dv{}{t}(\vec a\cdot\vec b) = \dot{\vec a}\cdot\vec b + \vec a\cdot\dot{\vec b}$.
+Drehen sich die Basisvektoren mit, wie bei Polarkoordinaten, so müssen auch
+sie abgeleitet werden (\cref{sec:polarkoordinaten}).
+
+\subsection{Integral}
+\label{sec:integral}
+
+\begin{definition}[Stammfunktion, unbestimmtes Integral]\index{Stammfunktion}\index{Integral!unbestimmtes}
+Eine Funktion $F$ mit $F' = f$ heisst \emph{Stammfunktion} von $f$. Da die
+Ableitung einer Konstanten null ist, ist mit $F$ auch $F + C$ eine
+Stammfunktion. Die Gesamtheit aller Stammfunktionen ist das
+\emph{unbestimmte Integral}
+\begin{equation}
+  \int f(x)\,\dd x = F(x) + C ,\qquad C\in\mathbb R .
+\end{equation}
+\end{definition}
+
+Integrieren kehrt also das Ableiten um: $\int\dv{F}{x}\,\dd x = \int\dd F = F + C$.
+
+\begin{definition}[Bestimmtes Integral]\index{Integral!bestimmtes}
+Das \emph{bestimmte Integral} von $f$ zwischen $a$ und $b$ ist der Grenzwert
+der Summe der Rechteckflächen $f(x_k)\,\Delta x_k$ (\cref{fig:riemann-summe})
+für immer feinere Unterteilung,
+\begin{equation}
+  \int_a^b f(x)\,\dd x = \lim_{\Delta x\to0}\sum_k f(x_k)\,\Delta x_k .
+\end{equation}
+Es ist die (vorzeichenbehaftete) Fläche zwischen dem Graphen und der
+$x$-Achse. Nach dem \emph{Hauptsatz der Differential- und
+Integralrechnung}\index{Hauptsatz der Differential- und Integralrechnung}
+berechnet man es mit einer Stammfunktion:
+\begin{equation}
+  \int_a^b f(x)\,\dd x = \Bigl[F(x)\Bigr]_a^b = F(b) - F(a) .
+\end{equation}
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/riemann-summe}
+\caption{Bestimmtes Integral als Grenzwert von Rechtecksummen: Die Fläche
+unter $f$ zwischen $a$ und $b$ wird in Streifen der Breite $\Delta x$ zerlegt,
+der $k$-te Streifen hat die Fläche $\Delta A_k = f(x_k)\,\Delta x$. Für
+$\Delta x\to0$ wird aus der Summe das Integral, aus dem Streifen das
+Flächenelement $\dd A = f(x)\,\dd x$.}
+\label{fig:riemann-summe}
+\end{figure}
+
+Das bestimmte Integral \emph{summiert infinitesimale Beiträge} $\dd A = f\,\dd x$
+auf. In der Physik summiert man so Wegstücke, Arbeiten, Massen- oder
+Volumenelemente.
+
+\begin{beispiel}[Zurückgelegter Weg]
+Bewegt sich ein Körper mit der Geschwindigkeit $v(t) = \dot x(t)$, so ist die
+Ortsänderung zwischen $t_0$ und $t$
+\begin{equation*}
+  \int_{t_0}^{t}\dot x(\tilde t)\,\dd\tilde t = \Bigl[x(\tilde t)\Bigr]_{t_0}^{t}
+  = x(t) - x(t_0) .
+\end{equation*}
+Die Integrationsvariable heisst hier $\tilde t$, weil $t$ schon die obere
+Grenze bezeichnet; das Integral akkumuliert die kleinen Wegstücke
+$\dot x\,\dd\tilde t$ von $t_0$ bis $t$. Der zurückgelegte Weg (die
+Bogenlänge, \cref{def:bogenlaenge}) ist dagegen
+$\int_{t_0}^{t}\abs{\vec v}\,\dd\tilde t$; er ist nie kleiner als der Betrag
+der Verschiebung, $s\ge\abs{\Delta\vec r}$.
+\end{beispiel}
+
+\subsection{Integrationsregeln}
+\label{sec:integrationsregeln}
+
+Aus den Ableitungsregeln folgen die Grundintegrale ($C$ ist jeweils eine
+beliebige Konstante)
+\begin{gather*}
+  \int1\,\dd x = x + C,\qquad
+  \int x^n\,\dd x = \frac{x^{n+1}}{n+1} + C\ (n\ne-1),\qquad
+  \int\frac1x\,\dd x = \ln\abs x + C, \\
+  \int e^x\,\dd x = e^x + C,\qquad
+  \int\cos x\,\dd x = \sin x + C,\qquad
+  \int\sin x\,\dd x = -\cos x + C
+\end{gather*}
+und die Rechenregeln
+\begin{gather*}
+  \int\bigl(f(x)\pm g(x)\bigr)\dd x = \int f(x)\,\dd x\pm\int g(x)\,\dd x,\qquad
+  \int c\,f(x)\,\dd x = c\int f(x)\,\dd x, \\
+  \int_a^b f\,\dd x = \int_a^c f\,\dd x + \int_c^b f\,\dd x,\qquad
+  \int_a^b f\,\dd x = -\int_b^a f\,\dd x,\qquad
+  \int_a^a f\,\dd x = 0 .
+\end{gather*}
+
+\begin{satz}[Partielle Integration]\index{Partielle Integration}
+Aus der Produktregel folgt
+\begin{equation}
+  \int f(x)\,g'(x)\,\dd x = f(x)\,g(x) - \int f'(x)\,g(x)\,\dd x .
+\end{equation}
+\end{satz}
+
+Integriert man die Produktregel $(fg)' = f'g + fg'$ auf beiden Seiten, so
+ist $fg = \int f'g\,\dd x + \int fg'\,\dd x$; Auflösen nach $\int fg'\,\dd x$
+ergibt die Regel.
+Sie hilft, wenn das Integral rechts einfacher ist als links. Typisch ist ein
+Produkt aus einem Polynom $f$ (wird durch Ableiten einfacher) und einer Funktion
+$g'$ mit bekannter Stammfunktion; bei höheren Polynomgraden wendet man die
+Regel mehrfach an. In den folgenden Beispielen ist jeweils $f = x$ bzw.\
+$f = \ln x$ der abzuleitende Faktor ($f' = 1$ bzw.\ $1/x$), und
+$g' = \cos x$, $e^x$, $1$ hat die Stammfunktion $g = \sin x$, $e^x$, $x$:
+\begin{align*}
+  \int x\cos x\,\dd x &= x\sin x - \int1\cdot\sin x\,\dd x = x\sin x + \cos x + C, \\
+  \int x\,e^x\,\dd x &= x\,e^x - \int1\cdot e^x\,\dd x = (x-1)\,e^x + C, \\
+  \int\ln x\,\dd x &= \int1\cdot\ln x\,\dd x = x\ln x - \int x\cdot\frac1x\,\dd x
+  = x\ln x - x + C .
+\end{align*}
+Bei $\int e^x\sin x\,\dd x$ führt zweimaliges partielles Integrieren auf das
+Ausgangsintegral zurück. Mit $f = \sin x$, $g' = e^x$ und danach
+$f = \cos x$, $g' = e^x$ ist
+\begin{equation*}
+  \int e^x\sin x\,\dd x = e^x\sin x - \int e^x\cos x\,\dd x
+  = e^x\sin x - \Bigl(e^x\cos x + \int e^x\sin x\,\dd x\Bigr) ;
+\end{equation*}
+das gesuchte Integral steht auf beiden Seiten. Bringt man es auf die linke
+Seite und teilt durch~$2$, so folgt
+\begin{equation*}
+  2\int e^x\sin x\,\dd x = e^x(\sin x - \cos x)
+  \quad\Longrightarrow\quad
+  \int e^x\sin x\,\dd x = \tfrac12e^x(\sin x - \cos x) + C .
+\end{equation*}
+
+\begin{satz}[Substitutionsregel]\index{Substitutionsregel}
+Aus der Kettenregel folgt mit $u = u(x)$, $\dd u = u'(x)\,\dd x$
+\begin{equation}
+  \int f\bigl(u(x)\bigr)\,u'(x)\,\dd x = \int f(u)\,\dd u .
+\end{equation}
+Bei bestimmten Integralen werden die Grenzen mittransformiert,
+$x = a\mapsto u(a)$, $x = b\mapsto u(b)$.
+\end{satz}
+
+Begründung: Ist $F$ eine Stammfunktion von $f$, so ist nach der Kettenregel
+$\dv{}{x}F\bigl(u(x)\bigr) = f\bigl(u(x)\bigr)\,u'(x)$. Die linke Seite der
+Regel hat also die Stammfunktion $F(u(x))$, und das ist genau
+$\int f(u)\,\dd u$ an der Stelle $u = u(x)$.
+
+Die Schwierigkeit liegt darin, eine geeignete Substitution zu finden; nach der
+Substitution darf kein $x$ mehr übrig bleiben. In den Beispielen ist
+$\dd u = 4\,\dd x$, also $\dd x = \dd u/4$, bzw.\ $\dd u = 2x\,\dd x$, also
+$x\,\dd x = \dd u/2$ (im dritten Beispiel zusätzlich $x^3\,\dd x = x^2\cdot
+x\,\dd x = u\,\dd u/2$):
+\begin{align*}
+  \int(4x+2)^4\,\dd x &\overset{u = 4x+2}{=} \int u^4\,\frac{\dd u}{4}
+  = \frac{u^5}{20} + C = \frac{(4x+2)^5}{20} + C , \\
+  \int x\,e^{x^2}\,\dd x &\overset{u = x^2}{=} \int\frac12e^u\,\dd u
+  = \frac12e^{x^2} + C , \\
+  \int x^3e^{x^2}\,\dd x &\overset{u = x^2}{=} \frac12\int u\,e^u\,\dd u
+  = \frac12(u-1)\,e^u + C = \frac12\bigl(x^2-1\bigr)\,e^{x^2} + C .
+\end{align*}
+Im letzten Beispiel folgt nach der Substitution noch eine partielle
+Integration. In Leibniz-Schreibweise ist die Substitution einfach
+«Kürzen»: $\int f(u)\,\dv{u}{x}\,\dd x = \int f(u)\,\dd u$.
+
+% ======================================================================
+\section{Taylorentwicklung}
+\label{sec:taylor}
+% ======================================================================
+
+Viele Bewegungsgleichungen sind exakt nicht lösbar, etwa die des Fadenpendels
+mit $\sin\varphi$. Ist eine Grösse klein, so ersetzt man die Funktion in ihrer
+Umgebung durch ein Polynom und behält nur die führenden Terme. Die
+Taylorentwicklung liefert dieses Polynom und zugleich eine Abschätzung des
+vernachlässigten Rests, also den Gültigkeitsbereich der Näherung.
+
+\begin{satz}[Satz von Taylor]\index{Taylorentwicklung}
+Eine $(n+1)$-mal differenzierbare Funktion $f$ lässt sich in der Umgebung
+einer Stelle $x_0$ schreiben als
+\begin{equation}
+\begin{split}
+  f(x) &= \sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}\,(x-x_0)^k + R_{n+1}(x) \\
+  &= f(x_0) + f'(x_0)\,(x-x_0) + \frac{f''(x_0)}{2!}\,(x-x_0)^2 + \dots + R_{n+1}(x) .
+\end{split}
+\end{equation}
+Die Summe heisst \emph{Taylorpolynom} vom Grad $n$, $R_{n+1}$ ist das
+\emph{Restglied}. Es verschwindet für $x\to x_0$ schneller als
+$(x-x_0)^n$.
+\end{satz}
+
+Woher kommen die Koeffizienten? Man verlangt, dass das Polynom an der Stelle
+$x_0$ mit $f$ im Wert, in der Steigung, in der Krümmung und so fort
+übereinstimmt. Leitet man den Term $c_k(x-x_0)^k$ $k$-mal ab und setzt
+$x = x_0$, so bleibt $k!\,c_k$; alle anderen Terme verschwinden dort. Die
+Forderung $k!\,c_k = f^{(k)}(x_0)$ liefert $c_k = f^{(k)}(x_0)/k!$. Das erste
+Glied gibt also den Wert, das zweite die Tangente, das dritte die
+Schmiegparabel. Je kleiner $x-x_0$, desto weniger tragen die höheren Potenzen
+bei; darum genügen in der Physik meist ein oder zwei Glieder.
+
+In der Nähe von $x_0$ lässt sich $f$ also durch ein Polynom annähern, sofern
+das Restglied klein genug ist. Für viele Funktionen (etwa $e^x$, $\sin x$,
+$\cos x$) geht $R_{n+1}\to0$ für $n\to\infty$; dann ist $f$ gleich ihrer
+\emph{Taylorreihe}. In der Physik entwickelt man meist um eine Ruhelage oder
+um einen kleinen Parameter $\varepsilon$ und bricht nach dem ersten
+nichtverschwindenden Term ab. So wird etwa eine nichtlineare
+Differentialgleichung durch eine lineare angenähert (\cref{sec:dgl-pendel}).
+
+\begin{beispiel}[Kleinwinkelnäherung]
+Für $f(x) = \sin x$ und $x_0 = 0$ ist $f(0) = 0$, $f'(0) = \cos0 = 1$,
+$f''(0) = -\sin0 = 0$ und $f'''(0) = -\cos0 = -1$, also
+\begin{equation*}
+  \sin x = x - \frac{x^3}{6} + \dots \approx x .
+\end{equation*}
+Die relative Abweichung der Näherung ist
+$(x - \sin x)/\sin x\approx x^2/6$. Sie beträgt bei $10^\circ$
+($x = \pi/18\approx0.17$) etwa $0.5\,\%$ und bei $14^\circ$ etwa $1\,\%$
+(\cref{fig:kleinwinkel}). Ob das «klein genug» ist, hängt von der verlangten
+Genauigkeit ab, etwa von der Messgenauigkeit. Faustregel: Die
+Kleinwinkelnäherung ist bis etwa $10^\circ$ gut.
+\end{beispiel}
+
+Häufig gebrauchte Näherungen für $\abs\varepsilon\ll1$ sind
+\begin{equation}
+  (1+\varepsilon)^n \approx 1 + n\varepsilon,\qquad
+  e^{\varepsilon} \approx 1 + \varepsilon,\qquad
+  \ln(1+\varepsilon)\approx\varepsilon,\qquad
+  \sin\varepsilon \approx \varepsilon,\qquad
+  \cos\varepsilon \approx 1 - \tfrac12\varepsilon^2 .
+\end{equation}
+Beispiel: Für $f(\varepsilon) = (1+\varepsilon)^{-2}$ ist
+$f'(\varepsilon) = -2(1+\varepsilon)^{-3}$, also
+$(1+\varepsilon)^{-2}\approx1-2\varepsilon$ (verwendet bei den Gezeiten,
+\cref{sec:gezeiten}). Weitere Anwendungen sind $e^{-2\delta T}\approx1-2\delta T$
+in \cref{sec:energie-gedaempft}, $\sin\varphi\approx\varphi$ beim Pendel
+(\cref{sec:pendel}) und die harmonische Näherung eines Potentials um sein
+Minimum (\cref{sec:harm-naeherung}).
+
+% ======================================================================
+\section{Koordinatentransformationen und Matrizen}
+\label{sec:koordinatentransformation}
+% ======================================================================
+
+Derselbe Vorgang wird von verschieden bewegten oder gedrehten Beobachtern
+mit verschiedenen Koordinaten beschrieben. Um Ergebnisse zwischen
+Bezugssystemen zu übertragen, etwa bei Scheinkräften
+(\cref{sec:beschleunigte-bs}) oder beim Schwerpunktsystem (\cref{sec:sps}),
+braucht man die Umrechnungsformeln.
+
+\subsection{Verschiebungen}
+
+Ein Punkt $P$ habe im Koordinatensystem $\IS$ den Ortsvektor $\vec r$. Der
+Ursprung eines zweiten Systems $\BS$ liege, von $\IS$ aus gesehen, bei
+$\vec R$, die Achsen seien parallel. Dann ist der Ortsvektor von $P$ in $\BS$
+\begin{equation}
+  \vec r\,' = \vec r - \vec R .
+\end{equation}
+Dabei ist $\vec r$ die Position «aus der Perspektive von $\IS$», $\vec r\,'$
+jene «aus der Perspektive von $\BS$», und $\vec R$ beschreibt die Lage der
+beiden Systeme zueinander. Hängen Ort und Verschiebung von der Zeit ab, so
+liefert die Summenregel
+\begin{equation}
+  \dot{\vec r}\,' = \dot{\vec r} - \dot{\vec R},\qquad
+  \ddot{\vec r}\,' = \ddot{\vec r} - \ddot{\vec R} .
+\end{equation}
+Koordinatentransformationen durch Verschiebungen sind also vollständig durch
+Vektoraddition beschrieben. Zwei Fälle sind zu unterscheiden:
+\begin{itemize}
+  \item $\ddot{\vec R} = 0$ (gleichförmig bewegte Systeme): Dann ist
+        $\ddot{\vec r}\,' = \ddot{\vec r}$. Die Wirkung einer Kraft
+sieht in beiden Systemen gleich aus, und man kann nicht unterscheiden, ob eine
+beobachtete Geschwindigkeit von der Bewegung des Objekts oder von der eigenen
+Bewegung herrührt (Galilei-Transformation, \cref{eq:trafo}).
+  \item $\ddot{\vec R}\ne0$: Dann ist $\BS$ beschleunigt, und es treten
+        Scheinkräfte auf (\cref{sec:traegheitskraft}).
+\end{itemize}
+
+\begin{beispiel}[Vogel aus dem Auto gesehen]
+Wir stehen am Strassenrand ($\IS$). Anna fährt mit $15\,\mathrm{m/s}$ in
+$x$-Richtung, ein Vogel fliegt mit $8\,\mathrm{m/s}$ in $y$-Richtung über die
+Strasse. Im mitfahrenden System $\BS$, in dessen Ursprung Anna stets sitzt, ist
+$\dot{\vec R} = (15,0,0)^\top\,\mathrm{m/s}$ und damit
+\begin{equation*}
+  \dot{\vec r}\,'_\tx{Vogel} = \spv{0}{8}{0}\mathrm{\frac ms} - \spv{15}{0}{0}\mathrm{\frac ms}
+  = \spv{-15}{8}{0}\mathrm{\frac ms},\qquad
+  \abs{\dot{\vec r}\,'_\tx{Vogel}} = \sqrt{15^2+8^2}\,\mathrm{\frac ms} = 17\,\mathrm{\frac ms} .
+\end{equation*}
+\end{beispiel}
+
+\begin{beispiel}[Klotz auf bremsendem Lastwagen]
+Ein Lastwagen fährt mit $v_0$ in $x$-Richtung; auf der reibungsfreien
+Ladefläche liegt ein Klotz. Im Strassensystem $\IS$ ist
+$\vec R(t) = v_0t\,\uv x$, und $\vec r\,' = \vec r - \vec R$. Bremst der
+Lastwagen ab $t = 0$ mit der konstanten Verzögerung $a_0$, so ist
+$\vec R(t) = (v_0t - \tfrac12a_0t^2)\,\uv x$. Auf den Klotz wirkt horizontal
+keine Kraft; in $\IS$ bewegt er sich weiter gleichförmig,
+$x(t) = x_0 + v_0t$, $\ddot x = 0$. Im Lastwagensystem ist dagegen
+\begin{equation*}
+  x'(t) = x(t) - X(t) = x_0 + \tfrac12a_0t^2,\qquad \ddot x\,' = -\ddot X = +a_0 :
+\end{equation*}
+Der Klotz rutscht relativ zur Ladefläche beschleunigt nach vorne.
+\end{beispiel}
+
+\subsection{Matrizen}
+\label{sec:matrizen}
+
+Um mehr als Verschiebungen zu beschreiben, etwa Drehungen oder Spiegelungen,
+braucht man Matrizen.
+
+\begin{definition}[Matrix]\index{Matrix}
+Eine $(m\times n)$-\emph{Matrix} ist ein rechteckiges Zahlenschema mit $m$
+Zeilen und $n$ Spalten,
+\begin{equation*}
+  A = \begin{pmatrix}
+        a_{11} & a_{12} & \cdots & a_{1n} \\
+        \vdots &        & \ddots & \vdots \\
+        a_{m1} & a_{m2} & \cdots & a_{mn}
+      \end{pmatrix} ,
+\end{equation*}
+mit den \emph{Matrixelementen} $a_{ij}$ (Zeile $i$, Spalte $j$).
+\end{definition}
+
+Matrizen gleicher Grösse werden wie Vektoren komponentenweise addiert und mit
+einem Skalar multipliziert, $(A+B)_{ij} = a_{ij} + b_{ij}$ und
+$(\lambda A)_{ij} = \lambda\,a_{ij}$; dabei gilt $A + B = B + A$ und
+$A + (B + C) = (A + B) + C$.
+
+\begin{definition}[Matrix mal Vektor]
+Eine $(m\times n)$-Matrix $A$ wirkt auf einen Vektor $\vec b\in\mathbb R^n$
+(die Anzahl Komponenten von $\vec b$ muss gleich der Anzahl Spalten von $A$
+sein) und liefert einen Vektor im $\mathbb R^m$:
+\begin{equation}
+  A\,\vec b = \begin{pmatrix}
+        a_{11}b_1 + a_{12}b_2 + \dots + a_{1n}b_n \\
+        \vdots \\
+        a_{m1}b_1 + a_{m2}b_2 + \dots + a_{mn}b_n
+      \end{pmatrix},\qquad
+  (A\,\vec b)_i = \sum_{j=1}^n a_{ij}\,b_j .
+\end{equation}
+Die $i$-te Komponente ist das Skalarprodukt der $i$-ten Zeile mit $\vec b$.
+Die \emph{Einheitsmatrix} $\mathbb 1$ (Einsen auf der Hauptdiagonalen, sonst
+Nullen) lässt jeden Vektor unverändert, $\mathbb 1\,\vec b = \vec b$.
+\end{definition}
+
+Weitere Operationen wie das Transponieren $A^\top$, das Matrixprodukt $AB$ und
+das Invertieren $A^{-1}$ werden in der Linearen Algebra behandelt; hier genügt
+die Wirkung einer Matrix auf einen Vektor.
+
+\paragraph{Eigenvektoren.}
+Im Allgemeinen dreht eine Matrix einen Vektor aus seiner Richtung heraus.
+Ein Vektor $\vec e\ne\vec 0$ mit
+\begin{equation*}
+  A\,\vec e = \lambda\,\vec e
+\end{equation*}
+wird dagegen nur gestreckt; er heisst \emph{Eigenvektor}\index{Eigenvektor}
+zum \emph{Eigenwert}\index{Eigenwert} $\lambda$. Für eine
+\emph{symmetrische} reelle Matrix ($a_{ij} = a_{ji}$) gilt der
+\emph{Spektralsatz}\index{Spektralsatz}: Alle Eigenwerte sind reell, und es
+gibt drei paarweise orthogonale Eigenvektoren. In der aus ihnen gebildeten
+Basis ist die Matrix diagonal, mit den Eigenwerten auf der Diagonalen. Die
+physikalische Anwendung ist der Trägheitstensor (\cref{sec:hauptachsen}):
+Seine Eigenvektoren sind die Hauptträgheitsachsen, seine Eigenwerte die
+Hauptträgheitsmomente, und $\vec L = \mathsf I\vec\omega$ ist genau dann
+parallel zu $\vec\omega$, wenn $\vec\omega$ ein Eigenvektor ist.
+
+\begin{beispiel}[Spiegelung]
+Die Matrix $S = \operatorname{diag}(-1,1,1)$ spiegelt einen Vektor an der
+$yz$-Ebene, kehrt also seine $x$-Komponente um:
+\begin{equation*}
+  S\,\vec b = \begin{pmatrix}-1&0&0\\0&1&0\\0&0&1\end{pmatrix}\spv xyz
+  = \spv{-x+0\cdot y+0\cdot z}{0\cdot x+y+0\cdot z}{0\cdot x+0\cdot y+z} = \spv{-x}{y}{z} .
+\end{equation*}
+\end{beispiel}
+
+\subsection{Drehungen}
+\label{sec:drehmatrix}
+
+\begin{definition}[Drehmatrix]\index{Drehmatrix}
+Die Drehung eines Vektors um die $z$-Achse um den Winkel $\varphi$ (im
+Gegenuhrzeigersinn, von der positiven $z$-Achse aus gesehen) wird durch
+\begin{equation}
+  D(\varphi) = \begin{pmatrix}
+    \cos\varphi & -\sin\varphi & 0 \\
+    \sin\varphi & \cos\varphi & 0 \\
+    0 & 0 & 1
+  \end{pmatrix},\qquad
+  D(\varphi)\spv xyz = \spv{x\cos\varphi - y\sin\varphi}{x\sin\varphi + y\cos\varphi}{z}
+\end{equation}
+beschrieben. Die Drehung um $-\varphi$ macht sie rückgängig, $D(-\varphi)\,D(\varphi) = \mathbb 1$.
+\end{definition}
+
+Eine Drehung ändert die Länge eines Vektors nicht, und allgemeiner bleiben
+alle Skalarprodukte erhalten, $(D\vec a)\cdot(D\vec b) = \vec a\cdot\vec b$:
+Die Spalten von $D(\varphi)$ sind orthonormal
+($\cos^2\varphi + \sin^2\varphi = 1$, gemischtes Produkt null). Matrizen mit
+dieser Eigenschaft heissen \emph{orthogonal}; für sie ist die inverse Matrix
+die transponierte. So ist
+$D(\varphi)\,\uv x = (\cos\varphi,\sin\varphi,0)^\top$ mit
+$\abs{D(\varphi)\,\uv x} = \sqrt{\cos^2\varphi + \sin^2\varphi} = 1$, und
+$D(\varphi)\,\uv y = (-\sin\varphi,\cos\varphi,0)^\top$. Das sind genau die
+Basisvektoren $\uv r$ und $\uv\varphi$ der Polarkoordinaten
+(\cref{eq:polarbasis}): Sie bilden ein mit dem Winkel $\varphi(t)$ mitgedrehtes
+Koordinatensystem.
+
+\paragraph{Verdrehte Koordinatensysteme.}
+Ist das System $\BS$ gegenüber $\IS$ um den Winkel $\varphi$ gedreht
+(\cref{fig:koordinaten-drehung}), so ist ein fester Vektor, von $\BS$ aus
+gesehen, um $-\varphi$ gedreht: Seine Koordinaten in $\BS$ erhält man durch
+Anwenden von $D(-\varphi)$. Liegt der Ursprung von $\BS$ zusätzlich bei
+$\vec R$, so gilt
+\begin{equation}
+  \vec r\,' = D(-\varphi)\,\bigl(\vec r - \vec R\bigr) .
+  \label{eq:trafo-drehung}
+\end{equation}
+Für $\dot\varphi = 0$ und $\ddot{\vec R} = 0$ ist $\BS$ ein Inertialsystem;
+ist $\dot\varphi\ne0$ oder $\ddot{\vec R}\ne0$, so ist $\BS$ beschleunigt
+(\cref{sec:beschleunigte-bs}).
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/koordinaten-drehung}
+\caption{Gegen $\IS$ um den Winkel $\varphi$ gedrehtes Koordinatensystem
+$\BS$ mit gemeinsamem Ursprung. Derselbe Punkt $P$ hat in beiden Systemen
+verschiedene Koordinaten: Aus $\BS$ gesehen ist sein Ortsvektor um $-\varphi$
+gedreht, $\vec r\,' = D(-\varphi)\,\vec r$.}
+\label{fig:koordinaten-drehung}
+\end{figure}
+
+% ======================================================================
+\section{Krummlinige Koordinaten}
+\label{sec:krummlinige-koordinaten}
+% ======================================================================
+
+Kartesische Koordinaten sind an Probleme mit ebenen Begrenzungen angepasst.
+Hat ein Problem eine Dreh-, Zylinder- oder Kugelsymmetrie, so hängen die
+Grössen nur von einer oder zwei krummlinigen Koordinaten ab, und Gleichungen
+wie Integrale vereinfachen sich entsprechend.
+
+\subsection{Polarkoordinaten}
+\label{sec:polarkoordinaten}
+
+In der Ebene beschreibt man einen Punkt durch seinen Abstand $r$ vom Ursprung
+und den Winkel $\varphi$ gegen die $x$-Achse (\cref{fig:polar}):
+\begin{equation}
+  \vec r(t) = r(t)\,\uv r\bigl(\varphi(t)\bigr),\qquad
+  \uv r = \spvz{\cos\varphi}{\sin\varphi},\qquad
+  \uv\varphi = \spvz{-\sin\varphi}{\cos\varphi} .
+\end{equation}
+Dabei ist $r$ eine Länge, $\uv r$ die Richtung; $\uv\varphi$ steht senkrecht auf
+$\uv r$ und zeigt in Richtung wachsender $\varphi$. Achtung: $\uv\varphi$ ist ein
+Vektor, $\varphi$ ein Winkel. Die Basisvektoren drehen sich bei der Bewegung
+mit, ihre Ableitungen folgen aus der Kettenregel:
+\begin{equation}
+  \dot{\uv r} = \dot\varphi\,\uv\varphi,\qquad
+  \dot{\uv\varphi} = -\dot\varphi\,\uv r .
+\end{equation}
+Mit der Produktregel ergeben sich Geschwindigkeit und Beschleunigung
+(\cref{satz:polar-allgemein}),
+\begin{equation}
+  \dot{\vec r} = \dot r\,\uv r + r\dot\varphi\,\uv\varphi,\qquad
+  \ddot{\vec r} = \bigl(\ddot r - r\dot\varphi^2\bigr)\,\uv r
+               + \bigl(2\dot r\dot\varphi + r\ddot\varphi\bigr)\,\uv\varphi .
+\end{equation}
+Der Term $-r\dot\varphi^2$ ist die Zentripetalbeschleunigung der
+Kreisbewegung, $r\ddot\varphi$ die Winkelbeschleunigung; $2\dot r\dot\varphi$
+tritt nur auf, wenn sich Abstand und Winkel gleichzeitig ändern (etwa auf einer
+Spirale).
+
+\subsection{Zylinderkoordinaten}
+\label{sec:zylinderkoordinaten}
+
+Für Körper mit einer Symmetrieachse ($z$-Achse) beschreibt man einen Punkt
+durch den Abstand $r$ von der Achse, den Winkel $\varphi$ und die Höhe $z$:
+\begin{equation}
+  x = r\cos\varphi,\qquad y = r\sin\varphi,\qquad z = z .
+\end{equation}
+Das Volumenelement ist ein «Klötzchen» mit den Kantenlängen $\dd r$,
+$r\,\dd\varphi$ und $\dd z$ (\cref{fig:zylinder-dv}):
+\begin{equation}
+  \dd V = r\,\dd r\,\dd\varphi\,\dd z
+  \qquad\text{(kartesisch: } \dd V = \dd x\,\dd y\,\dd z\text{)} .
+\end{equation}
+Der Abstand von der $z$-Achse ist in Zylinderkoordinaten einfach $r_\perp = r$;
+das macht sie für Trägheitsmomente (\cref{sec:traegheitsmomente}) bequem. Die
+Kunst besteht meist darin, die Integrationsgrenzen richtig zu wählen, etwa
+$0\le r\le R(z)$ beim Kegel.
+
+\subsection{Kugelkoordinaten}
+\label{sec:kugelkoordinaten}
+
+Kugelkoordinaten\index{Kugelkoordinaten} übertragen die Idee der
+Polarkoordinaten auf den Raum. Ein Punkt wird beschrieben durch
+(\cref{fig:kugelkoordinaten})
+\begin{itemize}
+  \item den Abstand $r\ge0$ vom Ursprung,
+  \item den \emph{Polarwinkel} $0\le\vartheta\le\pi$ zwischen $\vec r$ und der
+        $z$-Achse,
+  \item den \emph{Azimutwinkel} $0\le\varphi<2\pi$ zwischen der $x$-Achse und
+        der Projektion von $\vec r$ in die $xy$-Ebene.
+\end{itemize}
+Dann ist
+\begin{equation}
+  \vec r = \spv xyz = r\spv{\cos\varphi\,\sin\vartheta}{\sin\varphi\,\sin\vartheta}{\cos\vartheta}
+  = r\,\uv r .
+\end{equation}
+Der Vektor $\uv r$ hat die Länge
+\begin{equation*}
+  \abs{\uv r} = \sqrt{(\cos^2\varphi+\sin^2\varphi)\sin^2\vartheta + \cos^2\vartheta} = 1 .
+\end{equation*}
+Die beiden anderen Basisvektoren sind
+\begin{equation}
+  \uv\varphi = \spv{-\sin\varphi}{\cos\varphi}{0},\qquad
+  \uv\vartheta = \uv\varphi\times\uv r = \spv{\cos\varphi\,\cos\vartheta}{\sin\varphi\,\cos\vartheta}{-\sin\vartheta} ;
+\end{equation}
+$\uv\varphi$ ist derselbe wie bei Polarkoordinaten, und
+$(\uv r,\uv\vartheta,\uv\varphi)$ bilden ein rechtshändiges Orthonormalsystem.
+
+\paragraph{Volumenelement.}
+Das Volumenelement hat drei Kanten:
+\begin{itemize}
+  \item $\dd r$ in radialer Richtung;
+  \item $r\,\dd\vartheta$, ein Bogen auf einem Kreis vom Radius $r$
+        (Bogenmass, \cref{def:bogenmass});
+  \item $r\sin\vartheta\,\dd\varphi$, ein Bogen auf dem Breitenkreis,
+        dessen Radius der Abstand $r\sin\vartheta$ von der $z$-Achse ist.
+\end{itemize}
+Da die drei Kanten aufeinander senkrecht stehen, ist das Volumen ihr Produkt:
+\begin{equation}
+  \dd V = r^2\sin\vartheta\,\dd r\,\dd\vartheta\,\dd\varphi .
+\end{equation}
+Für eine Kugel vom Radius $R$ ist etwa
+\begin{equation*}
+  V = \int_0^R r^2\,\dd r\int_0^\pi\sin\vartheta\,\dd\vartheta\int_0^{2\pi}\dd\varphi
+  = \frac{R^3}{3}\cdot2\cdot2\pi = \frac43\pi R^3 .
+\end{equation*}
+
+\begin{bemerkung}[Konventionen]
+Die Bezeichnungen sind nicht einheitlich. Manche Bücher vertauschen
+$\vartheta$ und $\varphi$ oder messen den zweiten Winkel von der $xy$-Ebene aus
+(wie die geographische Breite). Vor dem Rechnen also immer die Definition
+prüfen.
+\end{bemerkung}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/kugelkoordinaten}
+\caption{Kugelkoordinaten: Abstand $r$ vom Ursprung, Polarwinkel $\vartheta$
+gegen die $z$-Achse und Azimutwinkel $\varphi$ der Projektion in die
+$xy$-Ebene gegen die $x$-Achse.}
+\label{fig:kugelkoordinaten}
+\end{figure}
+
+% ======================================================================
+\section{Mehrdimensionale Integration}
+\label{sec:mehrdim-integration}
+% ======================================================================
+
+Ein eindimensionales Integral summiert infinitesimale Streckenelemente, etwa
+$\int_{x_0}^{x_1}\dd x = x_1 - x_0$. Ebenso kann man Flächenelemente
+$\dd A = \dd x\,\dd y$ oder Volumenelemente $\dd V = \dd x\,\dd y\,\dd z$
+summieren. Mehrfache Integrale rechnet man \emph{von innen nach aussen}: Beim
+inneren Integral sind die Variablen der äusseren Integrale Konstanten.
+
+\begin{beispiel}[Volumen eines Quaders]
+Für einen Quader mit den Kanten $x_0$, $y_0$, $z_0$ ist
+\begin{equation*}
+  V = \int_V\dd V = \int_0^{x_0}\!\!\int_0^{y_0}\!\!\int_0^{z_0}\dd z\,\dd y\,\dd x
+    = \int_0^{x_0}\!\!\int_0^{y_0}z_0\,\dd y\,\dd x
+    = \int_0^{x_0}z_0\,y_0\,\dd x = x_0\,y_0\,z_0 .
+\end{equation*}
+\end{beispiel}
+
+\begin{beispiel}[Masse bei veränderlicher Dichte]
+Bei konstanter Dichte ist $m = \rho V$. Hängt die Dichte vom Ort ab, so
+summiert man die Massenelemente $\dd m = \rho(x,y,z)\,\dd V$ (vgl.\
+\cref{fig:voxel}). Für denselben Quader mit $\rho(x,y,z) = c\,xy$ ($c$
+konstant) ist
+\begin{align*}
+  m &= \int_V\rho\,\dd V
+    = \int_0^{x_0}\!\!\int_0^{y_0}\!\!\int_0^{z_0}c\,xy\,\dd z\,\dd y\,\dd x
+    = c\,z_0\int_0^{x_0}\!\!\int_0^{y_0}xy\,\dd y\,\dd x \\
+    &= c\,z_0\int_0^{x_0}x\,\frac{y_0^2}{2}\,\dd x
+    = c\,z_0\,\frac{y_0^2}{2}\,\frac{x_0^2}{2}
+    = \frac c4\,x_0^2\,y_0^2\,z_0 .
+\end{align*}
+Innen ist $\int_0^{z_0}\dd z = z_0$ (der Integrand hängt nicht von $z$ ab),
+dann $\int_0^{y_0}y\,\dd y = y_0^2/2$ mit $x$ als Konstante, zuletzt
+$\int_0^{x_0}x\,\dd x = x_0^2/2$. 
+\schritt{Kontrolle}Mit
+$\einh c = \si{kg/m^5}$ ist $\einh m = \si{kg/m^5}\cdot\si{m^5} = \si{kg}$.
+\end{beispiel}
+
+\begin{beispiel}[Reihenfolge vertauschen]
+Für $f(x,y) = e^xy - y + 3x^2$ auf $[0,1]\times[0,2]$ ist, das innere
+Integral zuerst und die äussere Variable als Konstante behandelt,
+\begin{align*}
+  \int_0^2\!\!\int_0^1 f\,\dd x\,\dd y
+  &= \int_0^2\bigl[e^xy - xy + x^3\bigr]_0^1\dd y
+   = \int_0^2\bigl((e-2)\,y + 1\bigr)\dd y
+   = 2(e-2) + 2 = 2(e-1), \\
+  \int_0^1\!\!\int_0^2 f\,\dd y\,\dd x
+  &= \int_0^1\Bigl[\tfrac12e^xy^2 - \tfrac12y^2 + 3x^2y\Bigr]_0^2\dd x
+   = \int_0^1\bigl(2e^x - 2 + 6x^2\bigr)\dd x
+   = 2(e-1) .
+\end{align*}
+\end{beispiel}
+
+\begin{satz}[Satz von Fubini]\index{Satz von Fubini}
+Ist $f$ auf dem Rechteck $[a,b]\times[c,d]$ stetig, so darf man die
+Integrationsreihenfolge vertauschen:
+\begin{equation*}
+  \int_c^d\!\!\int_a^b f(x,y)\,\dd x\,\dd y
+  = \int_a^b\!\!\int_c^d f(x,y)\,\dd y\,\dd x
+  = \int_{[a,b]\times[c,d]}f(x,y)\,\dd(x,y) .
+\end{equation*}
+\end{satz}
+Treten in den Grenzen eines inneren Integrals die Variablen eines äusseren auf
+(kein Rechteck), so darf man nicht einfach vertauschen; etwa beim Kegel mit
+$0\le r\le R(z)$ muss die Variable mit den festen Grenzen aussen stehen.
+
+\paragraph{Koordinaten nach der Symmetrie wählen.}
+In kartesischen Koordinaten wird schon die homogene Vollkugel mühsam:
+\begin{equation*}
+  I_z = \rho\int_{-R}^{R}\int_{-\sqrt{R^2-z^2}}^{\sqrt{R^2-z^2}}
+        \int_{-\sqrt{R^2-y^2-z^2}}^{\sqrt{R^2-y^2-z^2}}(x^2+y^2)\,\dd x\,\dd y\,\dd z .
+\end{equation*}
+Man wählt daher Koordinaten, in denen der Körper einfache Grenzen hat:
+\begin{itemize}
+  \item ebenes Gebiet, das bei jeder Drehung um den Ursprung gleich aussieht:
+        Polarkoordinaten;
+  \item Körper, der bei Drehung um \emph{eine} Achse gleich bleibt:
+        Zylinderkoordinaten;
+  \item Körper, der bei Drehungen um jede Achse gleich bleibt:
+        Kugelkoordinaten.
+\end{itemize}
+Beim Wechsel der Koordinaten ändert
+sich das Flächen- bzw.\ Volumenelement um einen Faktor, die
+\emph{Jacobi-Determinante}\index{Jacobi-Determinante} der Transformation
+(Analysis~II):
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Koordinaten & Element & Bereich \\
+\midrule
+Polar $(r,\varphi)$ & $\dd A = r\,\dd r\,\dd\varphi$ & $0\le r$, $0\le\varphi<2\pi$ \\
+Zylinder $(\varrho,\varphi,z)$ & $\dd V = \varrho\,\dd\varrho\,\dd\varphi\,\dd z$ & $0\le\varrho$, $0\le\varphi<2\pi$ \\
+Kugel $(r,\vartheta,\varphi)$ & $\dd V = r^2\sin\vartheta\,\dd r\,\dd\vartheta\,\dd\varphi$ & $0\le\vartheta\le\pi$, $0\le\varphi<2\pi$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+(Abschnitte~\ref{sec:polarkoordinaten}--\ref{sec:kugelkoordinaten}).
+Trägheitsmomente $I = \int r_\perp^2\,\dd m = \int\rho\,r_\perp^2\,\dd V$
+(\cref{sec:traegheitsmomente}) sind die wichtigste Anwendung.
+
+\begin{beispiel}[Vollkugel mit radial veränderlicher Dichte]
+Eine Kugel vom Radius $R$ habe die Dichte
+$\rho(r) = \frac{5a}{r^2}\,e^{-r/b}$ mit $\einh a = \si{kg/m}$ und
+$\einh b = \si{m}$; sie hängt vom Abstand $r$ zum \emph{Mittelpunkt} ab.
+Gesucht ist $I_z$. In Kugelkoordinaten ist der Abstand zur $z$-Achse
+$r_\perp = r\sin\vartheta$. Im Integranden
+$\rho\,r_\perp^2\,\dd V$ kürzt sich der Faktor $1/r^2$ der Dichte gegen den
+Faktor $r^2$ des Volumenelements, und es bleibt
+$5a\,e^{-r/b}\,r^2\sin^3\vartheta$; die $\varphi$-Integration liefert $2\pi$:
+\begin{equation*}
+  I_z = \int_0^R\!\!\int_0^\pi\!\!\int_0^{2\pi}
+        \frac{5a}{r^2}\,e^{-r/b}\,(r\sin\vartheta)^2\,r^2\sin\vartheta
+        \,\dd\varphi\,\dd\vartheta\,\dd r
+      = 10\pi a\int_0^Rr^2e^{-r/b}\,\dd r\int_0^\pi\sin^3\vartheta\,\dd\vartheta .
+\end{equation*}
+Mit $\sin^2 = 1-\cos^2$ und $u = \cos\vartheta$, $\dd u = -\sin\vartheta\,\dd\vartheta$:
+\begin{align*}
+  \int_0^\pi\sin^3\vartheta\,\dd\vartheta
+  &= \int_0^\pi(1-\cos^2\vartheta)\sin\vartheta\,\dd\vartheta
+  = -\int_1^{-1}(1-u^2)\,\dd u \\
+  &= \int_{-1}^{1}(1-u^2)\,\dd u
+  = \Bigl[u - \tfrac13u^3\Bigr]_{-1}^1 = \frac43 .
+\end{align*}
+(Die Grenzen $\vartheta = 0,\pi$ werden zu $u = 1,-1$; das Minuszeichen aus
+$\dd u$ wird durch Vertauschen der Grenzen aufgehoben.) Für das radiale
+Integral integriert man zweimal partiell, jeweils mit dem Polynom als
+abzuleitendem Faktor und $g' = e^{-r/b}$, $g = -b\,e^{-r/b}$:
+\begin{align*}
+  \int r^2e^{-r/b}\,\dd r
+  &= -b\,r^2e^{-r/b} + 2b\int r\,e^{-r/b}\,\dd r , \\
+  \int r\,e^{-r/b}\,\dd r
+  &= -b\,r\,e^{-r/b} + b\int e^{-r/b}\,\dd r
+   = -b\,r\,e^{-r/b} - b^2e^{-r/b} ,
+\end{align*}
+zusammen
+$\int r^2e^{-r/b}\,\dd r = -b\,e^{-r/b}\bigl(r^2 + 2br + 2b^2\bigr)$
+(Kontrolle durch Ableiten). Zwischen $0$ und $R$ ergibt das
+$b\bigl[2b^2 - e^{-R/b}(R^2+2bR+2b^2)\bigr]$, und mit
+$10\pi a\cdot\frac43 = \frac{40\pi a}3$ folgt
+\begin{equation*}
+  I_z = \frac{40\pi ab}{3}\Bigl[2b^2 - e^{-R/b}\bigl(R^2 + 2bR + 2b^2\bigr)\Bigr] .
+\end{equation*}
+Die Masse ist
+$M = 5a\int_0^R\!\int_0^\pi\!\int_0^{2\pi}e^{-r/b}\sin\vartheta
+\,\dd\varphi\,\dd\vartheta\,\dd r = 5a\cdot b\bigl(1-e^{-R/b}\bigr)\cdot2\cdot2\pi
+= 20\pi ab\bigl(1-e^{-R/b}\bigr)$, und mit
+$\frac{40\pi ab/3}{20\pi ab} = \frac23$ wird
+\begin{equation*}
+  I_z = \frac{2M}{3}\,
+        \frac{2b^2 - e^{-R/b}\bigl(R^2 + 2bR + 2b^2\bigr)}{1-e^{-R/b}} .
+\end{equation*}
+
+\schritt{Kontrolle}Die Einheit ist $\si{kg\,m^2}$. Für $b\to\infty$ wird
+$\rho\propto1/r^2$; Entwickeln der Exponentialfunktion bis zur dritten
+Ordnung ergibt dann $I_z\to\frac29MR^2$, was man auch direkt mit
+$\rho = 5a/r^2$ erhält. Die Masse sitzt also stärker innen als bei der
+homogenen Kugel ($\frac25MR^2$).
+\end{beispiel}
+
+\begin{beispiel}[Torus]
+\label{bsp:torus}
+Ein homogener Torus (Dichte $\rho$) entsteht, wenn ein Kreis vom Radius $r$
+im Abstand $R>r$ um die $z$-Achse rotiert (\cref{fig:torus}a). Er ist
+drehsymmetrisch um $z$; wir versuchen Zylinderkoordinaten. Integriert man
+naiv $\varrho$ von $R-r$ bis $R+r$ und $z$ von $-r$ bis $r$, so erhält man
+\begin{align*}
+  \rho\int_{R-r}^{R+r}\!\!\int_0^{2\pi}\!\!\int_{-r}^{r}\varrho^2\,\varrho
+  \,\dd z\,\dd\varphi\,\dd\varrho
+  &= \rho\cdot2r\cdot2\pi\cdot\frac{(R+r)^4 - (R-r)^4}{4} \\
+  &= \pi\rho r\bigl[(R+r)^4 - (R-r)^4\bigr]
+  = 8\pi\rho\bigl(R^3r^2 + Rr^4\bigr),
+\end{align*}
+wobei beim Ausmultiplizieren mit dem binomischen Lehrsatz die geraden
+Potenzen von $r$ wegfallen, $(R+r)^4 - (R-r)^4 = 8R^3r + 8Rr^3$.
+Das ist aber das Trägheitsmoment eines Rings mit \emph{rechteckigem} Querschnitt
+(\cref{fig:torus}b), nicht das des Torus. Den kreisförmigen Querschnitt
+beschreibt man besser mit Polarkoordinaten $(\chi,\vartheta)$ um seinen
+Mittelpunkt:
+\begin{equation*}
+  \varrho = R + \chi\cos\vartheta,\qquad z = \chi\sin\vartheta,\qquad
+  0\le\chi\le r,\quad 0\le\vartheta<2\pi .
+\end{equation*}
+Das Volumenelement ist dann $\dd V = \varrho\,\dd\varphi\cdot\chi\,\dd\chi\,\dd\vartheta$
+(Zylinder- und Polarfaktor), und der Integrand $\rho\,\varrho^2\,\dd V$
+enthält $\varrho^3 = (R+\chi\cos\vartheta)^3$. Mit
+$\int_0^{2\pi}\cos\vartheta\,\dd\vartheta = \int_0^{2\pi}\cos^3\vartheta\,\dd\vartheta = 0$
+und $\int_0^{2\pi}\cos^2\vartheta\,\dd\vartheta = \pi$ folgt
+\begin{align*}
+  I_z &= \rho\int_0^{2\pi}\!\!\int_0^r\!\!\int_0^{2\pi}
+         (R+\chi\cos\vartheta)^3\,\chi\,\dd\varphi\,\dd\chi\,\dd\vartheta \\
+      &= 2\pi\rho\int_0^r\!\!\int_0^{2\pi}
+         \bigl(R^3 + 3R^2\chi\cos\vartheta + 3R\chi^2\cos^2\vartheta
+         + \chi^3\cos^3\vartheta\bigr)\chi\,\dd\vartheta\,\dd\chi \\
+      &= 2\pi\rho\int_0^r\bigl(2\pi R^3\chi + 3\pi R\chi^3\bigr)\dd\chi
+       = 2\pi\rho\Bigl(\pi R^3r^2 + \tfrac34\pi Rr^4\Bigr)
+       = 2\pi^2r^2R\rho\Bigl(R^2 + \tfrac34r^2\Bigr) .
+\end{align*}
+Ebenso ist $M = \rho\int(R+\chi\cos\vartheta)\,\chi\,\dd\varphi\,\dd\chi\,\dd\vartheta
+= 2\pi^2Rr^2\rho$ (Kreisfläche $\pi r^2$ mal Umfang $2\pi R$), also
+\begin{equation*}
+  I_z = M\Bigl(R^2 + \tfrac34r^2\Bigr) .
+\end{equation*}
+
+\schritt{Kontrolle}Für $r\to0$ wird daraus $MR^2$, das Trägheitsmoment eines
+dünnen Rings (\cref{tab:traegheitsmomente}).
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/torus}
+\caption{(a) Querschnitt eines Torus mit den Polarkoordinaten $(\chi,\vartheta)$
+um den Mittelpunkt des Kreisquerschnitts. (b) Ring mit rechteckigem
+Querschnitt, den die naive Integration in Zylinderkoordinaten beschreibt.}
+\label{fig:torus}
+\end{figure}
+
+\begin{beispiel}[Rechteckige Platte um eine Ecke]
+Für eine dünne homogene Platte (Masse $M$, Seiten $a$ und $b$,
+Flächendichte $\sigma = M/(ab)$) und eine Achse senkrecht zur Platte durch
+eine Ecke passt keine der krummlinigen Koordinaten; kartesisch ist
+\begin{equation*}
+  I = \sigma\int_0^a\!\!\int_0^b\bigl(x^2+y^2\bigr)\,\dd y\,\dd x
+    = \sigma\,\frac{a^3b + ab^3}{3} = \frac13M\bigl(a^2+b^2\bigr) .
+\end{equation*}
+Mit dem Satz von Steiner (\cref{sec:steiner}) und dem Abstand
+$d^2 = (a/2)^2 + (b/2)^2$ des Schwerpunkts von der Ecke folgt
+$I_S = I - Md^2 = \frac1{12}M(a^2+b^2)$, in Übereinstimmung mit dem Quader
+aus \cref{sec:traegheitsmomente}.
+\end{beispiel}
+
+% ======================================================================
+\section{Vektoranalysis}
+\label{sec:nabla}
+% ======================================================================
+
+Eine Kraft, die vom Ort abhängt, ist ein Vektorfeld. Ob sie konservativ ist
+und welches Potential zu ihr gehört, sind Fragen über die räumlichen
+Ableitungen dieses Feldes. Die Vektoranalysis stellt die dafür nötigen
+Operationen bereit.
+
+\subsection{Skalar- und Vektorfelder}
+
+Ein \emph{Feld} ist eine Funktion, die jedem Punkt eines Raums $\mathbb R^n$
+einen Wert zuordnet.
+\begin{itemize}
+  \item Ein \emph{Skalarfeld}\index{Skalarfeld}
+        $f:\mathbb R^n\to\mathbb R$, $(x_1,\dots,x_n)\mapsto f(x_1,\dots,x_n)$,
+        ordnet jedem Punkt eine Zahl zu, etwa die Höhe auf einer Landkarte,
+        die Temperatur oder die potentielle Energie $U(\vec r)$.
+  \item Ein \emph{Vektorfeld}\index{Vektorfeld}
+        $\vec v:\mathbb R^n\to\mathbb R^m$ ordnet jedem Punkt einen Vektor zu,
+        etwa die Strömungsgeschwindigkeit von Wasser oder ein Kraftfeld wie
+        das Gravitationsfeld.
+\end{itemize}
+
+\subsection{Partielle Ableitungen}
+
+Die Steigung einer Funktion mehrerer Variablen hängt von der Richtung ab. Man
+definiert die Steigungen in Richtung der Koordinatenachsen, die
+\emph{partiellen Ableitungen}\index{partielle Ableitung}
+\begin{equation}
+  \pdv{f}{x} = \partial_xf,\qquad \pdv{f}{y} = \partial_yf,\qquad \pdv{f}{z} = \partial_zf .
+\end{equation}
+Man leitet nach einer Variablen ab und hält alle anderen fest, behandelt sie
+also wie Konstanten. Für die abzuleitende Variable gelten alle üblichen
+Ableitungsregeln. Beispiele:
+\begin{align*}
+  f(x,y) &= x^2 + 3xy: & \pdv fx &= 2x + 3y, & \pdv fy &= 3x, \\
+  g(x,y) &= x\,e^x + 3\sin y: & \pdv gx &= e^x + x\,e^x, & \pdv gy &= 3\cos y .
+\end{align*}
+
+\subsection{Nabla-Operator und Gradient}
+
+\begin{definition}[Nabla-Operator]\index{Nabla-Operator}
+Der \emph{Nabla-Operator} ist der vektorielle Differentialoperator
+\begin{equation}
+  \grad = \sum_{i=1}^n\uv e_i\,\pdv{}{x_i},\qquad
+  \text{im }\mathbb R^3:\quad
+  \grad = \spv{\partial_x}{\partial_y}{\partial_z} .
+\end{equation}
+Er ist ein Vektor aus Operatoren, der erst durch Anwenden auf ein Feld einen
+Wert erhält. Angewendet auf ein Skalarfeld liefert er den Gradienten, im
+Skalarprodukt mit einem Vektorfeld die Divergenz und im Kreuzprodukt die
+Rotation; alle drei enthalten nur erste partielle Ableitungen.
+\end{definition}
+
+\begin{definition}[Gradient]\index{Gradient}
+Der \emph{Gradient} eines Skalarfelds $f$ ist das Vektorfeld
+\begin{equation}
+  \grad f = \operatorname{grad}f = \spv{\partial f/\partial x}{\partial f/\partial y}{\partial f/\partial z} .
+\end{equation}
+Er zeigt in die Richtung des stärksten Anstiegs von $f$, und sein Betrag
+ist die Steigung in dieser Richtung. Begründung: Für eine kleine Verschiebung
+$\dd\vec r = \dd s\,\hat e$ in Richtung des Einheitsvektors $\hat e$ ist nach
+dem totalen Differential (\cref{sec:totales-differential})
+$\dd f = \grad f\cdot\dd\vec r = \abs{\grad f}\cos\vartheta\,\dd s$, wobei
+$\vartheta$ der Winkel zwischen $\hat e$ und $\grad f$ ist. Die
+Richtungsableitung $\dd f/\dd s = \abs{\grad f}\cos\vartheta$ ist maximal für
+$\vartheta = 0$ und verschwindet für $\vartheta = 90^\circ$. Er steht
+senkrecht auf den Höhenlinien $f = \text{const}$ (\cref{fig:gradient}).
+\end{definition}
+
+\begin{beispiel}[Gradient]
+Für $f(x,y,z) = \tfrac12x^2z^2 - 3yz^2 + xy$ ist
+\begin{equation*}
+  \grad f = \spv{xz^2 + y}{-3z^2 + x}{x^2z - 6yz} .
+\end{equation*}
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/gradient}
+\caption{Skalarfeld $f(x,y)$ (eine Hügellandschaft), dargestellt durch
+Höhenlinien, und sein Gradient (Pfeile). Der Gradient steht senkrecht auf den
+Höhenlinien, zeigt bergauf und ist dort lang, wo die Höhenlinien dicht liegen.
+Die Kraft $\vec F = -\grad U$ zeigt entsprechend bergab.}
+\label{fig:gradient}
+\end{figure}
+
+In der Physik ist die konservative Kraft der negative Gradient der potentiellen
+Energie, $\vec F = -\grad U$ (\cref{satz:gradient}): Sie zeigt in Richtung des
+stärksten \emph{Abfalls} von $U$.
+
+\subsection{Totales Differential}
+\label{sec:totales-differential}
+
+Ändern sich alle Argumente von $f(x,y,z)$ um $\dd x,\dd y,\dd z$, so ändert
+sich $f$ in linearer Ordnung um das \emph{totale Differential}
+\begin{equation}
+  \dd f = \pdv{f}{x}\dd x + \pdv{f}{y}\dd y + \pdv{f}{z}\dd z
+        = \grad f\cdot\dd\vec r .
+\end{equation}
+Insbesondere ist das Wegintegral eines Gradienten wegunabhängig,
+\begin{equation*}
+  \int_{\vec r_1}^{\vec r_2}\grad f\cdot\dd\vec r = \int_{\vec r_1}^{\vec r_2}\dd f
+  = f(\vec r_2) - f(\vec r_1) ,
+\end{equation*}
+und über jede geschlossene Kurve verschwindet es.
+
+\subsection{Divergenz}
+
+\begin{definition}[Divergenz]\index{Divergenz}
+Die \emph{Divergenz} eines Vektorfelds $\vec v:\mathbb R^n\to\mathbb R^n$ ist
+das Skalarfeld
+\begin{equation}
+  \operatorname{div}\vec v = \grad\cdot\vec v = \sum_{i=1}^n\pdv{v_i}{x_i}
+  = \pdv{v_x}{x} + \pdv{v_y}{y} + \pdv{v_z}{z} .
+\end{equation}
+\end{definition}
+
+Die Divergenz beschreibt die \emph{Quellen und Senken} eines Felds. Das
+zeigt die Bilanz des Flusses durch die Oberfläche eines kleinen Quaders mit
+den Kanten $\Delta x,\Delta y,\Delta z$ um den Punkt $P$. Durch die beiden
+Flächen senkrecht zur $x$-Achse tritt netto der Fluss
+\begin{equation*}
+  \bigl[v_x(x+\Delta x) - v_x(x)\bigr]\,\Delta y\,\Delta z
+  \approx \pdv{v_x}{x}\,\Delta x\,\Delta y\,\Delta z
+\end{equation*}
+aus, und entsprechend für $y$ und $z$. Der gesamte austretende Fluss ist also
+$(\grad\cdot\vec v)\,\Delta V$: Die Divergenz ist der Nettoausfluss pro
+Volumen. Bei $\grad\cdot\vec v = 0$ fliesst gleich viel hinein wie heraus, bei
+$\grad\cdot\vec v>0$ liegt eine Quelle, bei $\grad\cdot\vec v<0$ eine Senke
+vor (\cref{fig:divergenz-rotation}, oben).
+
+\begin{beispiel}[Divergenz]
+Für $\vec v(x,y,z) = (xy^2,\,2x^2yz,\,3yz^2)^\top$ ist
+\begin{equation*}
+  \grad\cdot\vec v = y^2 + 2x^2z + 6yz,\qquad
+  (\grad\cdot\vec v)(2,2,1) = 4 + 8 + 12 = 24 .
+\end{equation*}
+\end{beispiel}
+
+\subsection{Rotation}
+
+\begin{definition}[Rotation]\index{Rotation (Vektorfeld)}
+Die \emph{Rotation} eines Vektorfelds $\vec v:\mathbb R^3\to\mathbb R^3$ ist
+das Vektorfeld
+\begin{equation}
+  \operatorname{rot}\vec v = \grad\times\vec v
+  = \spv{\partial_x}{\partial_y}{\partial_z}\times\spv{v_x}{v_y}{v_z}
+  = \spv{\partial_yv_z - \partial_zv_y}{\partial_zv_x - \partial_xv_z}{\partial_xv_y - \partial_yv_x} .
+\end{equation}
+\end{definition}
+
+Die Rotation beschreibt die \emph{Wirbel} eines Felds. Analog zur Divergenz
+betrachtet man das Wegintegral (\cref{sec:wegintegral}) längs des Rands eines
+kleinen Rechtecks mit den Kanten $\Delta x,\Delta y$ in der $xy$-Ebene, im
+Gegenuhrzeigersinn durchlaufen.
+\begin{itemize}
+  \item Die beiden Seiten parallel zur $y$-Achse liefern
+        \begin{equation*}
+          \bigl[v_y(x+\Delta x) - v_y(x)\bigr]\Delta y\approx\partial_xv_y\,\Delta x\,\Delta y .
+        \end{equation*}
+  \item Die beiden Seiten parallel zur $x$-Achse liefern
+        \begin{equation*}
+          -\bigl[v_x(y+\Delta y) - v_x(y)\bigr]\Delta x\approx-\partial_yv_x\,\Delta x\,\Delta y .
+        \end{equation*}
+\end{itemize}
+Die \emph{Zirkulation} um das Rechteck ist also
+$(\grad\times\vec v)_z\,\Delta A$: Die Rotation ist die Zirkulation pro
+Fläche.
+
+Für eine Strömung ist sie proportional zur Winkelgeschwindigkeit, mit
+der sich ein kleines mitgeführtes Schaufelrad bei $P$ drehen würde.
+In der Ebene bleibt nur die $z$-Komponente
+$(\grad\times\vec v)_z = \partial_xv_y - \partial_yv_x$; sie ist positiv bei
+einem Wirbel im Gegenuhrzeigersinn, negativ im Uhrzeigersinn und null bei einer
+wirbelfreien Strömung (\cref{fig:divergenz-rotation}, unten). Für das Feld
+$\vec v = \vec\omega\times\vec r$ eines starr rotierenden Körpers ist
+$\grad\times\vec v = 2\vec\omega$.
+
+\begin{beispiel}[Rotation]
+Für $\vec v(x,y,z) = (x^2y,\,-2xz,\,2yz)^\top$ ist
+\begin{equation*}
+  \grad\times\vec v
+  = \spv{\partial_y(2yz) - \partial_z(-2xz)}{\partial_z(x^2y) - \partial_x(2yz)}{\partial_x(-2xz) - \partial_y(x^2y)}
+  = \spv{2z + 2x}{0}{-2z - x^2} .
+\end{equation*}
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/divergenz-rotation}
+\caption{Oben: Divergenz. Durch das kleine Quadrat um $P$ fliesst gleich viel
+hinein wie hinaus ($\grad\cdot\vec v_1 = 0$), mehr hinaus (Quelle,
+$\grad\cdot\vec v_2>0$) oder mehr hinein (Senke, $\grad\cdot\vec v_3<0$).
+Unten: Rotation. Ein Schaufelrad bei $P$ dreht sich im Gegenuhrzeigersinn
+($(\grad\times\vec v_4)_z>0$), im Uhrzeigersinn ($(\grad\times\vec v_5)_z<0$)
+oder gar nicht ($\grad\times\vec v_6 = \vec0$).}
+\label{fig:divergenz-rotation}
+\end{figure}
+
+\subsection{Wegintegrale}
+\label{sec:wegintegral}
+
+Bei konstanter Kraft und geradem Weg ist die Arbeit
+$W = \vec F\cdot\vec s = \abs{\vec F}\abs{\vec s}\cos\varphi$. Hängt die Kraft
+vom Ort ab und ist der Weg gekrümmt, so zerlegt man den Weg in kleine Stücke
+$\dd\vec s$ und summiert die Beiträge $\dd W = \vec F\cdot\dd\vec s$.
+
+\begin{definition}[Wegintegral]\index{Wegintegral}\index{Linienintegral}
+Ist der Weg $\gamma$ durch $\vec\gamma:[a,b]\to\mathbb R^n$,
+$t\mapsto\vec\gamma(t)$, parametrisiert, so ist $\dd\vec s = \dot{\vec\gamma}(t)\,\dd t$
+und das \emph{Wegintegral} (Linienintegral) des Vektorfelds $\vec v$ längs
+$\gamma$
+\begin{equation}
+  \int_\gamma\vec v\cdot\dd\vec s
+  = \int_a^b\vec v\bigl(\vec\gamma(t)\bigr)\cdot\dot{\vec\gamma}(t)\,\dd t .
+\end{equation}
+Für einen geschlossenen Weg, $\vec\gamma(a) = \vec\gamma(b)$, schreibt man
+$\oint_\gamma\vec v\cdot\dd\vec s$.
+\end{definition}
+
+Man setzt also die Parametrisierung in das Feld ein, denn nur die Werte des
+Felds \emph{auf dem Weg} zählen, bildet das Skalarprodukt mit dem
+Tangentialvektor $\dot{\vec\gamma}$ und integriert über den Parameter
+(\cref{fig:wegintegral}). Vgl.\ die Bogenlänge (\cref{def:bogenlaenge}) und die
+Arbeit (\cref{def:arbeit}).
+
+\begin{beispiel}[Wegintegral]
+Gesucht ist das Wegintegral von $\vec v(x,y) = (y^2,\,-x)^\top$ längs der
+Strecke von $(0,0)$ nach $(1,2)$. Mit $\vec\gamma(t) = (t,\,2t)^\top$,
+$t\in[0,1]$, ist $\dot{\vec\gamma} = (1,2)^\top$ und
+$\vec v(\vec\gamma(t)) = (4t^2,\,-t)^\top$, also
+\begin{equation*}
+  \int_\gamma\vec v\cdot\dd\vec s = \int_0^1\spvz{4t^2}{-t}\cdot\spvz12\,\dd t
+  = \int_0^1\bigl(4t^2 - 2t\bigr)\,\dd t
+  = \Bigl[\tfrac43t^3 - t^2\Bigr]_0^1 = \frac13 .
+\end{equation*}
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/wegintegral}
+\caption{Wegintegral in einem Vektorfeld $\vec v$: Längs des Wegs
+$\vec\gamma(t)$ von $\vec\gamma(a)$ nach $\vec\gamma(b)$ wird in jedem Punkt
+das Skalarprodukt des Felds mit dem Wegelement
+$\dd\vec s = \dot{\vec\gamma}\,\dd t$ aufsummiert. Nur die Feldkomponente
+längs des Wegs trägt bei.}
+\label{fig:wegintegral}
+\end{figure}
+
+\subsection{Konservative Felder und Potential}
+\label{sec:konservative-felder}
+
+Ein Vektorfeld heisst \emph{konservativ}\index{konservatives Feld}, wenn seine
+Wegintegrale nur vom Anfangs- und Endpunkt abhängen, nicht vom Weg dazwischen
+(vgl.\ \cref{fig:konservativ}).
+
+\begin{satz}[Konservative Felder]
+Für ein Vektorfeld $\vec v$ auf einem einfach zusammenhängenden Gebiet (etwa
+dem ganzen $\mathbb R^3$) sind gleichwertig:
+\begin{enumerate}
+  \item $\vec v$ ist konservativ: $\int_\gamma\vec v\cdot\dd\vec s =
+        \int_\xi\vec v\cdot\dd\vec s$ für je zwei Wege $\gamma,\xi$ mit
+        gleichem Anfangs- und Endpunkt.
+  \item Es gibt ein Skalarfeld $\Phi$ mit $\vec v = \grad\Phi$; dann ist
+        $\int_\gamma\vec v\cdot\dd\vec s = \Phi\bigl(\vec\gamma(b)\bigr) -
+        \Phi\bigl(\vec\gamma(a)\bigr)$.
+  \item $\oint_\gamma\vec v\cdot\dd\vec s = 0$ für jeden geschlossenen Weg.
+  \item $\grad\times\vec v = \vec0$.
+\end{enumerate}
+$\Phi$ heisst \emph{Potential} von $\vec v$.
+\end{satz}
+
+In der Physik schreibt man die konservative Kraft als $\vec F = -\grad U$ mit
+der potentiellen Energie $U$; das Minuszeichen ist Konvention
+(\cref{sec:potential}). Es bewirkt, dass $\vec F$ in Richtung des stärksten
+\emph{Abfalls} von $U$ zeigt und dass die Arbeit der Kraft längs eines Weges
+gleich der Abnahme der potentiellen Energie ist,
+$\int_{\vec r_1}^{\vec r_2}\vec F\cdot\dd\vec r = U(\vec r_1) - U(\vec r_2)$.
+Gleichgewichtslagen sind Punkte mit $\grad U = \vec0$, stabil sind die
+Minima von $U$. Die Bedingung
+$\grad\times\vec v = \vec0$ ist der einfachste Test, ob ein Kraftfeld
+konservativ ist (\cref{satz:konservativ-aequivalent}).
+
+\begin{beispiel}[Potential bestimmen]
+Ist $\vec v(x,y,z) = (y\cos x + y,\ \sin x + x,\ 1)^\top$ konservativ? Da $v_z = 1$ konstant ist und $v_x$, $v_y$ nicht von $z$ abhängen, ist
+$\partial_yv_z - \partial_zv_y = 0 - 0 = 0$,
+$\partial_zv_x - \partial_xv_z = 0 - 0 = 0$ und
+$\partial_xv_y - \partial_yv_x = (\cos x + 1) - (\cos x + 1) = 0$, also
+$\grad\times\vec v = \vec0$. Für das Potential muss
+$\partial_x\Phi = v_x$, $\partial_y\Phi = v_y$, $\partial_z\Phi = v_z$
+gelten. Integration der ersten Gleichung nach $x$ ergibt
+\begin{equation*}
+  \Phi = y\sin x + xy + C(y,z) .
+\end{equation*}
+Achtung: Die «Konstante» darf von den übrigen Variablen abhängen. Die zweite
+Gleichung verlangt $\sin x + x + \partial_yC = \sin x + x$, also
+$\partial_yC = 0$ und $C = C(z)$. Die dritte verlangt $C'(z) = 1$, also
+$C = z + C_0$. Damit ist
+\begin{equation*}
+  \Phi(x,y,z) = y\sin x + xy + z + C_0 .
+\end{equation*}
+\end{beispiel}
+
+% ======================================================================
+\section{Kegelschnitte}
+\label{sec:kegelschnitte}
+% ======================================================================
+
+Schneidet man einen Doppelkegel mit einer Ebene, so entstehen Kreise,
+Ellipsen, Parabeln und Hyperbeln, die \emph{Kegelschnitte}\index{Kegelschnitte}.
+Sie sind die Bahnen im Gravitationsfeld (Keplerproblem,
+\cref{sec:kepler}); geschlossene Planetenbahnen sind Ellipsen. Mit einem
+Brennpunkt im Ursprung lauten sie in Polarkoordinaten
+\begin{equation}
+  r(\varphi) = \frac{p}{1+\varepsilon\cos\varphi}
+\end{equation}
+mit dem \emph{Halbparameter} $p$ und der \emph{numerischen Exzentrizität}
+$\varepsilon$ (\cref{fig:kegelschnitte}):
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+$\varepsilon = 0$: Kreis, & $0<\varepsilon<1$: Ellipse, &
+$\varepsilon = 1$: Parabel, & $\varepsilon>1$: Hyperbel.
+\end{tabular}
+\end{center}
+Je grösser $\varepsilon$, desto stärker weicht die Kurve vom Kreis ab.
+
+\begin{satz}[Ellipse in Polarkoordinaten]
+Eine Ellipse mit grosser Halbachse $a$, kleiner Halbachse $b$ und
+Brennpunktabstand $2c$ ($c = \sqrt{a^2-b^2}$) lautet, vom Brennpunkt $F$ aus
+beschrieben,
+\begin{equation}
+  r(\varphi) = \frac{p}{1+\varepsilon\cos\varphi},\qquad
+  p = \frac{b^2}{a},\quad \varepsilon = \frac ca .
+\end{equation}
+\end{satz}
+
+\begin{herleitung}
+\emph{Idee:} Wir verwenden die Gärtnerkonstruktion: Für jeden Punkt der
+Ellipse ist die Summe der Abstände zu den beiden Brennpunkten gleich $2a$.
+Der Punkt $P$ habe vom Brennpunkt $F$ den Abstand $r$ und vom zweiten
+Brennpunkt $F'$ den Abstand $\tilde r$, und $\varphi$ sei der Winkel bei $F$,
+gemessen von der Richtung, die von $F'$ weg zeigt
+(\cref{fig:kegelschnitt-herleitung}). Dann gilt
+\begin{equation*}
+  r + \tilde r = 2a .
+\end{equation*}
+Im rechtwinkligen Dreieck aus $F'$, $P$ und dem Lotfusspunkt von $P$ auf die
+Hauptachse sind die Katheten $2c + r\cos\varphi$ und $r\sin\varphi$, also
+\begin{equation*}
+  \tilde r^2 = (2c + r\cos\varphi)^2 + r^2\sin^2\varphi
+             = r^2 + 4cr\cos\varphi + 4c^2 .
+\end{equation*}
+Mit $\tilde r = 2a - r$ ist $\tilde r^2 = 4a^2 - 4ar + r^2$. Gleichsetzen und
+Auflösen nach $r$ ergibt
+\begin{equation*}
+  4a^2 - 4ar = 4cr\cos\varphi + 4c^2
+  \quad\Longrightarrow\quad
+  r = \frac{a^2 - c^2}{a + c\cos\varphi}
+    = \frac{(a^2-c^2)/a}{1 + (c/a)\cos\varphi}
+    = \frac{p}{1+\varepsilon\cos\varphi}
+\end{equation*}
+mit $p = (a^2-c^2)/a = b^2/a$ und $\varepsilon = c/a$. Für $\varphi = 90^\circ$
+ist $r = p$: Der Halbparameter ist die halbe Sehne senkrecht zur Hauptachse
+durch den Brennpunkt.
+\end{herleitung}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/kegelschnitt-herleitung}
+\caption{Zur Herleitung der Ellipsengleichung: Die Abstände $r$ und
+$\tilde r$ von $P$ zu den Brennpunkten $F$ und $F'$ ergeben zusammen $2a$; im
+rechtwinkligen Dreieck über der Hauptachse hat die waagrechte Kathete die Länge
+$2c + r\cos\varphi$.}
+\label{fig:kegelschnitt-herleitung}
+\end{figure}
+
+% ======================================================================
+\section{Komplexe Zahlen}
+\label{sec:komplex}
+% ======================================================================
+
+Die Gleichung $x^2 + a = 0$ hat für $a>0$ keine reelle Lösung. Man führt
+daher die \emph{imaginäre Einheit} $i$ mit $i^2 = -1$ ein.\footnote{Die oft
+gesehene Schreibweise $i = \sqrt{-1}$ ist irreführend, weil die Wurzel im
+Komplexen nicht wie im Reellen funktioniert; massgebend ist $i^2 = -1$.}
+Eine \emph{komplexe Zahl}\index{komplexe Zahl} $z = \alpha + i\beta$ mit
+Realteil $\alpha = \operatorname{Re}z$ und Imaginärteil
+$\beta = \operatorname{Im}z$ ist ein Paar reeller Zahlen,
+$\mathbb C\cong\mathbb R^2$, also ein Punkt der \emph{komplexen Ebene}
+(\cref{fig:komplexe-ebene}). Addiert wird komponentenweise, multipliziert mit
+$i^2 = -1$, z.\,B.\ $(1-i)(1+i) = 1 + i - i - i^2 = 2$.
+
+Die \emph{komplex Konjugierte}\index{komplex konjugiert} von $z$ ist
+$\bar z = z^* = \alpha - i\beta$, geometrisch die Spiegelung an der reellen
+Achse. Mit ihr erhält man den Betrag,
+\begin{equation*}
+  \abs z = \sqrt{\alpha^2 + \beta^2} = \sqrt{z\,\bar z} ,
+\end{equation*}
+und es gilt $z + \bar z = 2\operatorname{Re}z$: Die Summe einer Zahl und
+ihrer Konjugierten ist reell.
+
+Zentral ist die \emph{Eulersche Formel}\index{Eulersche Formel}
+\begin{equation}
+  e^{i\varphi} = \cos\varphi + i\sin\varphi ,
+\end{equation}
+also
+\begin{equation*}
+  \cos\varphi = \tfrac12\bigl(e^{i\varphi}+e^{-i\varphi}\bigr),\qquad
+  \sin\varphi = \tfrac1{2i}\bigl(e^{i\varphi}-e^{-i\varphi}\bigr) .
+\end{equation*}
+Damit lässt sich jede komplexe Zahl in \emph{Polardarstellung} schreiben,
+\begin{equation}
+  z = r\,e^{i\varphi} = r(\cos\varphi + i\sin\varphi),
+  \qquad r = \abs z\ge0,\quad \varphi\in[0,2\pi) ,
+\end{equation}
+wie bei den Polarkoordinaten (\cref{sec:polarkoordinaten}) mit dem Realteil
+als \enquote{$x$-Achse} und dem Imaginärteil als \enquote{$y$-Achse}. Die
+Multiplikation wird so übersichtlich: Aus
+$z\,w = r_zr_w\,e^{i(\varphi_z+\varphi_w)}$ liest man ab, dass Multiplizieren
+die Beträge multipliziert und die Winkel addiert, also eine Streckung mit einer
+Drehung ist (\cref{fig:komplexe-ebene}).
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/komplexe-ebene}
+\caption{Komplexe Ebene: Das Produkt $z\,w$ hat den Betrag $\abs z\abs w$ und
+den Winkel $\varphi_z + \varphi_w$; die Konjugation $z\mapsto\bar z$ spiegelt
+an der reellen Achse.}
+\label{fig:komplexe-ebene}
+\end{figure}
+
+Die Funktion
+$t\mapsto Ae^{i(\omega t+\varphi_0)}$ beschreibt einen Zeiger der Länge $A$, der
+mit der Winkelgeschwindigkeit $\omega$ umläuft; sein Realteil
+$A\cos(\omega t+\varphi_0)$ ist eine harmonische Schwingung. Wegen
+$\dv{}{t}e^{Bt} = Be^{Bt}$ werden Ableitungen zu Multiplikationen, was lineare
+Differentialgleichungen stark vereinfacht (\cref{sec:lineare-dgl}). Eine reelle
+Schwingung schreibt man daher oft als
+\begin{equation*}
+  \varphi(t) = \varphi_0\cos(\omega t)
+  = \frac{\varphi_0}{2}\,e^{i\omega t} + \text{c.\,c.},
+\end{equation*}
+wobei \enquote{c.\,c.} (complex conjugate) für das konjugiert Komplexe des
+vorangehenden Terms steht; die Summe ist nach $z+\bar z = 2\operatorname{Re}z$
+reell.
+
+% ======================================================================
+\section{Differentialgleichungen}
+\label{sec:dgl}
+% ======================================================================
+
+Die wenigsten Dinge sind statisch. Eine \emph{Differentialgleichung}
+(DGL)\index{Differentialgleichung} verknüpft eine gesuchte Funktion mit ihren
+Ableitungen und beschreibt so, wie sich eine Grösse in Abhängigkeit von einem
+Parameter (Zeit, Ort, Temperatur) ändert. In der Mechanik ist das Newtonsche
+Bewegungsgesetz eine DGL für die Bahn $\vec r(t)$, und das typische Szenario
+ist eine Kraft, die vom Ort oder von der Geschwindigkeit abhängt.
+
+\subsection{Begriffe}
+
+\begin{definition}[Ordnung, linear, homogen]
+\begin{itemize}
+  \item Die \emph{Ordnung} einer DGL ist die höchste vorkommende Ableitung.
+        So hat $x^{(3)} + b\,\dot x - c\,x^{(5)} = a$ die Ordnung~5. In der
+        Mechanik genügen DGL erster und zweiter Ordnung.
+  \item Eine DGL heisst \emph{linear}, wenn die Funktion und ihre Ableitungen
+        nur linear vorkommen (keine Produkte, Potenzen oder Funktionen wie
+        $\sin y$ davon):
+        \begin{equation}
+          f_n(x)\,y^{(n)} + \dots + f_1(x)\,y' + f_0(x)\,y = g(x) .
+        \end{equation}
+  \item Eine lineare DGL heisst \emph{homogen}, wenn $g(x) = 0$ ist, sonst
+        \emph{inhomogen}; $g$ heisst \emph{Störfunktion} oder Inhomogenität.
+\end{itemize}
+\end{definition}
+
+DGL aus der Vorlesung:
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+DGL & Situation & Typ \\
+\midrule
+$\dot x = v_0$ & gleichförmige Bewegung & 1.~Ordnung, linear, inhomogen \\
+$\dot v = a_0$, $\ddot y = -g$ & gleichmässig beschleunigt, freier Fall & linear, inhomogen \\
+$\ddot\varphi = \alpha_0$ & Drehung mit konstanter Winkelbeschleunigung & 2.~Ordnung, linear, inhomogen \\
+$\ddot x = -\frac Dm\,x$ & Federpendel & 2.~Ordnung, linear, homogen \\
+$\ddot\varphi = -\frac gl\sin\varphi$ & Fadenpendel & 2.~Ordnung, \emph{nicht} linear \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Ziel ist die \emph{allgemeine Lösung}, die Menge aller Lösungen. Sie enthält
+bei einer DGL $n$-ter Ordnung $n$ freie Konstanten, die durch $n$
+Anfangsbedingungen festgelegt werden (etwa $x(0)$ und $\dot x(0)$). Es gibt
+Lösungsstrategien für bestimmte Typen von DGL; nicht alle DGL lassen sich
+analytisch lösen.
+
+Physikalisch bedeutsam ist der \emph{Existenz- und Eindeutigkeitssatz}\index{Existenz- und Eindeutigkeitssatz}
+(Picard-Lindelöf): Ist die rechte Seite von $\ddot x = F(x,\dot x,t)/m$ eine
+hinreichend glatte Funktion, so gibt es zu jedem Anfangszustand
+$\bigl(x(0),\dot x(0)\bigr)$ genau eine Lösung. Die Newtonsche Mechanik ist
+damit deterministisch: Ort und Geschwindigkeit zu einem Zeitpunkt legen die
+ganze Bewegung fest, und mehr als diese beiden Angaben braucht man nicht.
+Insbesondere gilt: Hat man auf irgendeinem Weg (etwa durch einen geschickten
+Ansatz) eine Lösung gefunden, die die Anfangsbedingungen erfüllt, so ist es
+\emph{die} Lösung.
+
+Eine DGL $n$-ter Ordnung lässt sich zudem stets als System
+von $n$ DGL erster Ordnung schreiben, für die Bewegungsgleichung etwa
+$\dot x = v$, $\dot v = F/m$; der Zustand ist dann der Punkt $(x,v)$ im
+\emph{Phasenraum}\index{Phasenraum}.
+
+\subsection{Direkte Integration und Trennung der Variablen}
+\label{sec:trennung-variablen}
+
+Hängt die rechte Seite nur vom Parameter ab, $\dot u = a(t)$, so löst man
+durch Integrieren: $u(t) = u(t_0) + \int_{t_0}^ta(\tilde t)\,\dd\tilde t$. So
+folgen etwa aus $\dot v = a_0$ die Formeln der gleichmässig beschleunigten
+Bewegung (\cref{satz:gleichm-beschl}).
+
+\begin{satz}[Trennung der Variablen]\index{Trennung der Variablen}
+Eine DGL erster Ordnung der Form $\dv{u}{t} = a(t)\,h(u)$ löst man, indem man
+alle $u$ auf eine und alle $t$ auf die andere Seite bringt und beide Seiten
+integriert (für $h(u)\ne0$):
+\begin{equation}
+  \int\frac{\dd u}{h(u)} = \int a(t)\,\dd t .
+\end{equation}
+Insbesondere hat die lineare homogene DGL $\dot u = a(t)\,u$ die allgemeine
+Lösung; hier ist $h(u) = u$ und $\int\dd u/u = \ln\abs u$, also
+\begin{equation}
+  \ln\abs u = \int a(t)\,\dd t + c
+  \quad\Longrightarrow\quad
+  u(t) = C\,e^{\int a(t)\,\dd t},\qquad C\in\mathbb R .
+\end{equation}
+Exponenzieren ergibt $\abs u = e^c\,e^{\int a\,\dd t}$; das Vorzeichen von $u$
+und den Faktor $e^c>0$ fasst man zu $C = \pm e^c$ zusammen, und $C = 0$ liefert
+die zuvor ausgeschlossene Lösung $u\equiv0$.
+\end{satz}
+
+Das formale Rechnen mit $\dd u$ und $\dd t$ wie mit Brüchen ist durch die
+Substitutionsregel gerechtfertigt (\cref{sec:integrationsregeln}): Man
+schreibt die DGL als $\dot u(t)/h(u(t)) = a(t)$ und integriert beide Seiten
+nach $t$; links ist $\int\frac{\dot u(t)}{h(u(t))}\,\dd t = \int\frac{\dd u}{h(u)}$
+genau die Substitution $u = u(t)$, $\dd u = \dot u\,\dd t$. Für
+konstantes $a$ ist $u = C\,e^{at}$, etwa die Geschwindigkeit bei laminarer
+Reibung ohne weitere Kräfte, $\dot v = -(b/m)\,v$, also
+$v(t) = v(0)\,e^{-bt/m}$. Auch die Raketengleichung entsteht so
+(\cref{satz:rakete}): Aus $\dd v = -v_\tx{rel}\,\dd m/m$ folgt durch
+Integration $v_1 - v_0 = v_\tx{rel}\ln(m_0/m_1)$.
+
+\begin{beispiel}[Barometrische Höhenformel]\index{Barometrische Höhenformel}
+Wie hängt der Luftdruck $p$ von der Höhe $y$ ab?
+
+\schritt{Kräftegleichgewicht}Wir betrachten eine ruhende
+Luftschicht der Dicke $\Delta y$ und der Grundfläche $A$. Der Druckunterschied
+zwischen Unter- und Oberseite trägt ihr Gewicht:
+\begin{equation*}
+  p(y)\,A - p(y+\Delta y)\,A = \rho(y)\,A\,\Delta y\,g
+  \quad\xrightarrow{\Delta y\to0}\quad
+  \dv{p}{y} = -\rho(y)\,g .
+\end{equation*}
+\schritt{Dichte}Nach dem idealen Gasgesetz $pV = nRT$ ist mit $n = m/M$
+\begin{equation*}
+  \rho = \frac mV = \frac{Mp}{RT} ,
+\end{equation*}
+mit der molaren Masse $M$ der Luft und der Gaskonstanten $R$. Damit ist
+$\dd p/\dd y$ proportional zu $p$ selbst.
+
+\schritt{Isotherme Atmosphäre}Bei konstanter Temperatur $T$ folgt durch
+Trennung der Variablen
+\begin{equation*}
+  \dv{p}{y} = -\frac{Mg}{RT}\,p
+  \quad\Longrightarrow\quad
+  \int_{p_0}^{p}\frac{\dd p}{p} = -\frac{Mg}{RT}\int_0^y\dd y
+  \quad\Longrightarrow\quad
+  p(y) = p_0\,e^{-Mgy/(RT)}
+\end{equation*}
+mit dem Druck $p_0$ bei $y = 0$; das linke Integral ist
+$\ln p - \ln p_0 = \ln(p/p_0)$, und Exponenzieren liefert die Formel. Die
+Konstante $RT/(Mg)$ hat die Dimension einer Länge (Skalenhöhe, für
+$T = 288\,\mathrm K$ etwa $8.4\,\mathrm{km}$): Auf dieser Höhendifferenz fällt
+der Druck um den Faktor $e$.
+
+\schritt{Linear abnehmende Temperatur}Nun sei $T(y) = T_0 - \Gamma y$ (in der
+unteren Atmosphäre etwa $\Gamma\approx6.5\,\mathrm{K/km}$), also
+$\rho = Mp/(RT(y))$. Mit der Stammfunktion (Substitution
+$u = T_0-\Gamma y$, $\dd u = -\Gamma\,\dd y$)
+\begin{equation*}
+  \int\frac{\dd y}{T_0-\Gamma y} = -\frac1\Gamma\ln(T_0-\Gamma y)
+\end{equation*}
+ergibt die Trennung der Variablen
+\begin{gather*}
+  \int_{p_0}^{p}\frac{\dd p}{p} = -\frac{Mg}{R}\int_0^y\frac{\dd y}{T_0-\Gamma y}
+  \quad\Longrightarrow\quad
+  \ln\frac{p}{p_0} = \frac{Mg}{R\Gamma}\ln\Bigl(1-\frac{\Gamma y}{T_0}\Bigr)
+  \\
+  \Longrightarrow\quad
+  p(y) = p_0\Bigl(1-\frac{\Gamma y}{T_0}\Bigr)^{Mg/(R\Gamma)} .
+\end{gather*}
+\schritt{Kontrolle}Für $\Gamma\to0$ geht dies in die isotherme Formel über:
+Mit $\ln(1-x) = -x + \mathcal O(x^2)$ (\cref{sec:taylor}) ist
+\begin{equation*}
+  \frac{Mg}{R\Gamma}\ln\Bigl(1-\frac{\Gamma y}{T_0}\Bigr)
+  = \frac{Mg}{R\Gamma}\Bigl(-\frac{\Gamma y}{T_0} + \mathcal O(\Gamma^2)\Bigr)
+  \to -\frac{Mgy}{RT_0} .
+\end{equation*}
+Beide Modelle liefern ähnliche Kurven (\cref{fig:barometrisch}).
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/barometrisch}
+\caption{Luftdruck $p/p_0$ als Funktion der Höhe für konstante Temperatur
+$T = 288\,\mathrm K$ und für linear abnehmende Temperatur
+($T_0 = 288\,\mathrm K$, $\Gamma = 6.5\,\mathrm{K/km}$).}
+\label{fig:barometrisch}
+\end{figure}
+
+\subsection{Inhomogene lineare DGL erster Ordnung}
+\label{sec:variation-konstanten}
+
+Kommt zur linearen homogenen DGL ein Term hinzu, der nicht von $y$ abhängt
+(eine \emph{Störfunktion} $h$),
+\begin{equation}
+  \dv yx = f(x)\,y + h(x) ,
+  \label{eq:dgl-erste-inhomogen}
+\end{equation}
+so ist die allgemeine Lösung wieder $y = y_\tx h + y_\tx p$: die allgemeine
+Lösung $y_\tx h = C\exp\bigl(\int f\,\dd x\bigr)$ der homogenen Gleichung
+(\cref{sec:trennung-variablen}) plus eine partikuläre Lösung $y_\tx p$. Diese
+kann man raten (Ansatz vom Typ der rechten Seite, \cref{sec:lineare-dgl}) oder
+systematisch bestimmen.
+
+\begin{satz}[Variation der Konstanten]\index{Variation der Konstanten}
+Man ersetzt in der homogenen Lösung die Konstante durch eine Funktion,
+$y_\tx p(x) = C(x)\exp\bigl(\int f\,\dd x\bigr)$. Nach der Produktregel ist
+$y_\tx p' = C'(x)\,e^{\int f\,\dd x} + C(x)\,f(x)\,e^{\int f\,\dd x}$, denn
+$\dv{}{x}e^{\int f\,\dd x} = f(x)\,e^{\int f\,\dd x}$ (Kettenregel und
+Hauptsatz). Einsetzen in \eqref{eq:dgl-erste-inhomogen} ergibt
+\begin{equation*}
+  C'(x)\,e^{\int f\,\dd x} + C(x)f(x)\,e^{\int f\,\dd x}
+  = f(x)\,C(x)\,e^{\int f\,\dd x} + h(x) ;
+\end{equation*}
+die Terme mit $C(x)$ heben sich weg, und es bleibt
+\begin{equation}
+  C'(x) = h(x)\,e^{-\int f\,\dd x}
+  \quad\Longrightarrow\quad
+  y_\tx p(x) = \Bigl(\int h(x)\,e^{-\int f\,\dd x}\,\dd x\Bigr)\,
+               e^{\int f\,\dd x} .
+\end{equation}
+\end{satz}
+Wie aufwendig das Integral ist, hängt von $h$ und $y_\tx h$ ab. Die
+Integrationskonstante darf man dabei null setzen, denn sie liefert nur einen
+weiteren Beitrag zu $y_\tx h$.
+
+\begin{beispiel}[$y' = 5y + x^2$]
+Homogen ist $y' = 5y$, also $\int\dd y/y = \int5\,\dd x$, $\ln y = 5x + c$ und
+$y_\tx h = \tilde C\,e^{5x}$. Mit $y_\tx p = \tilde C(x)\,e^{5x}$, also $f = 5$ und $h = x^2$, folgt
+$\tilde C'(x) = h\,e^{-\int f\,\dd x} = x^2e^{-5x}$. Zweimal partiell integriert
+(\cref{sec:integrationsregeln}), jeweils mit $g' = e^{-5x}$,
+$g = -\frac15e^{-5x}$ und dem Polynom als $f$, das dabei um einen Grad
+sinkt:
+\begin{align*}
+  \int x^2e^{-5x}\,\dd x
+  &= -\frac{x^2e^{-5x}}5 + \frac25\int x\,e^{-5x}\,\dd x
+   = -\frac{x^2e^{-5x}}5 + \frac25\Bigl(-\frac{x\,e^{-5x}}5
+     + \frac15\int e^{-5x}\,\dd x\Bigr) \\
+  &= -\frac{x^2e^{-5x}}5 - \frac{2x\,e^{-5x}}{25} - \frac{2e^{-5x}}{125}
+   = -\frac{25x^2 + 10x + 2}{125}\,e^{-5x} ,
+\end{align*}
+wobei $\int e^{-5x}\,\dd x = -\frac15e^{-5x}$ verwendet und auf den Nenner
+$125$ gebracht wurde. Multiplikation mit $e^{5x}$ ergibt
+$y_\tx p = -\frac{1}{125}(25x^2 + 10x + 2)$ und
+\begin{equation*}
+  y(x) = \tilde C\,e^{5x} - \frac{25x^2 + 10x + 2}{125} .
+\end{equation*}
+
+\schritt{Kontrolle}$y_\tx p' = -\frac{50x+10}{125}$ und
+$5y_\tx p + x^2 = -\frac{25x^2+10x+2}{25} + x^2 = -\frac{10x+2}{25}
+= -\frac{50x+10}{125}$. Weil die Störfunktion ein Polynom ist, hätte auch
+der Ansatz $y_\tx p = ax^2 + bx + c$ zum Ziel geführt
+(\cref{fig:dgl-erste-ordnung}).
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/dgl-erste-ordnung}
+\caption{Lösung von $y' = 5y + x^2$: homogener Anteil (grün), partikulärer
+Anteil (blau) und Gesamtlösung (rot) für $\tilde C = 0.05$.}
+\label{fig:dgl-erste-ordnung}
+\end{figure}
+
+\begin{bemerkung}
+Manchmal hilft schon Umformen. Die DGL $y' = 5xy - 2x = x(5y-2)$ lässt sich
+direkt trennen: $\int\dd y/(5y-2) = \int x\,\dd x$ ergibt (Substitution
+$u = 5y-2$, $\dd u = 5\,\dd y$)
+$\frac15\ln\abs{5y-2} = \frac{x^2}2 + c$, also $5y - 2 = \pm e^{5c}e^{5x^2/2}$
+und $y(x) = \tilde C\,e^{5x^2/2} + \frac25$. Mit $y_\tx h = \tilde C\,e^{5x^2/2}$ und
+dem Ansatz $y_\tx p = ax + b$ findet man ebenso $a = 0$, $b = \frac25$.
+\end{bemerkung}
+
+\subsection{Lineare DGL mit konstanten Koeffizienten}
+\label{sec:lineare-dgl}
+
+Die Bewegungsgleichung ist meist eine gewöhnliche DGL zweiter Ordnung. Wir
+betrachten
+\begin{equation}
+  \ddot y + a_1\,\dot y + a_0\,y = f(t)
+  \label{eq:dgl-linear}
+\end{equation}
+mit Konstanten $a_0$, $a_1$ und der zugehörigen homogenen Gleichung
+($f = 0$). Für lineare homogene DGL gilt das \emph{Superpositionsprinzip}:
+Jede Linearkombination von Lösungen ist wieder eine Lösung.
+
+\begin{satz}[Struktur der Lösung]
+Die allgemeine Lösung der inhomogenen linearen DGL ist
+\begin{equation}
+  y(t) = y_\tx h(t) + y_\tx p(t) .
+\end{equation}
+Dabei ist $y_\tx h$ die allgemeine Lösung der zugehörigen homogenen DGL (sie
+enthält die freien Konstanten) und $y_\tx p$ \emph{eine} beliebige
+\emph{partikuläre} Lösung der inhomogenen DGL.
+\end{satz}
+
+Der Grund ist die Linearität: Sind $y_1$ und $y_2$ zwei Lösungen der
+inhomogenen Gleichung, so hebt sich beim Einsetzen der Differenz $y_1-y_2$ die
+rechte Seite $f$ heraus, und die Differenz löst die homogene Gleichung. Jede
+Lösung unterscheidet sich also von einer festen partikulären Lösung um eine
+homogene. Physikalisch ist $y_\tx p$ die Antwort auf den äusseren Antrieb und
+$y_\tx h$ die freie Bewegung des Systems, die man hinzufügen muss, um die
+Anfangsbedingungen zu erfüllen. Beim getriebenen Oszillator ist das genau die
+Zerlegung in den stationären Zustand und den Einschwingvorgang
+(\cref{sec:erzwungen-loesung}).
+
+\paragraph{Homogener Teil: Exponentialansatz.}
+
+\schritt{Idee}Gesucht ist eine Funktion, deren Ableitungen zu ihr selbst
+proportional sind, damit sich alle Terme aufheben können; das leistet die
+Exponentialfunktion.
+
+\schritt{Ansatz}Mit dem \emph{Exponentialansatz}
+(Euler-Ansatz)\index{Exponentialansatz} $y_\tx h = e^{\lambda t}$ wird aus
+der homogenen Gleichung
+\begin{equation*}
+  \lambda^2e^{\lambda t} + a_1\lambda\,e^{\lambda t} + a_0\,e^{\lambda t} = 0 .
+\end{equation*}
+Da $e^{\lambda t}\ne0$ ist, darf man dividieren und erhält das
+\emph{charakteristische Polynom}\index{charakteristische Gleichung}
+\begin{equation}
+  \lambda^2 + a_1\lambda + a_0 = 0
+  \quad\Longrightarrow\quad
+  \lambda_{1,2} = -\frac{a_1}2\pm\sqrt{\Bigl(\frac{a_1}2\Bigr)^2 - a_0} .
+\end{equation}
+Je nach Vorzeichen des Radikanden gibt es drei Fälle:
+\begin{enumerate}
+  \item $(a_1/2)^2>a_0$: zwei reelle, verschiedene Nullstellen,
+        $y_\tx h = A\,e^{\lambda_1t} + B\,e^{\lambda_2t}$.
+  \item $(a_1/2)^2 = a_0$: eine doppelte Nullstelle $\lambda = -a_1/2$; die
+        zweite Lösung ist $t\,e^{\lambda t}$, also
+        $y_\tx h = (A + Bt)\,e^{\lambda t}$.
+
+        \emph{Prüfung:} Mit $y = t\,e^{\lambda t}$ ist
+        \begin{equation*}
+          \dot y = (1+\lambda t)\,e^{\lambda t},\qquad
+          \ddot y = (2\lambda + \lambda^2t)\,e^{\lambda t} ;
+        \end{equation*}
+        eingesetzt ergibt sich
+        \begin{equation*}
+          \bigl[t(\lambda^2 + a_1\lambda + a_0) + (2\lambda + a_1)\bigr]
+          e^{\lambda t} = 0 ,
+        \end{equation*}
+        da beide Klammern für die doppelte Nullstelle verschwinden.
+  \item $(a_1/2)^2<a_0$: zwei komplex konjugierte Nullstellen
+        $\lambda_{1,2} = \alpha\pm i\beta$, und
+        \begin{equation*}
+          y_\tx h = e^{\alpha t}\bigl(A\,e^{i\beta t} + B\,e^{-i\beta t}\bigr)
+          = e^{\alpha t}\bigl(C_1\cos\beta t + C_2\sin\beta t\bigr) .
+        \end{equation*}
+        Die reelle Form folgt mit der Eulerschen Formel (\cref{sec:komplex})
+        $e^{\pm i\beta t} = \cos\beta t\pm i\sin\beta t$: Es ist
+        $C_1 = A + B$, $C_2 = i(A - B)$, und reelles $y$ verlangt $B = A^*$.
+\end{enumerate}
+Beim gedämpften Oszillator, $a_1 = 2\delta$ und $a_0 = \omega_0^2$, sind das
+der Kriechfall, der aperiodische Grenzfall und der Schwingfall
+(\cref{sec:gedaempft}).
+
+\paragraph{Inhomogener Teil: Ansatz vom Typ der rechten Seite.}
+Eine partikuläre Lösung findet man meist durch \enquote{geschicktes Raten}: Man
+wählt einen Ansatz, der der Störfunktion $f$ ähnlich ist, setzt ihn in die DGL
+ein und bestimmt die Koeffizienten.
+
+Das Verfahren lässt sich streng begründen
+(Analysis~II); in der Physik~I genügen die Fälle der folgenden Tabelle. Dabei
+sind $p$ und $P$ Polynome gleichen Grades und $\lambda_{1,2}$ die Nullstellen des
+charakteristischen Polynoms.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Störfunktion $f(t)$ & Ansatz für $y_\tx p$ \\
+\midrule
+$p(t)\,e^{\alpha t}$, $\alpha$ keine Nullstelle & $P(t)\,e^{\alpha t}$ \\
+$p(t)\,e^{\alpha t}$, $\alpha$ $l$-fache Nullstelle & $t^l\,P(t)\,e^{\alpha t}$ \\
+$\xi\sin\Omega t + \zeta\cos\Omega t$ & $A\sin\Omega t + B\cos\Omega t$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Hinweise zur Tabelle:
+\begin{itemize}
+  \item Der erste Fall enthält mit $\alpha = 0$ die Polynome.
+  \item Im dritten Fall braucht
+man auch dann Sinus \emph{und} Kosinus, wenn $f$ nur eines von beiden enthält;
+kommen mehrere Frequenzen vor, so nimmt man für jede ein solches Paar.
+  \item Ist $i\Omega$ selbst eine Nullstelle, was nur ohne Dämpfung vorkommt,
+        so multipliziert man den Ansatz wie im zweiten Fall mit $t$.
+\end{itemize}
+
+\begin{beispiel}[Fall mit laminarer Reibung]
+Ein Körper fällt aus der Ruhe, mit laminarer Reibung (\cref{eq:reibung-laminar}):
+$m\dot v = mg - bv$, also $\dot v + \frac bm\,v = g$ ($v$ nach unten positiv).
+Homogener Teil: $v_\tx h = C\,e^{-bt/m}$ (\cref{sec:trennung-variablen}).
+Partikulär: Die Störfunktion $g$ ist konstant, also ein Polynom vom Grad null;
+der Ansatz $v_\tx p = \text{const}$ hat $\dot v_\tx p = 0$ und ergibt
+$\frac bm\,v_\tx p = g$, also $v_\tx p = mg/b$. Die Anfangsbedingung
+$v(0) = C + mg/b = 0$ liefert $C = -mg/b$:
+\begin{equation*}
+  v(t) = \frac{mg}{b}\bigl(1 - e^{-bt/m}\bigr) .
+\end{equation*}
+Für $t\to\infty$ strebt $v$ gegen die Grenzgeschwindigkeit $mg/b$, bei der
+Gewicht und Reibung im Gleichgewicht sind.
+\end{beispiel}
+
+\begin{beispiel}[Gedämpftes Pendel mit periodischem Antrieb]
+\label{bsp:pendel-angetrieben}
+Ein stark gedämpftes Pendel ($\rho>\omega$) wird periodisch angestossen:
+\begin{equation*}
+  \ddot\varphi + 2\rho\,\dot\varphi + \omega^2\varphi = \varepsilon\sin\Omega t .
+\end{equation*}
+\emph{Homogener Teil:} $\lambda^2 + 2\rho\lambda + \omega^2 = 0$ liefert
+$\lambda_\pm = -\rho\pm\sqrt{\rho^2-\omega^2}$ (Kriechfall), also
+$\varphi_\tx h = e^{-\rho t}\bigl(A\,e^{\sqrt{\rho^2-\omega^2}\,t}
++ B\,e^{-\sqrt{\rho^2-\omega^2}\,t}\bigr)$.
+\emph{Partikulärer Teil:} Ansatz
+$\varphi_\tx p = a\sin\Omega t + b\cos\Omega t$. Mit $\dot\varphi_\tx p = \Omega(a\cos\Omega t - b\sin\Omega t)$ und
+$\ddot\varphi_\tx p = -\Omega^2\varphi_\tx p$ wird die linke Seite
+\begin{equation*}
+  (\omega^2-\Omega^2)(a\sin\Omega t + b\cos\Omega t)
+  + 2\rho\Omega(a\cos\Omega t - b\sin\Omega t) .
+\end{equation*}
+Da $\sin\Omega t$ und $\cos\Omega t$ linear unabhängig sind, müssen die
+Koeffizienten beider Funktionen links und rechts einzeln übereinstimmen:
+\begin{equation*}
+  \sin\Omega t:\ (\omega^2-\Omega^2)\,a - 2\rho\Omega\,b = \varepsilon,\qquad
+  \cos\Omega t:\ 2\rho\Omega\,a + (\omega^2-\Omega^2)\,b = 0 .
+\end{equation*}
+Aus der zweiten Gleichung ist $a = -(\omega^2-\Omega^2)\,b/(2\rho\Omega)$;
+eingesetzt in die erste folgt
+$-\bigl[(\omega^2-\Omega^2)^2 + (2\rho\Omega)^2\bigr]\,b/(2\rho\Omega) = \varepsilon$,
+also
+\begin{equation*}
+  b = -\frac{2\rho\Omega\,\varepsilon}{(\omega^2-\Omega^2)^2 + (2\rho\Omega)^2},
+  \qquad
+  a = \frac{(\omega^2-\Omega^2)\,\varepsilon}{(\omega^2-\Omega^2)^2 + (2\rho\Omega)^2},
+\end{equation*}
+also
+\begin{equation*}
+  \varphi_\tx p(t) = \frac{\varepsilon}{(\omega^2-\Omega^2)^2 + (2\rho\Omega)^2}
+  \Bigl[(\omega^2-\Omega^2)\sin\Omega t - 2\rho\Omega\cos\Omega t\Bigr] .
+\end{equation*}
+Für $\Omega = \omega$ verschwindet $\omega^2-\Omega^2$, und es bleibt
+$\varphi_\tx p = -\frac{\varepsilon}{2\rho\Omega}\cos\Omega t$.
+Die allgemeine Lösung ist $\varphi = \varphi_\tx h + \varphi_\tx p$; $A$ und $B$
+folgen aus den Anfangsbedingungen. Obwohl das freie Pendel gar nicht schwingt,
+schwingt das angetriebene nach dem Abklingen von $\varphi_\tx h$ mit der
+Anregungsfrequenz (\cref{fig:pendel-angetrieben}). Dasselbe Verfahren, mit
+komplexem Ansatz, führt in \cref{sec:erzwungen} auf Amplitude und Phase des
+getriebenen Oszillators.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/pendel-angetrieben}
+\caption{Angetriebenes, stark gedämpftes Pendel mit $\rho = 1.5\,\si{s^{-1}}$,
+$\omega = 1\,\si{s^{-1}}$, $\varepsilon = 1\,\si{s^{-2}}$, $\varphi(0) = 0.5$,
+$\dot\varphi(0) = 0$ für zwei Anregungsfrequenzen. Der homogene Anteil (grün)
+klingt ab, übrig bleibt die partikuläre Lösung (blau), die mit $\Omega$
+schwingt.}
+\label{fig:pendel-angetrieben}
+\end{figure}
+
+Bewährtes Vorgehen für physikalische Probleme (vgl.\ \cref{bem:rezept-dgl}):
+\begin{enumerate}
+  \item Kräfte ansetzen und die Bewegungsgleichung aufstellen.
+  \item Falls nötig linearisieren (Taylorentwicklung, \cref{sec:taylor}).
+  \item Homogene Lösung mit dem Exponentialansatz, partikuläre Lösung mit einem
+        Ansatz vom Typ der rechten Seite bestimmen.
+  \item Die Konstanten aus den Anfangsbedingungen bestimmen und das Resultat
+        interpretieren.
+\end{enumerate}
+
+\subsection{Beispiel: Fadenpendel}
+\label{sec:dgl-pendel}
+
+Für ein Fadenpendel der Länge $l$ (Faden masselos, ohne Reibung) liefert die
+Tangentialkomponente des Bewegungsgesetzes (\cref{bsp:fadenpendel})
+\begin{equation*}
+  ml\ddot\varphi = -mg\sin\varphi
+  \quad\Longleftrightarrow\quad
+  \ddot\varphi + \frac gl\sin\varphi = 0 .
+\end{equation*}
+Diese DGL ist nicht linear und lässt sich nur numerisch lösen. Für kleine
+Auslenkungen ist nach Taylor $\sin\varphi = \varphi - \varphi^3/6 + \dots$, und
+mit $\omega_0^2 = g/l$ folgt die lineare DGL des harmonischen Oszillators
+\begin{equation*}
+  \ddot\varphi + \omega_0^2\,\varphi = 0 .
+\end{equation*}
+Der Exponentialansatz liefert $\lambda^2 + \omega_0^2 = 0$, also
+$\lambda = \pm i\omega_0$ und
+$\varphi = A\,e^{i\omega_0t} + B\,e^{-i\omega_0t}$. Mit
+$\dot\varphi = i\omega_0\bigl(A\,e^{i\omega_0t} - B\,e^{-i\omega_0t}\bigr)$
+und den Anfangsbedingungen $\varphi(0) = \varphi_0$, $\dot\varphi(0) = 0$
+folgt (bei $t = 0$ ist $e^{\pm i\omega_0t} = 1$)
+\begin{equation*}
+  A + B = \varphi_0 ,\qquad i\omega_0(A - B) = 0
+  \quad\Longrightarrow\quad A = B = \frac{\varphi_0}2
+\end{equation*}
+und
+\begin{equation*}
+  \varphi(t) = \frac{\varphi_0}2\bigl(e^{i\omega_0t} + e^{-i\omega_0t}\bigr)
+             = \varphi_0\cos(\omega_0t) ,
+\end{equation*}
+wobei $e^{ix} + e^{-ix} = 2\cos x$ verwendet wurde (\cref{sec:komplex}).
+
+\schritt{Mit Dämpfung}Mit laminarer Dämpfung, $\ddot\varphi + 2\delta\dot\varphi + \omega_0^2\varphi = 0$,
+ist im Schwingfall $\lambda = -\delta\pm i\omega$ mit
+$\omega = \sqrt{\omega_0^2-\delta^2}$, und dieselben Anfangsbedingungen ergeben
+\begin{equation*}
+  \varphi(t) = \varphi_0\,e^{-\delta t}\Bigl(\cos\omega t + \frac\delta\omega\sin\omega t\Bigr)
+\end{equation*}
+(vgl.\ \cref{fig:daempfung}).
+
+\begin{bemerkung}[Numerische Lösung]
+Nichtlineare DGL wie $\ddot\varphi = -\omega_0^2\sin\varphi$ löst man
+schrittweise am Computer: Aus $\varphi$ und $\dot\varphi$ zur Zeit $t$
+berechnet man die Werte zur Zeit $t + \Delta t$. Das einfachste Verfahren
+(explizites Euler-Verfahren,
+$\varphi_{k+1} = \varphi_k + \dot\varphi_k\Delta t$,
+$\dot\varphi_{k+1} = \dot\varphi_k + \ddot\varphi_k\Delta t$) erhält die Energie
+nicht: Die Amplitude wächst von Schritt zu Schritt, und der Fehler hängt stark
+von der Schrittweite ab. Verfahren wie Velocity-Verlet sind bei gleicher
+Schrittweite deutlich genauer. Bei grossen Auslenkungen weicht die exakte
+Lösung sichtbar von $\varphi_0\cos\omega_0t$ ab: Die Periode ist grösser.
+\end{bemerkung}
+
+\subsection{Beispiel: Gekoppelte Pendel}
+\label{sec:gekoppelte-pendel}
+
+Zwei gleiche Fadenpendel (Masse $m$, Länge $l$) sind durch eine Feder der
+Federkonstanten $k$ verbunden, die bei $\varphi_1 = \varphi_2 = 0$ entspannt
+ist (\cref{fig:gekoppelte-pendel}). Für kleine Auslenkungen ist die
+Federverlängerung $l(\varphi_1 - \varphi_2)$, und die Bewegungsgleichungen
+lauten mit $\omega_0^2 = g/l$ und $\kappa = k/m$
+\begin{equation*}
+  \ddot\varphi_1 = -\omega_0^2\varphi_1 - \kappa\,(\varphi_1 - \varphi_2),\qquad
+  \ddot\varphi_2 = -\omega_0^2\varphi_2 + \kappa\,(\varphi_1 - \varphi_2) .
+\end{equation*}
+Die beiden Gleichungen sind \emph{gekoppelt}: In jeder kommen beide
+Unbekannten vor.
+
+\schritt{Idee}Wir suchen Kombinationen, die sich unabhängig
+voneinander bewegen. Bei der Addition heben sich die Kopplungsterme
+$\mp\kappa(\varphi_1-\varphi_2)$ weg; bei der Subtraktion addieren sie sich zu
+$-2\kappa(\varphi_1-\varphi_2)$. Für die
+\emph{Normalkoordinaten}\index{Normalkoordinaten}
+$\alpha = \varphi_1 + \varphi_2$ und $\beta = \varphi_1 - \varphi_2$ folgt
+daher
+\begin{equation*}
+  \ddot\alpha = -\omega_0^2\,\alpha,\qquad
+  \ddot\beta = -\bigl(\omega_0^2 + 2\kappa\bigr)\,\beta = -\omega'^2\,\beta,
+  \qquad \omega' = \sqrt{\omega_0^2 + 2\kappa} ,
+\end{equation*}
+zwei entkoppelte harmonische Oszillatoren. In der Mode $\alpha$ schwingen die
+Pendel gleichphasig, die Feder bleibt entspannt ($\omega_0$); in der Mode
+$\beta$ schwingen sie gegenphasig, und die Feder wirkt zusätzlich
+($\omega'>\omega_0$). Wird zur Zeit $t = 0$ nur das erste Pendel um
+$\varphi_0$ ausgelenkt und beide ruhen, so gilt
+$\alpha(0) = \beta(0) = \varphi_0$ und $\dot\alpha(0) = \dot\beta(0) = 0$.
+Wie beim Fadenpendel oben ist dann
+$\alpha = \varphi_0\cos\omega_0t$ und $\beta = \varphi_0\cos\omega't$.
+Zurückgerechnet mit $\varphi_{1,2} = \frac12(\alpha\pm\beta)$ und den
+Identitäten $\cos x + \cos y = 2\cos\frac{x-y}2\cos\frac{x+y}2$,
+$\cos x - \cos y = -2\sin\frac{x-y}2\sin\frac{x+y}2$ (mit $x = \omega_0t$,
+$y = \omega't$) ist
+\begin{align*}
+  \varphi_1(t) &= \tfrac12(\alpha + \beta)
+  = \varphi_0\cos\Bigl(\frac{\omega'-\omega_0}2\,t\Bigr)\cos\Bigl(\frac{\omega'+\omega_0}2\,t\Bigr), \\
+  \varphi_2(t) &= \tfrac12(\alpha - \beta)
+  = \varphi_0\sin\Bigl(\frac{\omega'-\omega_0}2\,t\Bigr)\sin\Bigl(\frac{\omega'+\omega_0}2\,t\Bigr) .
+\end{align*}
+Bei schwacher Kopplung ($\omega'\approx\omega_0$) schwingen beide Pendel mit
+der mittleren Kreisfrequenz $(\omega'+\omega_0)/2$, und ihre Amplituden ändern
+sich langsam mit $(\omega'-\omega_0)/2$: Die Energie pendelt zwischen den
+beiden Pendeln hin und her (\emph{Schwebung}\index{Schwebung},
+\cref{fig:schwebung}).
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/gekoppelte-pendel}
+\caption{Zwei gleiche Fadenpendel, gekoppelt durch eine Feder zwischen den
+Massen. Die Feder ist für $\varphi_1 = \varphi_2$ entspannt und wird bei
+kleinen Auslenkungen um $l(\varphi_1-\varphi_2)$ gedehnt.}
+\label{fig:gekoppelte-pendel}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/schwebung}
+\caption{Gekoppelte Pendel, bei $t = 0$ nur Pendel~1 ausgelenkt
+($\omega' = 1.1\,\omega_0$). Die Schwingung wandert vollständig zu Pendel~2 und
+wieder zurück; gestrichelt die Einhüllenden
+$\pm\varphi_0\cos\bigl(\tfrac{\omega'-\omega_0}2t\bigr)$ und
+$\pm\varphi_0\sin\bigl(\tfrac{\omega'-\omega_0}2t\bigr)$.}
+\label{fig:schwebung}
+\end{figure}

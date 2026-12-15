@@ -1,0 +1,2346 @@
+% ======================================================================
+\chapter{Erhaltungsgrössen der Mechanik}
+\label{kap:erhaltung}
+% ======================================================================
+\kapiteluebersicht
+
+Erhaltungsgrössen sind fundamental: Sie gelten nicht nur in der Mechanik,
+sondern in allen Gebieten der Physik. Bewegungen sind oft so kompliziert, dass
+die Bewegungsgleichung nicht oder nur mit grossem Aufwand gelöst werden kann;
+Erhaltungssätze liefern dann einfache und häufig weitreichende Einsichten,
+ohne dass der genaue Bewegungsablauf bekannt sein muss.
+
+\experiment{Elastische und inelastische Kugel; Newtonpendel; präzedierender
+Reifen.}
+
+\begin{satz}[Noether-Theorem, qualitativ]\index{Noether-Theorem}
+Zu jeder kontinuierlichen Symmetrie eines physikalischen Systems gehört eine
+Erhaltungsgrösse. Insbesondere gilt: Bleiben die physikalischen Gesetze
+unverändert, wenn man
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+  den Zeitnullpunkt verschiebt ($t_0\to t_0'$),      & so folgt & die Energieerhaltung; \\
+  den Ursprung verschiebt ($O\to O'$),               & so folgt & die Impulserhaltung; \\
+  das Koordinatensystem dreht,                        & so folgt & die Drehimpulserhaltung.
+\end{tabular}
+\end{center}
+\end{satz}
+
+Mathematisch ist eine Erhaltungsgrösse ein \emph{erstes Integral} der
+Bewegungsgleichung: eine Funktion $C(\vec r,\dot{\vec r})$, deren Zeitableitung
+entlang jeder Lösung verschwindet. Die Bewegungsgleichung ist zweiter Ordnung;
+ein erstes Integral liefert eine Gleichung, in der nur noch erste Ableitungen
+vorkommen, und reduziert die Ordnung um eins. Für die Verknüpfung zweier
+Zustände genügt dann $C(t_1) = C(t_2)$, ohne dass der Verlauf dazwischen
+bekannt sein muss. Wie die Herleitungen dieses Kapitels zeigen, folgt jede
+Erhaltung aus einer Eigenschaft der Kräfte: Energieerhaltung aus
+$\vec F = -\grad U$, Impulserhaltung aus $\vec F_{1\to2} = -\vec F_{2\to1}$,
+Drehimpulserhaltung aus Zentralkräften.
+
+% ----------------------------------------------------------------------
+\section{Energie}
+\label{sec:energie}
+% ----------------------------------------------------------------------
+
+Die erste Erhaltungsgrösse gehört zur Invarianz unter Zeitverschiebung. In
+der Mechanik lässt sie sich konkret aus der Bewegungsgleichung gewinnen:
+Multipliziert man $m\dot{\vec v} = \vec F$ skalar mit $\vec v$, so steht links
+die Zeitableitung von $\frac12mv^2$ (\cref{sec:ekin}). Die Energie ist der
+allgemeine Begriff, der diese Rechnung über die Mechanik hinaus fortsetzt.
+
+\begin{satz}[Energieerhaltung]\index{Energieerhaltung}
+\label{satz:energieerhaltung}
+In einem abgeschlossenen System ändert sich die Gesamtenergie nicht. Energie
+kann aber zwischen verschiedenen Energieformen umgewandelt werden.
+\end{satz}
+
+\subsection{Energie als Systemeigenschaft}
+
+Energie ist eine Eigenschaft eines \emph{Systems}. Wie in
+\cref{sec:innere-aeussere} unterscheidet man:
+
+\begin{definition}[Offenes und abgeschlossenes System]\index{System!offenes}\index{System!abgeschlossenes}
+In einem \emph{offenen System} wirken äussere Kräfte über die Systemgrenzen
+hinweg. In einem \emph{abgeschlossenen System} wirken nur innere Kräfte.
+\end{definition}
+
+Zur Beschreibung ist festzulegen, was räumlich zum System gehört und welcher
+Prozess zeitlich (von wann bis wann) betrachtet wird.
+
+\subsection{Energieformen}
+
+Die Energie ist eine skalare Grösse mit der Einheit \emph{Joule}\index{Joule},
+$\einh{E} = \si{J} = \si{N.m} = \si{kg.m^2/s^2}$. Wichtige Energieformen sind:
+\begin{itemize}
+  \item die \emph{kinetische Energie}\index{kinetische Energie} $E_\tx{kin} = \tfrac12 m v^2$
+        (\cref{sec:ekin});
+  \item die \emph{potentielle Energie}\index{potentielle Energie} im Schwerefeld der Erde (Lage- oder
+        Höhenenergie) $E_\tx{pot} = m g h$;
+  \item die \emph{Spannenergie}\index{Spannenergie} einer Feder oder allgemein einer elastischen
+        Verformung, $E_\tx{spann} = \tfrac12 D s^2$;
+  \item die \emph{chemische Energie} (z.\,B.\ in Nahrungsmitteln wie Schokolade);
+  \item die \emph{innere Energie}\index{innere Energie} (Wärme);
+  \item die in Feldern gespeicherte Energie (elektrische, magnetische,
+        gravitative Feldenergie).
+\end{itemize}
+Im Folgenden wird die kinetische Energie meist mit $T$, die potentielle mit
+$U$ bezeichnet.
+
+\subsection{Energieerhaltung im abgeschlossenen System}
+
+Für ein abgeschlossenes System gilt
+\begin{equation}
+  \dv{E_\tx{ges}}{t} = 0
+  \qquad\iff\qquad
+  \sum_i E_i(t_1) = \sum_i E_i(t_2) .
+\end{equation}
+Es finden lediglich Umwandlungen zwischen den Energieformen statt.
+
+\begin{beispiel}[Stabhochsprung]
+\label{bsp:stabhochsprung}
+\schritt{Gesucht}Die erreichbare Höhe des Schwerpunkts.
+
+\schritt{System}Springer und Stab; Luftreibung wird vernachlässigt, sodass das System in guter
+Näherung abgeschlossen ist.
+
+\schritt{Idee}Energieerhaltung zwischen dem Einstich
+(1) und dem höchsten Punkt (2), ohne den komplizierten Bewegungsablauf
+dazwischen zu kennen:
+\begin{equation*}
+  E_{\tx{kin},1} + E_{\tx{pot},1} + E_{\tx{chem},1}
+  = E_{\tx{kin},2} + E_{\tx{pot},2} + E_{\tx{chem},2} .
+\end{equation*}
+\schritt{Annahmen}
+\begin{enumerate}[label=(\roman*)]
+  \item $E_{\tx{chem},1} \approx E_{\tx{chem},2}$;
+  \item $E_{\tx{kin},2} = 0$ im höchsten Punkt;
+  \item $E_{\tx{pot},1} = 0$ (der Nullpunkt der potentiellen Energie ist frei
+        wählbar).
+\end{enumerate}
+
+\schritt{Rechnung}Dann bleibt $E_{\tx{kin},1} = E_{\tx{pot},2}$, also
+\begin{equation*}
+  \tfrac12 m v_1^2 = m g\,\Delta h
+  \quad\Longrightarrow\quad
+  \Delta h = \frac{v_1^2}{2g} .
+\end{equation*}
+Die Masse kürzt sich heraus.
+
+\schritt{Zahlen}Mit der Sprintgeschwindigkeit $v_1 \approx \SI{10}{m/s}$
+(Männer) ergibt sich
+\begin{equation*}
+  \Delta h = \frac{(\SI{10}{m/s})^2}{2\cdot\SI{9.81}{m/s^2}} \approx \SI{5.1}{m} ,
+\end{equation*}
+mit \SI{9}{m/s} (Frauen) entsprechend \SI{4.1}{m}.
+
+\schritt{Kontrolle}Zusammen mit der Anfangshöhe des Schwerpunkts von rund \SI{1}{m}
+liegt dies nahe bei den Weltrekorden von etwa \SI{6}{m} bzw.\ \SI{5}{m}.
+(Tatsächlich ist $\Delta E_\tx{chem}\ne0$ und $v_1$ etwas kleiner als die
+Sprintgeschwindigkeit; die beiden Effekte gleichen sich teilweise aus.)
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/stabhochsprung}
+\caption{Stabhochsprung: Die kinetische Energie beim Einstich wird (über die Spannenergie des Stabs) in potentielle Energie umgewandelt; die Gesamtenergie bleibt gleich.}
+\label{fig:stabhochsprung}
+\end{figure}
+
+\subsection{Arbeit und Leistung}
+\label{sec:arbeit}
+
+In einem offenen System wirken äussere Kräfte, und die Gesamtenergie ist im
+Allgemeinen nicht konstant. Damit der Energiesatz auch hier brauchbar bleibt,
+muss man angeben, wie viel Energie über die Systemgrenze fliesst, und zwar
+durch die Kräfte, die dort angreifen.
+
+\begin{definition}[Arbeit]\index{Arbeit}
+\label{def:arbeit}
+Die über die Systemgrenzen zu- oder abgeführte Energie heisst
+\emph{(mechanische) Arbeit} $W$:
+\begin{equation}
+  E_\tx{ges}(t_2) - E_\tx{ges}(t_1) = W .
+  \label{eq:energiesatz-offen}
+\end{equation}
+Für eine konstante Kraft $\vec F$ längs eines geraden Wegs
+$\Delta\vec r_{12}$ ist
+\begin{equation}
+  W = \vec F\cdot\Delta\vec r_{12},
+\end{equation}
+im allgemeinen Fall (ortsabhängige Kraft, gekrümmter Weg) das
+\emph{Linienintegral}\index{Linienintegral} (Wegintegral)
+\begin{equation}
+  W_{12} = \int_{\vec r_1}^{\vec r_2}\vec F(\vec r)\cdot\dd\vec r
+  = \int_A^B F_\parallel\,\dd s \qquad (\text{\cref{sec:wegintegral}}).
+  \label{eq:arbeit}
+\end{equation}
+Die Einheit ist $\einh{W} = \si{N.m} = \si{J}$.
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/arbeit-schlitten}
+\caption{Arbeit beim Ziehen eines Schlittens: Nur die Kraftkomponente $F_\parallel = F\cos\alpha$ in Richtung der Verschiebung verrichtet Arbeit, $W = \vec F\cdot\Delta\vec r_{12}$.}
+\label{fig:arbeit-schlitten}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/arbeit}
+\caption{Arbeit längs einer Bahn von $A$ nach $B$: Zum Wegelement $\dd\vec r$ trägt nur die Kraftkomponente $F_\parallel$ in Bewegungsrichtung bei, $\dd W = \vec F\cdot\dd\vec r = F\,\dd s\cos\theta$.}
+\label{fig:arbeit}
+\end{figure}
+
+\begin{bemerkung}
+\label{bem:arbeit}
+Zum Begriff der Arbeit:
+\begin{itemize}
+  \item Energie ist eine Systemeigenschaft, eine \emph{Zustandsgrösse}. Arbeit
+        dagegen ist keine Energieform, sondern beschreibt Energie, die
+        «auf dem Weg» übertragen wird.
+  \item Vorzeichen: Für $W>0$ nimmt die Energie des Systems zu, für $W<0$
+        nimmt sie ab.
+  \item Nur die Kraftkomponente $F_\parallel$ parallel zum Weg verrichtet
+        Arbeit. Steht die Kraft senkrecht auf dem Weg, wird keine Arbeit
+        verrichtet.
+\end{itemize}
+\end{bemerkung}
+
+Der letzte Punkt schliesst an die Kinematik an
+(\cref{sec:beschleunigung}): Eine Kraftkomponente parallel zu $\vec v$
+ändert den Betrag der Geschwindigkeit, eine senkrechte nur ihre Richtung.
+Energie ist mit dem Betrag verknüpft, nicht mit der Richtung; daher zählt
+für die Arbeit nur die parallele Komponente, und das Skalarprodukt
+$\vec F\cdot\dd\vec r$ ist genau das richtige Werkzeug, um sie
+herauszufiltern. Formal: Mit $\dd\vec r = \vec v\,\dd t$ ist
+$\dd W = \vec F\cdot\vec v\,\dd t$, also $P = \vec F\cdot\vec v$; eine Kraft
+$\vec F\perp\vec v$ hat in jedem Augenblick die Leistung null.
+
+\begin{definition}[Leistung]\index{Leistung}
+Die \emph{Leistung} ist die Rate, mit der Arbeit verrichtet wird:
+\begin{equation}
+  P = \dot W = \dv{W}{t}, \qquad
+  \einh{P} = \si{J/s} = \si{W} = \si{kg.m^2/s^3}\quad\text{(Watt)}.
+\end{equation}
+\end{definition}
+
+\begin{beispiel}[Spannen einer Feder]
+\label{bsp:feder-arbeit}
+Ein Finger dehnt eine Feder langsam (ohne Beschleunigung) aus der Ruhelage
+$x=0$ bis $x = \pm\ell$. 
+\schritt{Gesucht}Die an der Feder verrichtete Arbeit.
+
+\schritt{Idee}Die Kraft ist ortsabhängig, daher brauchen wir das Wegintegral
+\eqref{eq:arbeit}. Die Feder zieht nach dem Hookeschen Gesetz
+(\cref{def:hooke}) mit $-Dx\,\uv x$ am Finger; nach dem Reaktionsprinzip übt
+der Finger die Kraft $\vec F_{\tx{Finger}\to\tx{Feder}} = D\,x\,\uv x$ aus. Mit
+$\dd\vec r = \dd x\,\uv x$ ist $\vec F\cdot\dd\vec r = Dx\,\dd x$, und die am
+System «Feder» verrichtete Arbeit ist
+\begin{equation*}
+  W = \int_0^{\pm\ell} D\,x\,\dd x = \Bigl[\tfrac12 D x^2\Bigr]_0^{\pm\ell}
+  = \tfrac12 D\ell^2 > 0 .
+\end{equation*}
+Die Energie der Feder nimmt also zu, unabhängig davon, ob sie gedehnt oder
+gestaucht wird. Beim Entspannen ist
+\begin{equation*}
+  W = \int_{\pm\ell}^0 D\,x\,\dd x = \Bigl[\tfrac12 Dx^2\Bigr]_{\pm\ell}^0
+  = -\tfrac12 D\ell^2 < 0 .
+\end{equation*}
+Die in der
+Feder gespeicherte \emph{Spannenergie} ist
+\begin{equation}
+  E_\tx{spann} = \tfrac12 D\ell^2 .
+\end{equation}
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/feder-spannen}
+\caption{Spannen (hier Stauchen) einer Feder: Der Finger drückt mit $Dx\,\uv x$ auf die Feder; die Feder drückt nach dem Reaktionsprinzip mit $-Dx\,\uv x$ auf den Finger. Beide Kräfte greifen im Kontaktpunkt an.}
+\label{fig:feder-spannen}
+\end{figure}
+
+\begin{beispiel}[Gleichförmige Kreisbewegung]
+\emph{Gesucht:} die Arbeit der Zentripetalkraft. 
+\schritt{Idee}Im
+Wegintegral \eqref{eq:arbeit} zählt nur die Kraftkomponente längs des Wegs.
+Die Zentripetalkraft und das Wegelement sind
+\begin{equation*}
+  \vec F_\tx{ZP} = -m\frac{v^2}{R}\,\uv r ,
+  \qquad \dd\vec r = \vec v\,\dd t = v\,\uv\varphi\,\dd t .
+\end{equation*}
+Sie stehen senkrecht aufeinander, und wegen $\uv r\cdot\uv\varphi = 0$ ist
+\begin{equation*}
+  W_{12} = \int_{\vec r_1}^{\vec r_2}\vec F_\tx{ZP}\cdot\dd\vec r
+  = -m\frac{v^3}{R}\int_{t_1}^{t_2}\uv r\cdot\uv\varphi\,\dd t = 0 .
+\end{equation*}
+Die Zentripetalkraft verrichtet keine Arbeit.
+\end{beispiel}
+
+\subsection{Kinetische Energie}
+\label{sec:ekin}
+
+Die Arbeit ist über die Kraft definiert, die Energie ist eine Eigenschaft des
+Körpers. Welche Grösse des Körpers ändert sich um genau die verrichtete
+Arbeit? Die Antwort folgt allein aus $\vec F = m\dot{\vec v}$:
+
+\begin{satz}[Arbeitssatz]\index{Arbeitssatz}
+\label{satz:arbeitssatz}
+Die an einem Massenpunkt verrichtete Arbeit ist gleich der Änderung seiner
+kinetischen Energie:
+\begin{equation}
+  W_{12} = \int_{\vec r_1}^{\vec r_2}\vec F\cdot\dd\vec r
+  = \tfrac12 m v_2^2 - \tfrac12 m v_1^2 .
+\end{equation}
+\end{satz}
+
+\begin{herleitung}
+\emph{Idee:} Im Wegintegral die Kraft mit dem zweiten Newtonschen Axiom durch
+die Geschwindigkeitsänderung ersetzen; dann wird aus dem Integral über den
+Weg ein Integral über die Geschwindigkeit. Mit $\vec F = m\,\dv{\vec v}{t}$ und
+$\dd\vec r = \vec v\,\dd t$ ist
+\begin{equation*}
+  W_{12} = \int_{\vec r_1}^{\vec r_2} m\,\dv{\vec v}{t}\cdot\dd\vec r
+  = \int_{t_1}^{t_2} m\,\dv{\vec v}{t}\cdot\vec v\,\dd t
+  = \int_{\vec v_1}^{\vec v_2} m\,\vec v\cdot\dd\vec v .
+\end{equation*}
+Da das Skalarprodukt kommutativ ist, gilt
+\begin{equation*}
+  \dd(\vec v\cdot\vec v) = \dd\vec v\cdot\vec v + \vec v\cdot\dd\vec v
+  = 2\,\vec v\cdot\dd\vec v ,
+\end{equation*}
+und es folgt
+\begin{equation*}
+  W_{12} = \frac m2\int_{\vec v_1}^{\vec v_2}\dd\bigl(\vec v^{\,2}\bigr)
+  = \Bigl[\frac m2\,\vec v^{\,2}\Bigr]_{\vec v_1}^{\vec v_2}
+  = \frac m2 v_2^2 - \frac m2 v_1^2 . \qedhere
+\end{equation*}
+\end{herleitung}
+
+Der Arbeitssatz erklärt, woher der Ausdruck $\frac12mv^2$ kommt. Für eine
+konstante Kraft längs einer Geraden ist $W = Fs = mas$, und nach
+\cref{sec:einfache-bewegungen} gilt $v^2 - v_0^2 = 2as$. Also ist
+$W = \frac12mv^2 - \frac12mv_0^2$: Die kinetische Energie ist genau die
+Grösse, deren Änderung die verrichtete Arbeit misst. Sie wächst mit dem
+Quadrat der Geschwindigkeit; bei konstanter Bremskraft $F$ ist der Bremsweg
+$s = mv^2/(2F)$, also quadratisch in $v$.
+
+\begin{definition}[Kinetische Energie]\index{Kinetische Energie}
+Die \emph{kinetische Energie} eines Massenpunkts ist
+\begin{equation}
+  T = \tfrac12 m\,\vec v^{\,2} = \frac{\vec p^{\,2}}{2m},
+  \qquad \vec v^{\,2} = \vec v\cdot\vec v = v^2 .
+\end{equation}
+\end{definition}
+
+\subsection{Konservative und dissipative Kräfte}
+\label{sec:konservativ}
+
+Die Arbeit ist ein Wegintegral und hängt im Allgemeinen vom Weg ab: Wer
+einen Schrank über einen Umweg schiebt, verrichtet mehr Arbeit gegen die
+Reibung. Für die Gewichtskraft zählt dagegen nur der Höhenunterschied. Diese
+Unterscheidung entscheidet darüber, ob sich eine potentielle Energie
+definieren lässt.
+
+\begin{definition}[Konservative Kraft]\index{Konservative Kraft}
+\label{def:konservativ}
+Eine Kraft $\vec F(\vec r)$ heisst \emph{konservativ}\index{konservative Kraft}, wenn die von ihr
+verrichtete Arbeit zwischen zwei Punkten nicht von der genauen Bahn abhängt.
+Äquivalent dazu verschwindet die Arbeit längs jedes geschlossenen Wegs:
+\begin{equation}
+  W_\tx{geschlossen} = \oint\vec F\cdot\dd\vec r = 0 .
+\end{equation}
+Äquivalente Kriterien, etwa $\vec\nabla\times\vec F = 0$, stehen in
+\cref{sec:konservative-felder}.
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/konservativ}
+\caption{Bei einer konservativen Kraft ist die Arbeit auf allen Wegen $\Gamma_1$, $\Gamma_2$ zwischen denselben Endpunkten gleich; der geschlossene Weg $\Gamma_1$ hin und $\Gamma_2$ zurück liefert die Arbeit null.}
+\label{fig:konservativ}
+\end{figure}
+
+\begin{definition}[Dissipative Kraft]\index{Dissipative Kraft}
+Eine Kraft, die nicht konservativ ist und mechanische Energie in andere
+Energieformen (z.\,B.\ Wärme) umwandelt, heisst \emph{dissipativ}\index{dissipative Kraft}.
+\end{definition}
+
+\begin{beispiel}[Reibung]
+Die Gleitreibungskraft ist stets der Bewegung entgegengerichtet,
+$\uv F_\tx{R} = -\uv v$. Daher ist $\vec F_\tx{R}\cdot\dd\vec r < 0$ auf jedem
+Wegstück, und längs jedes geschlossenen Wegs gilt
+\begin{equation*}
+  \oint\vec F_\tx{R}\cdot\dd\vec r = -\mu_\tx{G}F_N\oint\dd s < 0 .
+\end{equation*}
+Reibung ist also nicht konservativ; sie entzieht dem bewegten Körper auf jedem
+Weg Energie.
+\end{beispiel}
+
+Der Unterschied liegt in der Abhängigkeit der Kraft. Eine Kraft $\vec F(\vec r)$,
+die nur vom Ort abhängt, kann konservativ sein; durchläuft man einen Weg
+rückwärts, so wechselt $\dd\vec r$ das Vorzeichen, $\vec F$ nicht, und die
+Arbeit kehrt ihr Vorzeichen um. Die Reibung hängt dagegen über $\uv v$ von der
+Bewegungsrichtung ab: Beim Rückweg wechseln \emph{beide}, $\dd\vec r$ und
+$\vec F_\tx R$, das Vorzeichen, und die Arbeit bleibt negativ. Die abgegebene
+Energie erscheint als innere Energie (Wärme) der Oberflächen; die
+Gesamtenergie ist erhalten, die mechanische nicht.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/dissipativ}
+\caption{Reibung als dissipative Kraft: Auf jedem Wegstück des geschlossenen Wegs zeigt $\vec F_\tx{Reib}$ gegen die Bewegung, die Arbeit längs des ganzen Wegs ist daher negativ.}
+\label{fig:dissipativ}
+\end{figure}
+
+\subsection{Potentialfunktionen}
+\label{sec:potential}
+
+Ist die Arbeit wegunabhängig, so hängt sie nur von Anfangs- und Endpunkt ab.
+Dann lässt sie sich als Differenz einer Funktion des Ortes schreiben, die man
+einmal berechnet und danach für jeden Weg verwenden kann.
+
+\begin{definition}[Potentielle Energie]\index{Potentielle Energie}
+\label{def:potential}
+Zu jeder konservativen Kraft $\vec F(\vec r)$ lässt sich eine
+\emph{Potentialfunktion}\index{Potentialfunktion} (potentielle Energie) $U(\vec r)$ definieren:
+\begin{equation}
+  U(\vec r) = U_0 - W = U_0 - \int_{\vec r_0}^{\vec r}\vec F(\vec r\,')\cdot\dd\vec r\,' .
+\end{equation}
+$U$ ist ein Skalarfeld; die Konstante $U_0 = U(\vec r_0)$ ist frei wählbar.
+Wegen der Wegunabhängigkeit ist $U$ wohldefiniert. Die potentielle Energie
+beschreibt die Fähigkeit einer Kraft, Arbeit zu verrichten (Feldenergie).
+\end{definition}
+
+Das Minuszeichen ist eine Buchhaltungsregel: Verrichtet die Kraft positive
+Arbeit (etwa die Schwerkraft an einem fallenden Stein), so wird der Körper
+schneller, und diese Energie muss irgendwoher kommen. Sie kommt aus der
+potentiellen Energie, die um denselben Betrag abnimmt. Weil die Konstante
+$U_0$ frei wählbar ist, hat der Wert von $U$ an einem einzelnen Ort keine
+Bedeutung; messbar sind nur Differenzen, und in $\vec F = -\grad U$ fällt jede
+additive Konstante heraus. Eine konservative Kraft ist
+die Voraussetzung, denn nur wenn die Arbeit vom Weg unabhängig ist, gibt es
+zu jedem Ort einen eindeutigen Wert $U(\vec r)$.
+
+\begin{satz}[Kraft als Gradient]\index{Kraft als Gradient}
+\label{satz:gradient}
+Die konservative Kraft ergibt sich aus ihrer Potentialfunktion als negativer
+Gradient (\cref{sec:nabla}):
+\begin{equation}
+  \vec F(\vec r) = -\grad U(\vec r),
+  \qquad
+  \grad = \spv{\partial/\partial x}{\partial/\partial y}{\partial/\partial z}.
+\end{equation}
+\end{satz}
+
+\begin{herleitung}
+\emph{Idee:} Die Definition von $U$ für zwei benachbarte Punkte $\vec r$ und
+$\vec r + \dd\vec r$ auswerten und mit dem totalen Differential vergleichen.
+Nach \cref{def:potential} ist die Änderung von $U$ längs des kurzen Wegstücks
+$\dd\vec r$ gleich der negativen Arbeit auf diesem Stück,
+\begin{equation*}
+  \dd U = U(\vec r + \dd\vec r) - U(\vec r) = -\vec F\cdot\dd\vec r .
+\end{equation*}
+Andererseits ist nach dem totalen Differential
+(\cref{sec:totales-differential})
+\begin{equation*}
+  \dd U = \pdv Ux\dd x + \pdv Uy\dd y + \pdv Uz\dd z = \grad U\cdot\dd\vec r .
+\end{equation*}
+Beide Ausdrücke gelten für \emph{jede} Richtung von $\dd\vec r$. Wählt man
+nacheinander $\dd\vec r = \dd x\,\uv x$, $\dd y\,\uv y$, $\dd z\,\uv z$, so
+folgt komponentenweise
+\begin{equation*}
+  F_x = -\pdv Ux,\quad F_y = -\pdv Uy,\quad F_z = -\pdv Uz
+  \qquad\Longrightarrow\qquad \vec F = -\grad U . \qedhere
+\end{equation*}
+\end{herleitung}
+
+Der Gradient $\grad U(\vec r_0)$ zeigt in die Richtung des steilsten Anstiegs
+von $U$, sein Betrag ist die Steigung in dieser Richtung. Die Kraft zeigt also
+in die Richtung des steilsten Abstiegs der potentiellen Energie.
+
+\begin{satz}[Charakterisierung konservativer Kräfte]\index{Charakterisierung konservativer Kräfte}
+\label{satz:konservativ-aequivalent}
+Die beiden Aussagen
+\begin{equation*}
+  \oint\vec F\cdot\dd\vec r = 0 \text{ für jeden geschlossenen Weg}
+  \qquad\text{und}\qquad
+  \vec F = -\grad U \text{ für ein Skalarfeld } U
+\end{equation*}
+sind äquivalent.
+\end{satz}
+
+\begin{herleitung}
+\emph{Idee:} Ist die Arbeit wegunabhängig, so kann man ein Potential als
+Arbeit ab einem festen Bezugspunkt definieren; umgekehrt ist das Integral eines
+Gradienten nur von den Endpunkten abhängig, über einen geschlossenen Weg also
+null. Die Richtung «$\Rightarrow$» ist die Konstruktion in \cref{def:potential}. Für
+«$\Leftarrow$» verwendet man das \emph{totale Differential}\index{totales Differential} eines Skalarfelds
+$f(x,y,z)$ (\cref{sec:totales-differential}),
+\begin{equation*}
+  \dd f = \pdv{f}{x}\dd x + \pdv{f}{y}\dd y + \pdv{f}{z}\dd z = \grad f\cdot\dd\vec r .
+\end{equation*}
+Damit ist $\grad U\cdot\dd\vec r = \dd U$ und folglich
+\begin{equation*}
+  \oint\vec F\cdot\dd\vec r = -\oint\grad U\cdot\dd\vec r = -\oint\dd U
+  = -\bigl[U\bigr]_A^{A} = 0 ,
+\end{equation*}
+da Anfangs- und Endpunkt eines geschlossenen Wegs übereinstimmen.
+\end{herleitung}
+
+Beispiele konservativer Kräfte sind die Gravitationskraft, die Federkraft und
+die elektrostatische Coulombkraft. Nicht konservativ sind die Reibungskräfte.
+
+Wir unterscheiden somit das \emph{Kraftfeld}\index{Kraftfeld} $\vec F(\vec r) = \vec F(x,y,z)$,
+das auf eine Probemasse wirkt, und das skalare Feld der \emph{potentiellen
+Energie} $U(\vec r) = U(x,y,z)$.
+
+\begin{beispiel}[Spannenergie]
+Für die Feder ist $U(x) = \tfrac12 D x^2$ und
+\begin{equation*}
+  F_x = -\dv{}{x}\bigl(\tfrac12 Dx^2\bigr) = -Dx = F_\tx{Hooke} .
+\end{equation*}
+Das Potential ist eine nach oben geöffnete Parabel mit Minimum in der
+Ruhelage.
+\end{beispiel}
+
+\begin{beispiel}[Lageenergie an der Erdoberfläche]
+Für $U(z) = m g z$ ist $-\dv{}{z}(mgz) = -mg = F_G = \mathrm{const}$.
+\end{beispiel}
+
+\begin{beispiel}[Gravitationspotential]
+\label{bsp:grav-potential}
+Zum Gravitationsgesetz $\vec F = -G\,\frac{m_1 m_2}{r^2}\,\uv r$ gehört die
+potentielle Energie
+\begin{equation}
+  U_G(r) = -G\,\frac{m_1 m_2}{r} \quad(+\,U_0).
+\end{equation}
+\emph{Herleitung:} Wir setzen in \cref{def:potential} den Bezugspunkt ins
+Unendliche, $U(\infty) = U_0 = 0$, und integrieren radial ($\dd\vec r = \uv r\,\dd r'$,
+also $\vec F\cdot\dd\vec r = -Gm_1m_2\,\dd r'/r'^2$):
+\begin{equation*}
+  U_G(r) = -\int_\infty^r\Bigl(-G\frac{m_1m_2}{r'^2}\Bigr)\dd r'
+  = G m_1m_2\Bigl[-\frac{1}{r'}\Bigr]_\infty^r
+  = -G\,\frac{m_1m_2}{r} .
+\end{equation*}
+Wegen der Wegunabhängigkeit genügt der radiale Weg. Mit dieser Wahl ist ein
+Körper mit $U + T \ge 0$ «frei» (er erreicht $r\to\infty$), einer mit
+$U + T < 0$ «gebunden». Zur Kontrolle berechnet man umgekehrt den Gradienten.
+Für die $x$-Komponente gibt die Kettenregel mit der äusseren Funktion
+$u^{-1/2}$ und der inneren $u = x^2+y^2+z^2$
+\begin{equation*}
+  \pdv{}{x}\,(x^2+y^2+z^2)^{-1/2}
+  = -\tfrac12\,(x^2+y^2+z^2)^{-3/2}\cdot2x = -\frac{x}{r^3} ,
+\end{equation*}
+und ebenso für $y$ und $z$:
+\begin{equation*}
+  \grad\frac1r = \spv{\partial_x}{\partial_y}{\partial_z}
+  \frac{1}{\sqrt{x^2+y^2+z^2}}
+  = -\frac12\,\frac{1}{(x^2+y^2+z^2)^{3/2}}\spv{2x}{2y}{2z}
+  = -\frac{\vec r}{r^3},
+\end{equation*}
+und damit
+\begin{equation*}
+  -\grad U_G = G m_1m_2\,\grad\frac1r = -G\,\frac{m_1m_2}{r^3}\,\vec r
+  = -G\,\frac{m_1m_2}{r^2}\,\uv r = \vec F .
+\end{equation*}
+Das Gravitationsfeld ist somit konservativ.
+
+Die Formel $U = mgz$ ist darin als Näherung enthalten. Für einen Körper in der
+kleinen Höhe $h\ll r_E$ über der Erdoberfläche liefert die Taylorentwicklung
+$1/(1+x)\approx 1-x$. Dazu schreibt man $r_E + h = r_E(1 + h/r_E)$, setzt
+$x = h/r_E$ und verwendet im letzten Schritt $g = Gm_E/r_E^2$
+(\cref{sec:gravitation}):
+\begin{equation*}
+  U_G(r_E+h) = -G\frac{m_Em}{r_E(1+h/r_E)} = -G\frac{m_Em}{r_E}\,\frac{1}{1+h/r_E}
+  \approx -G\frac{m_Em}{r_E} + G\frac{m_Em}{r_E^2}\,h
+  = \mathrm{const} + mgh ,
+\end{equation*}
+mit $g = Gm_E/r_E^2$ (\cref{sec:gravitation}). Die Konstante spielt keine Rolle,
+weil nur Differenzen zählen. Nahe der Oberfläche sieht das gekrümmte
+$1/r$-Potential also wie eine Gerade aus; erst bei Höhen, die mit dem
+Erdradius vergleichbar sind, muss man das volle Gesetz verwenden.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/potentiale}
+\caption{Potentialfunktionen: Die Kraft $F = -\dd U/\dd x$ zeigt stets «hangabwärts», (a) bei der Feder zur Ruhelage, (b) bei der Gravitation zum Zentralkörper.}
+\label{fig:potentiale}
+\end{figure}
+
+\begin{bemerkung}[Coulombpotential]
+Völlig analog gehört zur Coulombkraft zwischen zwei Ladungen $q$ und $Q$ das
+Potential $U_C(r) = \frac{1}{4\pi\varepsilon_0}\frac{qQ}{r}$. Es ist für
+gleichnamige Ladungen abstossend ($U_C>0$, fallend), für ungleichnamige
+anziehend wie das Gravitationspotential.
+\end{bemerkung}
+
+\begin{beispiel}[Fluchtgeschwindigkeit]
+\label{bsp:flucht}
+\emph{Gesucht:} die Mindestgeschwindigkeit, mit der ein Körper der Masse $m$
+das Gravitationsfeld der Erde (Masse $m_E$, Radius $r_E$) verlassen kann.
+
+\schritt{Modell}Inertialsystem der Erde, ohne Luftreibung und ohne Antrieb nach
+dem Start; dann wirkt nur die konservative Gravitation, und die mechanische
+Energie bleibt erhalten. 
+\schritt{Idee}Die kinetische Energie beim Start muss
+mindestens die Potentialdifferenz zwischen $r_E$ und $\infty$ decken:
+\begin{equation*}
+  -\int_{r_E}^{\infty}\vec F_G\cdot\dd\vec r
+  = \Bigl[-G\frac{m_Em}{r}\Bigr]_{r_E}^{\infty}
+  = 0 - \Bigl(-G\frac{m_Em}{r_E}\Bigr)
+  = G\,\frac{m_E\,m}{r_E} .
+\end{equation*}
+Nach dem Energiesatz muss die kinetische Energie beim Start mindestens so gross
+sein (im Unendlichen sind $U = 0$ und im Grenzfall $T = 0$):
+\begin{equation*}
+  \tfrac12 m v_\tx{Flucht}^2 = G\,\frac{m_E\,m}{r_E}
+  \quad\Big|\;\cdot\frac2m
+  \quad\Longrightarrow\quad
+  v_\tx{Flucht} = \sqrt{\frac{2Gm_E}{r_E}} = \sqrt{2gr_E} ,
+\end{equation*}
+mit Zahlen
+$v_\tx{Flucht} = \sqrt{2\cdot\SI{9.81}{m/s^2}\cdot\SI{6.37e6}{m}} \approx \SI{11.2}{km/s}$.
+Die Masse $m$ kürzt sich heraus; $v_\tx{Flucht} = \sqrt2\,v_\tx{Orbit}$
+(\emph{zweite kosmische Geschwindigkeit}\index{Fluchtgeschwindigkeit}; vgl.\ die erste kosmische
+Geschwindigkeit $v_\tx{Orbit}\approx\SI{7.9}{km/s}$ in
+\cref{sec:gravitation}). Um von der Erdbahn ($r = \SI{1}{AE}$) aus das
+Sonnensystem zu verlassen, braucht ein Körper relativ zur Sonne die
+Geschwindigkeit
+\begin{equation*}
+  v_\tx{Flucht,Sonne} = \sqrt{\frac{2Gm_\odot}{\SI{1}{AE}}} \approx \SI{42}{km/s} .
+\end{equation*}
+Die Erde bewegt sich bereits mit $\approx\SI{30}{km/s}$ um die Sonne. Startet man
+in Richtung der Bahnbewegung, so fehlen nach dem Verlassen des Erdfelds nur
+$v_\infty\approx\SI{12.3}{km/s}$. Die kinetische Energie beim Start muss die
+Bindung an die Erde und diesen Rest decken,
+$\frac12v_3^2 = \frac12v_\tx{Flucht}^2 + \frac12v_\infty^2$, also
+\begin{equation*}
+  v_3 = \sqrt{v_\tx{Flucht}^2 + v_\infty^2}
+  \approx\sqrt{(11.2)^2 + (12.3)^2}\,\si{km/s}\approx\SI{16.6}{km/s}
+\end{equation*}
+an der Erdoberfläche (\emph{dritte kosmische Geschwindigkeit}\index{Kosmische Geschwindigkeiten}; Erdrotation
+und Gravitation des Mondes vernachlässigt). Pro
+Kilogramm Nutzlast entspricht dies Energien von
+\begin{gather*}
+  \frac{E_\tx{Flucht,Erde}}{m}\approx\SI{63}{MJ/kg},\qquad
+  \frac{E_\tx{Flucht,Sonne}}{m}\approx\SI{888}{MJ/kg},\\
+  \frac{\Delta U_{\tx{Erdbahn}\to\tx{Marsbahn}}}{m}\approx\SI{305}{MJ/kg}.
+\end{gather*}
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/potential-erde}
+\caption{Gravitationspotential der Erde ausserhalb der Erdoberfläche. Um aus dem «Potentialtopf» zu entkommen, braucht ein Körper an der Oberfläche mindestens die kinetische Energie $E_\tx{Flucht}$.}
+\label{fig:potential-erde}
+\end{figure}
+
+\begin{bemerkung}[Hohmann-Bahnen]
+Die Raumfahrt nutzt die kinetische Energie der Erde auf ihrer Bahn um die
+Sonne: Mit $v_E = 2\pi\cdot\SI{1}{AE}/\SI{1}{Jahr}\approx\SI{30}{km/s}$ ist
+$T/m = \tfrac12 v_E^2\approx\SI{444}{MJ/kg}$, also gerade die Hälfte des
+Betrags der potentiellen Energie im Gravitationsfeld der Sonne. (Dies ist kein
+Zufall, sondern eine Folge des \emph{Virialsatzes}\index{Virialsatz} für Kreisbahnen,
+$\mittel{T} = -\tfrac12\mittel{U}$.) Eine Sonde zum Mars (1) startet mit der
+Bewegung der Erde, (2) schwenkt auf eine Ellipse ein, deren Perihel auf der
+Erd- und deren Aphel auf der Marsbahn liegt (\emph{Hohmann-Ellipse}\index{Hohmann-Ellipse}), und
+(3) schwenkt schliesslich auf die Marsumlaufbahn ein.
+\end{bemerkung}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/hohmann}
+\caption{Hohmann-Transfer von der Erd- zur Marsbahn (nicht massstäblich): Die Sonde startet mit der Bahngeschwindigkeit der Erde plus einem kleinen Zusatz $\Delta\vec v$ und erreicht auf einer halben Ellipse die Marsbahn.}
+\label{fig:hohmann}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\input{abbildungen/potentialkurve}
+\caption{Potentialkurve $U(x)$. Die Kraft $F = -\dd U/\dd x$ ist «hangabwärts»
+gerichtet; im Minimum von $U$ verschwindet sie, und bei Energieerhaltung ist
+dort die kinetische Energie maximal. Bei der Gesamtenergie $E$ ist die
+Bewegung auf $x_1\le x\le x_2$ beschränkt; an jeder Stelle ist $T = E - U$.}
+\label{fig:potentialkurve}
+\end{figure}
+
+\begin{bemerkung}[Potentialkurven]
+Allgemein gibt die Steigung der Potentialkurve die Kraft an,
+$F_x = -\partial U/\partial x$; das Vorzeichen ist so, dass die Kraft
+«hangabwärts» zeigt (\cref{fig:potentialkurve}). Im Minimum der potentiellen
+Energie ist die Geschwindigkeit maximal.
+\end{bemerkung}
+
+\subsection{Energiesatz der Mechanik}
+
+Arbeitssatz und Potential lassen sich nun kombinieren: Die Arbeit einer
+konservativen Kraft ist einerseits $T_2 - T_1$, andererseits $U_1 - U_2$.
+
+\begin{satz}[Erhaltung der mechanischen Energie]\index{Erhaltung der mechanischen Energie}
+Wirken nur konservative Kräfte, so bleibt die mechanische Energie erhalten:
+\begin{equation}
+  U(t_1) + T(t_1) = U(t_2) + T(t_2) .
+\end{equation}
+\end{satz}
+
+\begin{herleitung}
+\emph{Idee:} Dieselbe Arbeit $W_{12}$ auf zwei Arten ausdrücken, einmal über
+die kinetische, einmal über die potentielle Energie.
+Nach dem Arbeitssatz und nach \cref{def:potential} ist für eine konservative
+Kraft
+\begin{equation*}
+  W_{12} = T_2 - T_1
+  \qquad\text{und}\qquad
+  W_{12} = U_1 - U_2 .
+\end{equation*}
+Gleichsetzen ergibt
+\begin{equation*}
+  T_2 - T_1 = U_1 - U_2
+  \quad\Longleftrightarrow\quad
+  U_1 + T_1 = U_2 + T_2 . \qedhere
+\end{equation*}
+\end{herleitung}
+
+Wirken zusätzlich nicht-konservative Kräfte, so zerlegt man
+$\vec F = \vec F_\tx{K} + \vec F_\tx{NK}$:
+\begin{equation*}
+  W_\tx{ges} = \int_{\vec r_1}^{\vec r_2}\vec F\cdot\dd\vec r
+  = \underbrace{\int_{\vec r_1}^{\vec r_2}\vec F_\tx{K}\cdot\dd\vec r}_{=\,U_1-U_2}
+  + \int_{\vec r_1}^{\vec r_2}\vec F_\tx{NK}\cdot\dd\vec r
+  = T_2 - T_1 .
+\end{equation*}
+
+\begin{satz}[Energiesatz mit nicht-konservativen Kräften]\index{Energiesatz mit nicht-konservativen Kräften}
+\leavevmode\par\zentral{$\displaystyle
+  \int_{\vec r_1}^{\vec r_2}\vec F_\tx{NK}\cdot\dd\vec r
+  = \Delta T + \Delta U = \Delta E_\tx{mech}$}
+Die Arbeit der nicht-konservativen Kräfte ist gleich der Änderung der
+mechanischen Energie $E_\tx{mech} = T + U$.
+\end{satz}
+
+\begin{bemerkung}[Nicht doppelt zählen]
+Eine konservative Kraft wird entweder über ihre Arbeit oder über ihre
+potentielle Energie berücksichtigt, nie über beides. Wer etwa im Feld der
+Gewichtskraft $\Delta U_{12}$ in die Energiebilanz aufnimmt, darf nicht
+zusätzlich $\int\vec F_G\cdot\dd\vec r$ als äussere Arbeit zählen.
+\end{bemerkung}
+
+Wann rechnet man mit Kräften, wann mit Energie? Der Energiesatz ist eine
+einzige skalare Gleichung. Er liefert schnell den \emph{Betrag} der
+Geschwindigkeit an einem Ort, wenn man ihn an einem anderen kennt, unabhängig
+von der Form der Bahn: Ein Körper, der reibungsfrei auf einer beliebig geformten
+Führung die Höhe $h$ verliert, hat danach $v = \sqrt{v_0^2+2gh}$, weil die
+Führungskraft senkrecht zur Bahn steht und keine Arbeit verrichtet. Über die \emph{Richtung} der Bewegung und
+den \emph{zeitlichen} Ablauf sagt er dagegen nichts; dafür braucht man die
+Bewegungsgleichung. In der Praxis beginnt man oft mit der Energie und greift
+nur dann auf die Kräfte zurück, wenn die Energie allein nicht ausreicht.
+
+% ----------------------------------------------------------------------
+\section{Impuls}
+\label{sec:impuls}
+% ----------------------------------------------------------------------
+
+Die zweite Erhaltungsgrösse gehört zur Invarianz unter räumlicher
+Verschiebung. Sie ist besonders nützlich bei Vorgängen, in denen grosse,
+kurzzeitige und im Detail unbekannte Kräfte wirken, etwa bei Stössen: Über
+deren Verlauf weiss man wenig, über ihr Zeitintegral dagegen viel. Der Impuls
+$\vec p = m\vec v$, $\einh{p} = \si{kg.m/s}$, wurde in
+\cref{def:impuls} eingeführt. Er ist eine Vektorgrösse in Richtung
+$\uv v$. Nach dem zweiten
+Newtonschen Axiom gilt $\vec F = \dot{\vec p}$. Integration über ein
+Zeitintervall liefert den \emph{Kraftstoss}\index{Kraftstoss} oder \emph{Impulsübertrag}\index{Impulsübertrag}
+\begin{equation}
+  \Delta\vec p_{12} = \int_{t_1}^{t_2}\vec F\,\dd t,
+  \qquad\text{für konstante Kraft:}\quad \Delta\vec p = \vec F\,\Delta t .
+\end{equation}
+Der Zusammenhang zwischen Impuls und kinetischer Energie ist
+$E_\tx{kin} = p^2/2m$.
+
+\experiment{Kraftstoss.}
+
+\subsection{Impulserhaltung}
+
+\begin{satz}[Impulserhaltung für einen Massenpunkt]\index{Impulserhaltung für einen Massenpunkt}
+Ist $\vec F_\tx{res} = 0$, so folgt aus $\vec F = \dot{\vec p} = 0$, dass
+$\vec p = \mathrm{const}$.
+\end{satz}
+
+Für abgeschlossene Systeme bleibt der Impuls erhalten
+(\cref{satz:impulssatz}). Die Newtonschen Axiome und die Impulserhaltung sind
+eng miteinander verknüpft.
+
+\subsection{Systeme von Massenpunkten und Schwerpunkt}
+\label{sec:schwerpunkt}
+
+Für einen einzelnen Massenpunkt ist die Impulserhaltung nur eine
+Umformulierung des Trägheitsgesetzes. Ihren eigentlichen Gehalt hat sie bei
+mehreren Körpern, die Kräfte aufeinander ausüben. Gesucht ist ein Punkt, der
+sich so bewegt, als wäre die ganze Masse in ihm vereinigt und als wirkten
+nur die äusseren Kräfte. Wir betrachten ein System aus $n$ Massenpunkten
+$m_i$ an den Orten $\vec r_i$.
+
+\begin{definition}[Gesamtmasse, Schwerpunkt]\index{Gesamtmasse}\index{Schwerpunkt}
+Die \emph{Gesamtmasse} ist $M = \sum_{i=1}^n m_i$. Der \emph{Schwerpunkt}
+(Massenmittelpunkt) ist
+\begin{equation}
+  \vec r_S = \frac{\sum_i m_i\vec r_i}{\sum_i m_i}
+  = \frac1M\sum_i m_i\,\vec r_i ,
+\end{equation}
+also die mit den Massenanteilen gewichtete Summe der Ortsvektoren.%
+\footnote{In der Vorlesung wird der Schwerpunkt mit $\vec S$ bezeichnet. Um
+eine Verwechslung mit dem Bezugssystem $\IS$ zu vermeiden, wird hier
+$\vec r_S$ verwendet.}
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/schwerpunkt}
+\caption{Schwerpunkt dreier Punktmassen: $\vec r_S = \frac16\bigl(\vec r_1 + 2\vec r_2 + 3\vec r_3\bigr)$ liegt näher bei den schwereren Massen.}
+\label{fig:schwerpunkt}
+\end{figure}
+
+\begin{definition}[Gesamtimpuls]\index{Gesamtimpuls}
+Der \emph{Gesamtimpuls} des Systems ist
+\begin{equation}
+  \vec p_\tx{ges} = \sum_i \vec p_i = \sum_i m_i\vec v_i = M\,\dot{\vec r}_S .
+\end{equation}
+Die letzte Gleichung folgt durch Ableiten von $M\vec r_S = \sum_im_i\vec r_i$
+nach der Zeit (die Massen sind konstant):
+$M\dot{\vec r}_S = \sum_im_i\dot{\vec r}_i = \sum_im_i\vec v_i$.
+Es gibt nur eine Form von Impuls; er kann zwischen den Körpern des Systems
+ausgetauscht werden. Bei jeder Anwendung ist daher zuerst festzulegen,
+welche Körper zum System gehören.
+\end{definition}
+
+\begin{satz}[Schwerpunktsatz, Impulssatz]\index{Schwerpunktsatz}\index{Impulssatz}
+\label{satz:impulssatz}
+Für ein System von Massenpunkten gilt
+\zentral{$\displaystyle
+  \vec F_\tx{res} = \sum\vec F_{\text{äussere}} = M\,\ddot{\vec r}_S
+  = \dot{\vec p}_\tx{ges}$}
+(Impulssatz für offene Systeme). Wirken keine äusseren Kräfte, so ist
+\begin{equation}
+  \dot{\vec p}_\tx{ges} = 0 \iff \vec p_\tx{ges} = \mathrm{const}
+\end{equation}
+(Impulserhaltung im abgeschlossenen System), und der Schwerpunkt bewegt sich
+geradlinig gleichförmig.
+\end{satz}
+
+\begin{herleitung}
+\emph{Idee:} Die Bewegungsgleichungen aller Massenpunkte addieren; dabei heben
+sich die inneren Kräfte nach dem Reaktionsprinzip paarweise weg.
+Zweimaliges Ableiten der mit $M$ multiplizierten Schwerpunktsdefinition
+(die Massen sind konstant) und $\vec F_i = m_i\ddot{\vec r}_i$ ergeben
+\begin{equation*}
+  M\ddot{\vec r}_S = \sum_i m_i\ddot{\vec r}_i = \sum_i\vec F_i ,
+\end{equation*}
+wobei $\vec F_i$ die Gesamtkraft auf den Massenpunkt $i$ ist. Sie setzt sich
+aus äusseren Kräften und inneren Kräften $\vec F_{j\to i}$ zusammen:
+\begin{equation*}
+  \sum_i\vec F_i = \sum_i\vec F_{\tx{äussere},i}
+  + \sum_i\sum_{j\ne i}\vec F_{j\to i} .
+\end{equation*}
+Nach dem Reaktionsprinzip ist $\vec F_{i\to j} = -\vec F_{j\to i}$, sodass sich
+alle inneren Kräfte in der Doppelsumme paarweise aufheben: Fasst man die
+Terme mit vertauschten Indizes zusammen, so ist
+\begin{equation*}
+  \sum_i\sum_{j\ne i}\vec F_{j\to i}
+  = \sum_{i<j}\bigl(\vec F_{j\to i} + \vec F_{i\to j}\bigr) = \sum_{i<j}\vec 0 = \vec 0 .
+\end{equation*}
+Es verbleibt
+\begin{equation*}
+  M\ddot{\vec r}_S = \sum_i\vec F_{\tx{äussere},i}
+  = \dv{}{t}\sum_i m_i\dot{\vec r}_i = \dot{\vec p}_\tx{ges} . \qedhere
+\end{equation*}
+\end{herleitung}
+
+\begin{bemerkung}
+Der Impulssatz für offene Systeme entspricht dem zweiten und dritten
+Newtonschen Axiom, die Impulserhaltung im abgeschlossenen System dem ersten.
+Er rechtfertigt im Nachhinein die Beschreibung ausgedehnter Körper durch
+ihren Schwerpunkt (\cref{def:massenpunkt}).
+\end{bemerkung}
+
+\experiment{Bamboleo; Luftkissenbahn.}
+
+\subsection{Stossprozesse}
+\label{sec:stoesse}
+
+Bei einem Stoss sind die Kräfte während der Berührung meist unbekannt. Dennoch
+lassen sich die Geschwindigkeiten danach oft vollständig angeben, weil der
+Impuls für die stossenden Körper zusammen erhalten bleibt und, je nach Art
+des Stosses, auch die kinetische Energie.
+
+\begin{definition}[Stoss]\index{Stoss}
+Ein \emph{Stoss} ist ein Prozess in drei Phasen:
+(1) $n$ Körper bewegen sich ohne Wechselwirkung in eine Zone hinein;
+(2) dort wechselwirken sie (im Detail oft kompliziert);
+(3) $k$ Körper, im Allgemeinen $k\ne n$, verlassen die Zone wieder ohne
+Wechselwirkung (\cref{fig:stoss-phasen}).
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/stoss-phasen}
+\caption{Die drei Phasen eines Stosses am Beispiel zweier Körper. Während der kurzen Wechselwirkung wirken die inneren Kräfte $\vec F_{12} = -\vec F_{21}$.}
+\label{fig:stoss-phasen}
+\end{figure}
+
+Fasst man alle beteiligten Körper zu einem System zusammen, so ist dieses
+während des Stosses abgeschlossen (äussere Kräfte wie die Schwerkraft wirken
+zwar, aber während der kurzen Stossdauer ist ihr Kraftstoss
+$\int\vec F\,\dd t$ gegenüber den riesigen inneren Kräften vernachlässigbar). Nach \cref{satz:impulssatz} gilt daher
+\emph{bei jedem Stoss} Impulserhaltung, und der Schwerpunkt bewegt sich
+geradlinig gleichförmig. Für die kinetische Energie unterscheidet man:
+
+\begin{definition}[Elastischer und inelastischer Stoss]\index{Stoss!elastischer}\index{Stoss!inelastischer}
+\begin{itemize}
+  \item \emph{Vollständig elastischer Stoss}: Es gilt $k = n$, und die
+        kinetische Energie ist nach dem Stoss dieselbe wie vorher,
+        $T_\tx{ges,E} = T_\tx{ges,A}$ (während der Wechselwirkung kann sie
+        vorübergehend etwa als Verformungsenergie gespeichert sein).
+  \item \emph{Vollständig inelastischer Stoss}: Die Körper «haften
+        zusammen» und bewegen sich nach dem Stoss gemeinsam weiter. Die
+        kinetische Energie ist nicht erhalten; ein Teil wird in Verformungsarbeit,
+        Wärme usw.\ umgewandelt. Die Gesamtenergie und der Impuls bleiben
+        erhalten.
+  \item \emph{Teilelastischer Stoss}\index{Stoss!teilelastischer}: Die Körper trennen sich wieder, doch
+        geht kinetische Energie verloren. Dies ist der Normalfall. Impuls- und
+        Schwerpunkterhaltung gelten auch hier.
+  \item \emph{Superelastischer Stoss}\index{Stoss!superelastischer}: Die
+        kinetische Energie nimmt zu, weil innere Energie (etwa eine
+        gespannte Feder oder chemische Energie) in kinetische Energie
+        umgewandelt wird.
+\end{itemize}
+\end{definition}
+
+\paragraph{Impuls und Energie beim Stoss.}
+Warum ist der Impuls bei jedem Stoss erhalten, die kinetische Energie aber
+nicht?
+\begin{itemize}
+  \item Der Impuls ist ein Vektor, und es gibt nur eine Form davon: Jeder
+        Kraftstoss, den der eine Körper erhält, fehlt nach dem
+        Reaktionsprinzip dem anderen.
+  \item Kinetische Energie kann dagegen in innere Energie (Verformung,
+        Wärme) übergehen.
+\end{itemize}
+Ein entsprechendes Reservoir gibt es für den Impuls nicht: Der Impuls eines Körpers ist stets $M\vec v_S$, unabhängig von seinem inneren
+Zustand (\cref{satz:impulssatz}), während die Energie nach \cref{satz:T-sps}
+einen inneren Anteil $T'$ enthält.
+
+Deshalb ist die
+Impulserhaltung bei Stössen das verlässlichere Werkzeug, und die
+Energieerhaltung kommt nur beim elastischen Stoss als zusätzliche Gleichung
+hinzu.
+
+\paragraph{Was die Erhaltungssätze festlegen.}
+Wie weit die Erhaltungssätze einen Stoss festlegen, zeigt eine Abzählung. Bei
+zwei Körpern mit bekannten Anfangsgeschwindigkeiten sind die
+Endgeschwindigkeiten gesucht.
+\begin{itemize}
+  \item \emph{Eine Dimension:} zwei Unbekannte; Impuls- und Energieerhaltung
+        liefern beim elastischen Stoss genau zwei Gleichungen. Das Ergebnis
+        ist eindeutig und hängt nicht von der Art der Wechselwirkung ab.
+  \item \emph{Drei Dimensionen:} sechs Unbekannte, aber nur vier Gleichungen
+        (drei Impulskomponenten, eine Energie).
+\end{itemize}
+Im zweiten Fall bleiben zwei Grössen offen, nämlich die Richtung, in die die Körper im Schwerpunktsystem auseinanderfliegen.
+Sie hängt vom Kraftgesetz und vom Stossparameter ab und lässt sich aus den
+Erhaltungssätzen allein nicht bestimmen.
+
+Umgekehrt ist jede Aussage, die
+\emph{nur} aus den Erhaltungssätzen folgt (wie der rechte Winkel in
+\cref{bsp:billard}), unabhängig von diesen Details gültig.
+
+\experiment{Stösse mit Luftkissenwagen; elastische und inelastische Kugel;
+Newtonpendel.}
+
+\paragraph{Elastischer Stoss in einer Dimension.}
+Zwei Körper mit Massen $m_1,m_2$ und Geschwindigkeiten $v_{1,A},v_{2,A}$
+(Anfang) bzw.\ $v_{1,E},v_{2,E}$ (Ende) stossen zentral.
+
+\begin{satz}
+\label{satz:elastisch-1d}
+Beim eindimensionalen elastischen Stoss kehrt sich die Relativgeschwindigkeit
+um, unabhängig von den Massen:
+\begin{equation}
+  v_{1,A} - v_{2,A} = -\bigl(v_{1,E} - v_{2,E}\bigr) .
+\end{equation}
+\end{satz}
+
+\begin{herleitung}
+\emph{Idee:} Das System aus beiden Körpern ist abgeschlossen, also gilt
+Impulserhaltung; beim elastischen Stoss gilt zusätzlich Erhaltung der
+kinetischen Energie. Statt die quadratische Gleichung direkt zu lösen, bringen
+wir in beiden Gleichungen alle Terme mit $m_1$ auf die eine und alle mit $m_2$
+auf die andere Seite und dividieren. Impuls- und Energieerhaltung lauten
+\begin{equation*}
+  m_1v_{1,A} + m_2v_{2,A} = m_1v_{1,E} + m_2v_{2,E},
+  \qquad
+  \tfrac12m_1v_{1,A}^2 + \tfrac12m_2v_{2,A}^2
+  = \tfrac12m_1v_{1,E}^2 + \tfrac12m_2v_{2,E}^2 ,
+\end{equation*}
+oder, nach den Massen sortiert,
+\begin{align*}
+  m_1\,(v_{1,A} - v_{1,E}) &= m_2\,(v_{2,E} - v_{2,A}), \tag{I}\\
+  m_1\,(v_{1,A} - v_{1,E})(v_{1,A} + v_{1,E})
+  &= m_2\,(v_{2,E} - v_{2,A})(v_{2,E} + v_{2,A}), \tag{II}
+\end{align*}
+wobei in (II) $a^2-b^2 = (a+b)(a-b)$ verwendet wurde. Division von (II) durch
+(I) (für einen tatsächlich stattfindenden Stoss, $v_{1,E}\ne v_{1,A}$) ergibt
+\begin{equation*}
+  v_{1,A} + v_{1,E} = v_{2,E} + v_{2,A}
+  \quad\Longleftrightarrow\quad
+  v_{1,A} - v_{2,A} = -(v_{1,E} - v_{2,E}) . \qedhere
+\end{equation*}
+\end{herleitung}
+
+Hilfreich ist zudem die Schwerpunktgeschwindigkeit
+\begin{equation}
+  v_S = \frac{m_1v_1 + m_2v_2}{m_1+m_2},
+\end{equation}
+die sich beim Stoss nicht ändert. Aus \cref{satz:elastisch-1d} folgt
+\begin{equation*}
+  v_{2,E} = v_{1,A} + v_{1,E} - v_{2,A} ;
+\end{equation*}
+eingesetzt in die Impulserhaltung ergibt sich
+\begin{equation*}
+  m_1v_{1,A} + m_2v_{2,A} = m_1v_{1,E} + m_2\bigl(v_{1,A} + v_{1,E} - v_{2,A}\bigr) ,
+\end{equation*}
+also
+\begin{equation*}
+  (m_1+m_2)\,v_{1,E} = (m_1-m_2)\,v_{1,A} + 2m_2\,v_{2,A} .
+\end{equation*}
+Dies lässt sich kompakt als $v_{1,E} = 2v_S - v_{1,A}$ schreiben, denn
+\begin{equation*}
+  2v_S - v_{1,A}
+  = \frac{2m_1v_{1,A} + 2m_2v_{2,A} - (m_1+m_2)\,v_{1,A}}{m_1+m_2}
+  = \frac{(m_1-m_2)\,v_{1,A} + 2m_2\,v_{2,A}}{m_1+m_2} ;
+\end{equation*}
+analog (Vertauschen der Indizes) gilt $v_{2,E} = 2v_S - v_{2,A}$. Ausgeschrieben:
+\begin{equation}
+  v_{1,E} = \frac{(m_1-m_2)\,v_{1,A} + 2m_2\,v_{2,A}}{m_1+m_2},\qquad
+  v_{2,E} = \frac{(m_2-m_1)\,v_{2,A} + 2m_1\,v_{1,A}}{m_1+m_2} .
+\end{equation}
+
+\begin{beispiel}[Grenzfälle]
+\begin{itemize}
+  \item $m_1 = m_2$, $v_{2,A} = 0$: Es ist $v_S = \tfrac12 v_{1,A}$, und nach
+        dem Stoss gilt $v_{1,E} = 0$, $v_{2,E} = v_{1,A}$. Die Körper tauschen
+        ihre Geschwindigkeiten.
+  \item $m_1\ll m_2$: Es ist $v_S\approx v_{2,A}$, also
+        $v_{1,E}\approx 2v_{2,A} - v_{1,A}$ und $v_{2,E}\approx v_{2,A}$: Der
+        leichte Körper wird am schweren wie an einer (bewegten) Wand
+        reflektiert; für $v_{2,A} = 0$ kehrt er einfach seine Geschwindigkeit um.
+\end{itemize}
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/stoss-1d}
+\caption{Elastischer Stoss gleicher Massen, $m_1 = m_2$, mit ruhendem Stosspartner: Die Körper tauschen ihre Geschwindigkeiten.}
+\label{fig:stoss-1d}
+\end{figure}
+
+\paragraph{Vollständig inelastischer Stoss.}
+Haften die Körper zusammen, so bewegen sie sich mit der
+Schwerpunktgeschwindigkeit weiter, $v_{1,E} = v_{2,E} = v_S$. Ist $m_2$
+anfangs in Ruhe, so folgt aus der Impulserhaltung
+\begin{equation}
+  m_1\vec v_1 = (m_1+m_2)\,\vec v_E = M\,\dot{\vec r}_S ,
+  \qquad
+  \vec v_E = \frac{m_1}{m_1+m_2}\,\vec v_1 .
+\end{equation}
+Der Verlust an kinetischer Energie ist
+\begin{equation*}
+  T_A - T_E = \tfrac12 m_1v_1^2 - \tfrac12(m_1+m_2)\,\frac{m_1^2v_1^2}{(m_1+m_2)^2}
+  = \tfrac12 m_1v_1^2\Bigl(1 - \frac{m_1}{m_1+m_2}\Bigr)
+  = \tfrac12 m_1v_1^2\,\frac{m_2}{m_1+m_2} > 0 .
+\end{equation*}
+Er wird in Verformung und Wärme umgesetzt. Kontrolle: Bei gleichen Massen geht
+die Hälfte verloren; trifft ein leichter Körper auf einen sehr schweren
+($m_2\gg m_1$), fast alles.
+
+Der Faktor $m_1m_2/(m_1+m_2)$ ist die \emph{reduzierte Masse}\index{reduzierte Masse} $\mu$, die beim
+Zweikörperproblem wieder auftritt (\cref{sec:kepler}). Das ist kein Zufall: Im
+Schwerpunktsystem haben die Körper die Geschwindigkeiten
+$v_1' = \frac{m_2}{m_1+m_2}\,v_\tx{rel}$ und
+$v_2' = -\frac{m_1}{m_1+m_2}\,v_\tx{rel}$ mit
+$v_\tx{rel} = v_1 - v_2$, und damit ist
+\begin{equation}
+  T' = \tfrac12 m_1v_1'^{\,2} + \tfrac12 m_2v_2'^{\,2}
+  = \frac12\,\frac{m_1m_2^2 + m_2m_1^2}{(m_1+m_2)^2}\,v_\tx{rel}^2
+  = \tfrac12\,\mu\,v_\tx{rel}^2 .
+  \label{eq:T-strich-mu}
+\end{equation}
+Nach \cref{satz:T-sps} ist $\tfrac12Mv_S^2$ wegen der Impulserhaltung fest;
+umwandelbar ist höchstens $T'$. Der vollständig inelastische Stoss, bei dem
+$v_\tx{rel}$ auf null geht, setzt genau diesen Betrag um. Weil $T'$ nur von
+der Relativgeschwindigkeit abhängt, ist er in allen Inertialsystemen gleich,
+wie es für eine physikalisch messbare Grösse (die erzeugte Wärme) sein muss.
+
+Alle Fälle lassen sich mit einer Zahl erfassen, der \emph{Stosszahl}\index{Stosszahl}
+$e = \abs{v_{\tx{rel},E}}/\abs{v_{\tx{rel},A}}$. Nach
+\eqref{eq:T-strich-mu} ist $T'_E = e^2\,T'_A$: Für $e = 1$ ist der Stoss
+elastisch (\cref{satz:elastisch-1d}), für $e = 0$ vollständig inelastisch,
+für $0<e<1$ teilelastisch und für $e>1$ superelastisch.
+
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/stoss-grenzfaelle}
+\caption{Grenzfälle eindimensionaler Stösse: (a) An einer «Wand» ($m_1\ll m_2$) wird der leichte Körper reflektiert. (b) Beim vollständig inelastischen Stoss bewegen sich beide mit $v_S$ weiter. (c) Beim teilelastischen Stoss trennen sie sich, aber ein Teil der kinetischen Energie geht verloren.}
+\label{fig:stoss-grenzfaelle}
+\end{figure}
+
+\experiment{Ballistisches Pendel; Kanonenwagen.}
+
+\begin{beispiel}[Rückstoss]
+Ein Astronaut (Masse $m_2$), der relativ zur Raumstation ruht, wirft einen
+Gegenstand der Masse $m_1$ mit $\vec v_1$ weg. 
+\schritt{Gesucht}Seine
+Geschwindigkeit $\vec v_2$ danach. 
+\schritt{Idee}Astronaut und Gegenstand
+bilden ein abgeschlossenes System; die Wurfkraft ist eine innere Kraft. Der
+Gesamtimpuls ist vorher null und bleibt es:
+\begin{equation*}
+  0 = m_1\vec v_1 + m_2\vec v_2
+  \quad\Longrightarrow\quad
+  \vec v_2 = -\frac{m_1}{m_2}\,\vec v_1 .
+\end{equation*}
+Der Astronaut bewegt sich in die Gegenrichtung, umso langsamer, je schwerer
+er im Vergleich zum Gegenstand ist; der Schwerpunkt bleibt in Ruhe. Die Überlegung über den Schwerpunkt ist oft der schnellste Weg
+zur Lösung.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/rueckstoss}
+\caption{Rückstoss: Wirft der Astronaut (Masse $m_2$) den Gegenstand $m_1$ weg, so bewegt er sich in die Gegenrichtung; der gemeinsame Schwerpunkt $S$ bleibt in Ruhe.}
+\label{fig:rueckstoss}
+\end{figure}
+
+\paragraph{Stösse in zwei und drei Dimensionen.}
+Die Impulserhaltung gilt komponentenweise. Beim vollständig inelastischen
+Stoss zweier Körper (etwa einem Autounfall) ist
+\begin{equation*}
+  M\,\vec v_E = m_1\vec v_{1,A} + m_2\vec v_{2,A},
+\end{equation*}
+in jeder Komponente.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/autounfall}
+\caption{Vollständig inelastischer Stoss zweier Autos in einer Kreuzung: Die Impulse addieren sich komponentenweise; das Wrack bewegt sich mit $\vec v_E$ weiter.}
+\label{fig:autounfall}
+\end{figure}
+
+\begin{beispiel}[Billard]
+\label{bsp:billard}
+Eine Kugel stösst elastisch und nicht zentral (mit nicht verschwindendem
+\emph{Stossparameter}\index{Stossparameter}) auf eine gleich schwere, ruhende Kugel. Aus Impuls- und
+Energieerhaltung folgt (die gemeinsame Masse $m$ kürzt sich jeweils heraus)
+\begin{equation*}
+  \vec v_{1,A} = \vec v_{1,E} + \vec v_{2,E},
+  \qquad
+  v_{1,A}^2 = v_{1,E}^2 + v_{2,E}^2 .
+\end{equation*}
+Quadrieren der ersten Gleichung ergibt
+\begin{equation*}
+  v_{1,A}^2 = \bigl(\vec v_{1,E} + \vec v_{2,E}\bigr)^2
+  = v_{1,E}^2 + 2\,\vec v_{1,E}\cdot\vec v_{2,E} + v_{2,E}^2 ,
+\end{equation*}
+und der Vergleich mit der zweiten liefert $2\,\vec v_{1,E}\cdot\vec v_{2,E} = 0$:
+Die Kugeln laufen unter einem rechten Winkel auseinander.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/billard}
+\caption{Nicht zentraler elastischer Stoss gleich schwerer Billardkugeln. Links: Stossgeometrie. Rechts: Impulserhaltung $\vec v_{1,A} = \vec v_{1,E} + \vec v_{2,E}$ zusammen mit der Energieerhaltung (Pythagoras) erzwingt einen rechten Winkel.}
+\label{fig:billard}
+\end{figure}
+
+\experiment{Carrom-Steine.}
+
+\subsection{Stossprozesse im Schwerpunktsystem}
+\label{sec:sps}
+
+Im Laborsystem trägt der Schwerpunkt einen Impuls, der sich beim Stoss nicht
+ändert und deshalb nichts über den Stoss aussagt. In einem System, in dem der
+Schwerpunkt ruht, fällt dieser Anteil weg, und der Stoss nimmt seine
+einfachste Form an.
+
+\begin{definition}[Schwerpunktsystem]\index{Schwerpunktsystem}
+Das \emph{Schwerpunktsystem} $\BS$ ist das Bezugssystem, dessen Ursprung im
+Schwerpunkt liegt und das sich mit diesem bewegt (ohne Rotation). Das
+ursprüngliche System heisst \emph{Laborsystem}\index{Laborsystem}. Mit
+$\vec r_i\,' = \vec r_i - \vec r_S$ gilt
+\begin{equation}
+  \sum_i m_i\,\vec r_i\,' = 0,
+  \qquad
+  \vec p_i = m_i\vec v_S + \vec p_i\,',
+  \qquad
+  \vec p\,'_\tx{ges} = \sum_i\vec p_i\,' = 0 .
+\end{equation}
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/sps}
+\caption{(a) Laborsystem und Schwerpunktsystem $\BS$. (b) Im $\BS$ sind die Impulse vor und nach einem elastischen Stoss jeweils entgegengesetzt gleich; die Geschwindigkeiten kehren sich um.}
+\label{fig:sps}
+\end{figure}
+
+Die erste Beziehung folgt mit $\vec r_i = \vec r_S + \vec r_i\,'$ aus
+\begin{equation*}
+  \vec r_S = \frac1M\sum_i m_i\vec r_i
+  = \frac1M\sum_i m_i(\vec r_S + \vec r_i\,')
+  = \frac{\vec r_S}{M}\underbrace{\sum_i m_i}_{=\,M}
+  + \frac1M\sum_i m_i\vec r_i\,'
+  \quad\Longrightarrow\quad \sum_i m_i\vec r_i\,' = 0 .
+\end{equation*}
+Ableiten von $\vec r_i = \vec r_S + \vec r_i\,'$ nach der Zeit gibt
+$\vec v_i = \vec v_S + \vec v_i\,'$, also $\vec p_i = m_i\vec v_S + \vec p_i\,'$,
+und Ableiten von $\sum_i m_i\vec r_i\,' = 0$ gibt $\sum_i\vec p_i\,' = 0$. Mit
+$\vec p_\tx{ges} = M\dot{\vec r}_S$ verschwindet also im Schwerpunktsystem der
+Gesamtimpuls.
+
+\begin{satz}[Kinetische Energie im Laborsystem]\index{Kinetische Energie im Laborsystem}
+\label{satz:T-sps}
+\begin{equation}
+  T = \tfrac12 M v_S^2 + T', \qquad T' = \sum_i\frac{p_i'^{\,2}}{2m_i}.
+\end{equation}
+\end{satz}
+
+\begin{herleitung}
+\emph{Idee:} Jeden Impuls in Schwerpunktsanteil und Relativanteil zerlegen,
+ausmultiplizieren und $\sum_i\vec p_i\,' = 0$ verwenden.
+Im Schwerpunktsystem ruht der Schwerpunkt; aus
+$\sum_i m_i\vec r_i\,' = 0$ folgt durch Ableiten $\sum_i\vec p_i\,' = 0$.
+Mit $\vec p_i = m_i\vec v_S + \vec p_i\,'$ und
+$\vec p_i^{\,2} = \vec p_i\cdot\vec p_i$ (binomische Formel für das
+Skalarprodukt) ist
+\begin{align*}
+  T = \sum_i\frac{\vec p_i^{\,2}}{2m_i}
+  &= \sum_i\frac{1}{2m_i}\bigl(m_i^2v_S^2 + 2m_i\,\vec v_S\cdot\vec p_i\,'
+     + p_i'^{\,2}\bigr) \\
+  &= \tfrac12 v_S^2\underbrace{\sum_i m_i}_{=\,M}
+   + \vec v_S\cdot\underbrace{\sum_i\vec p_i\,'}_{=\,0}
+   + \sum_i\frac{p_i'^{\,2}}{2m_i}
+   = \tfrac12Mv_S^2 + T' . \qedhere
+\end{align*}
+\end{herleitung}
+
+Der Anteil $\tfrac12Mv_S^2$ bleibt bei jedem Stoss erhalten; nur $T'$ kann in
+andere Energieformen umgewandelt werden. Die Zerlegung trennt also, was die
+Erhaltungssätze festlegen ($\vec v_S$), von dem, was die Wechselwirkung
+verändern kann ($\vec p_i\,'$). Da $T'$ nur aus Relativgeschwindigkeiten
+gebildet wird, hängt es nicht vom gewählten Inertialsystem ab, während
+$\tfrac12Mv_S^2$ durch einen Wechsel des Bezugssystems beliebig gross oder
+null gemacht werden kann.
+
+Dies hat praktische Folgen: Lässt man ein schnelles
+Teilchen auf ein ruhendes gleicher Masse treffen, so steht nach
+\eqref{eq:T-strich-mu} nur die Hälfte der kinetischen Energie für Umwandlungen
+zur Verfügung; bei zwei entgegengesetzt gleich schnellen Teilchen ist es die
+ganze.
+
+\paragraph{Zwei Körper in einer Dimension.}
+Wegen $\vec p\,'_\tx{ges} = 0$ sind die Impulse im Schwerpunktsystem vor und
+nach dem Stoss jeweils entgegengesetzt gleich:
+\begin{equation*}
+  m_1v_{1,A}' = -m_2v_{2,A}' ,\qquad m_1v_{1,E}' = -m_2v_{2,E}'
+  \quad\Longrightarrow\quad
+  v_{2,A/E}' = -\frac{m_1}{m_2}\,v_{1,A/E}' .
+\end{equation*}
+Dies folgt direkt aus der Definition des Schwerpunkts und der
+Impulserhaltung. Die Energieerhaltung des elastischen Stosses lautet
+\begin{equation*}
+  \tfrac12m_1(v_{1,A}')^2 + \tfrac12m_2(v_{2,A}')^2
+  = \tfrac12m_1(v_{1,E}')^2 + \tfrac12m_2(v_{2,E}')^2 .
+\end{equation*}
+Einsetzen von $v_2'$ gibt
+\begin{equation*}
+  \tfrac12m_1(v_{1,A}')^2 + \frac{m_2m_1^2}{2m_2^2}(v_{1,A}')^2
+  = \tfrac12m_1(v_{1,E}')^2 + \frac{m_2m_1^2}{2m_2^2}(v_{1,E}')^2 ,
+\end{equation*}
+und Ausklammern liefert
+\begin{equation*}
+  (v_{1,A}')^2\Bigl[\frac{m_1}{2} + \frac{m_1^2}{2m_2}\Bigr]
+  = (v_{1,E}')^2\Bigl[\frac{m_1}{2} + \frac{m_1^2}{2m_2}\Bigr]
+  \quad\Longrightarrow\quad v_{1,E}' = \pm v_{1,A}' .
+\end{equation*}
+Das Pluszeichen beschreibt den Fall ohne Wechselwirkung. Also:
+
+\begin{satz}
+Beim elastischen Stoss zweier Körper in einer Dimension kehren sich im
+Schwerpunktsystem die Geschwindigkeiten beider Körper um:
+$v_{i,E}' = -v_{i,A}'$.
+\end{satz}
+
+In zwei und drei Dimensionen gilt dieselbe Rechnung für die Beträge: Wegen
+$\vec p_1\,' = -\vec p_2\,'$ vor und nach dem Stoss und der Energieerhaltung
+behalten beide Impulse im Schwerpunktsystem ihren Betrag, sie werden nur um
+denselben Winkel gedreht. Ein elastischer Stoss ist im Schwerpunktsystem also
+eine reine Drehung der Relativgeschwindigkeit; der Drehwinkel (Streuwinkel)
+ist genau die Grösse, die nach der obigen Abzählung offen bleibt. In einer
+Dimension ist nur die Drehung um $\pi$ möglich, also die Umkehr.
+
+\begin{beispiel}[Swing-by]
+Ein Planet wie Jupiter wirkt für eine Raumsonde wie eine bewegte Wand
+($m_1\ll m_2$, also $v_S\approx v_\tx{Jupiter}$). Mit $v = v' + v_S$ wird
+aus $v_{1,A}' = -v_{1,E}'$ im Laborsystem
+\begin{equation*}
+  v_{1,A} - v_S = -v_{1,E} + v_S
+  \quad\Longleftrightarrow\quad
+  v_{1,E} = 2v_S - v_{1,A} ,
+\end{equation*}
+und ebenso für den Planeten
+\begin{equation*}
+  v_{2,E} = 2v_S - v_{2,A} \approx v_\tx{Jupiter} .
+\end{equation*}
+Fliegt die Sonde dem Planeten entgegen ($v_{1,A}<0$ bei $v_S>0$), so ist
+$v_{1,E} = 2v_\tx{Jupiter} + \abs{v_{1,A}}$; die Sonde gewinnt erheblich an
+Geschwindigkeit, ohne Treibstoff zu verbrauchen. So wurden etwa Pioneer~10
+und die Voyager-Sonden beschleunigt.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/swingby}
+\caption{Swing-by an Jupiter (schematisch): Im Schwerpunktsystem (praktisch dem Ruhesystem des Planeten) kehrt sich die Geschwindigkeit der Sonde um; im Sonnensystem gewinnt sie dadurch etwa $2v_\tx{Jupiter}$.}
+\label{fig:swingby}
+\end{figure}
+
+\subsection{Systeme veränderlicher Masse: Raketen}
+\label{sec:raketen}
+
+Bisher war die Masse jedes Körpers konstant. Wie beschleunigt ein Körper, der
+fortlaufend Masse ausstösst? Hier zeigt sich, warum das Bewegungsgesetz als
+$\vec F = \dot{\vec p}$ formuliert wurde.
+
+Eine Rakete stösst kontinuierlich Gas aus und erhält dadurch einen Rückstoss.
+Die Masse $m(t)$ der Rakete nimmt ab; das Gas verlässt sie mit der konstanten
+Ausströmgeschwindigkeit $\vec v_\tx{rel}$ relativ zur Rakete, also mit
+$\vec v_\tx{Gas} = \vec v_\tx{rel} + \vec v_\tx{R}$ im Inertialsystem.
+
+\experiment{Wasserrakete; Raketenwagen (der Rückstoss ist unabhängig vom
+umgebenden Medium).}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/rakete}
+\caption{Rakete im Zeitintervall $\Delta t$: Sie stösst die Masse $\Delta\mu$ mit der Relativgeschwindigkeit $\vec v_\tx{rel}$ nach hinten aus und wird dadurch um $\Delta\vec v_\tx{R}$ schneller.}
+\label{fig:rakete}
+\end{figure}
+
+\begin{satz}[Raketengleichung]\index{Raketengleichung}
+\label{satz:rakete}
+Ohne äussere Kräfte gilt für eine Rakete, die in der Zeit $\dd t$ die Gasmasse
+$\dd\mu = \dot\mu\,\dd t > 0$ ausstösst,
+\begin{equation}
+  m\,\dot{\vec v}_\tx{R} = -\dot\mu\,\vec v_\tx{rel}
+  \qquad\text{(Schubkraft)},
+\end{equation}
+und bei Abnahme der Masse von $m_0$ auf $m_1$ ändert sich die Geschwindigkeit
+um
+\zentral{$\displaystyle
+  \Delta v_\tx{R} = v_\tx{rel}\,\ln\frac{m_0}{m_1},
+  \qquad v_\tx{rel} = \abs{\vec v_\tx{rel}} .$}
+\end{satz}
+
+\begin{herleitung}
+\emph{Idee:} Die Masse der Rakete ändert sich, daher betrachten wir als System
+die Rakete \emph{zusammen} mit dem im Zeitschritt $\Delta t$ ausgestossenen
+Gas. Dieses System ist ohne äussere Kräfte abgeschlossen; wir vergleichen
+seinen Impuls im Inertialsystem vor und nach $\Delta t$, lassen
+$\Delta t\to0$ gehen und integrieren die entstehende Differentialgleichung.
+
+\schritt{Impuls vorher}Zur Zeit $t$ hat die Rakete einschliesslich der im nächsten Zeitschritt
+ausgestossenen Masse $\Delta\mu$ den Impuls
+\begin{equation*}
+  \vec p(t) = (m + \Delta\mu)\,\vec v_\tx{R} . \tag{I}
+\end{equation*}
+\schritt{Impuls nachher}Zur Zeit $t+\Delta t$ ist die Rakete um $\Delta\mu$ leichter und um
+$\Delta\vec v_\tx{R}$ schneller, und das ausgestossene Gas fliegt mit
+$\vec v_\tx{Gas} = \vec v_\tx{rel} + \vec v_\tx{R}$:
+\begin{equation*}
+  \vec p(t+\Delta t) = m\,(\vec v_\tx{R} + \Delta\vec v_\tx{R})
+  + \Delta\mu\,(\vec v_\tx{rel} + \vec v_\tx{R}) . \tag{II}
+\end{equation*}
+\schritt{Impulsänderung}Die Differenz (II)\,$-$\,(I) ist
+\begin{align*}
+  \Delta\vec p = \vec p(t+\Delta t) - \vec p(t)
+  &= m\vec v_\tx{R} + m\,\Delta\vec v_\tx{R} + \Delta\mu\,\vec v_\tx{rel}
+   + \Delta\mu\,\vec v_\tx{R} - m\vec v_\tx{R} - \Delta\mu\,\vec v_\tx{R} \\
+  &= m\,\Delta\vec v_\tx{R} + \Delta\mu\,\vec v_\tx{rel} .
+\end{align*}
+\schritt{Grenzübergang}Division durch $\Delta t$,
+\begin{equation*}
+  \frac{\Delta\vec p}{\Delta t} = m\,\frac{\Delta\vec v_\tx{R}}{\Delta t}
+  + \frac{\Delta\mu}{\Delta t}\,\vec v_\tx{rel},
+\end{equation*}
+und der Grenzübergang $\Delta t\to0$ liefern im abgeschlossenen System
+($\dot{\vec p} = 0$)
+\begin{equation*}
+  \dot{\vec p} = m\,\dot{\vec v}_\tx{R}
+  + \underbrace{\dot\mu\,\vec v_\tx{rel}}_{\text{Schubkraft}} = 0 .
+\end{equation*}
+\schritt{Integration}Da $\vec v_\tx{rel}$ der Bewegung entgegengerichtet ist und
+$\dot m = -\dot\mu$, folgt für die Beträge
+\begin{equation*}
+  \underbrace{\dot v_\tx{R}}_{\text{(III)}}
+  = \underbrace{-\frac{\dot m}{m}\,v_\tx{rel}}_{\text{(IV)}}
+  \qquad\Big|\;\int_{t_0}^{t_1}\dd t .
+\end{equation*}
+Die linke Seite ergibt
+\begin{equation*}
+  \text{(III)}:\quad
+  \int_{t_0}^{t_1}\dv{v_\tx{R}}{t}\,\dd t
+  = \int_{v(t_0)}^{v(t_1)}\dd v_\tx{R}
+  = \bigl[v_\tx{R}\bigr]_{v_0}^{v_1} = \Delta v_\tx{R},
+\end{equation*}
+die rechte Seite mit der Substitution $\dd m = \dot m\,\dd t$
+(\cref{sec:integrationsregeln,sec:trennung-variablen})
+\begin{align*}
+  \text{(IV)}:\quad
+  -v_\tx{rel}\int_{t_0}^{t_1}\dv{m}{t}\,\frac1m\,\dd t
+  &= -v_\tx{rel}\int_{m_0}^{m_1}\frac{\dd m}{m}
+   = -v_\tx{rel}\bigl[\ln m\bigr]_{m_0}^{m_1} \\
+  &= -v_\tx{rel}\bigl(\ln m_1 - \ln m_0\bigr)
+   = v_\tx{rel}\ln\frac{m_0}{m_1} . \qedhere
+\end{align*}
+\end{herleitung}
+
+\paragraph{Deutung.}
+Die Struktur des Ergebnisses lässt sich an der Differentialform
+\begin{equation*}
+  \dd v_\tx{R} = -v_\tx{rel}\,\frac{\dd m}{m}
+\end{equation*}
+ablesen. Der Geschwindigkeitsgewinn pro ausgestossener Masse ist umgekehrt
+proportional zur momentanen Masse, denn derselbe Impuls
+$v_\tx{rel}\,\abs{\dd m}$ verteilt sich anfangs auf die volle, später auf die
+leere Rakete.
+
+Ein bestimmter Zuwachs $\dd v_\tx{R}$ erfordert daher stets denselben
+\emph{relativen} Massenverlust $\abs{\dd m}/m$, und das Integral über relative
+Änderungen ist ein Logarithmus. Will man $\Delta v$ verdoppeln, so muss man
+das Massenverhältnis $m_0/m_1$ quadrieren.
+
+Weiter folgt:
+\begin{itemize}
+  \item Ohne äussere Kräfte hängt $\Delta v_\tx{R}$ nur von $v_\tx{rel}$ und
+        $m_0/m_1$ ab, nicht vom zeitlichen Verlauf $\dot\mu(t)$ des
+        Ausstosses. Die Dimension stimmt: Die Schubkraft $\dot\mu\,v_\tx{rel}$
+        hat die Einheit $\si{kg/s}\cdot\si{m/s} = \si{N}$.
+  \item Bei mehreren Stufen addieren sich die Logarithmen,
+        $\Delta v = \sum_k v_{\tx{rel},k}\ln(m_{0,k}/m_{1,k})$. Das Abwerfen
+        leerer Tanks verbessert jedes einzelne Massenverhältnis.
+  \item Im homogenen Schwerefeld kommt die äussere Kraft $-m g$ hinzu:
+        \begin{equation*}
+          m\dot v_\tx{R} = \dot\mu\,v_\tx{rel} - mg
+          \quad\Longrightarrow\quad
+          \Delta v_\tx{R} = v_\tx{rel}\ln\frac{m_0}{m_1} - g\,t_\tx{B}
+        \end{equation*}
+        mit der Brenndauer $t_\tx{B}$. Jetzt spielt der zeitliche Verlauf eine Rolle,
+        und ein kurzer Brennvorgang mit grossem Schub ist günstiger.
+  \item In der Impulsbilanz treten nur Rakete und Gas auf. Die Schubkraft ist
+        eine innere Kraft dieses Systems; ein umgebendes Medium wird nicht
+        benötigt, und die Rakete funktioniert im Vakuum.
+\end{itemize}
+
+\begin{beispiel}
+Mit einer Leermasse von etwa \SI{5}{\percent} der Startmasse, also
+$m_0/m_1 = 20$, und $v_\tx{rel}\approx\SI{3}{km/s}$ erreicht eine einstufige
+Rakete ohne Schwerkraft und Luftwiderstand höchstens
+$\Delta v \approx \SI{3}{km/s}\cdot\ln 20 \approx \SI{9}{km/s}$, weniger als die
+Fluchtgeschwindigkeit der Erde. Deshalb verwendet man mehrstufige Raketen
+(z.\,B.\ Saturn~V), die leere Stufen abwerfen.
+\end{beispiel}
+
+% ----------------------------------------------------------------------
+\section{Drehimpuls}
+\label{sec:drehimpuls}
+% ----------------------------------------------------------------------
+
+Das zweite Newtonsche Axiom $\dot{\vec p} = \vec F$ beschreibt die Translation.
+Was geschieht, wenn eine Kraft nicht zentral an einem Körper angreift? Dann
+kommt es auf den \emph{Hebelarm}\index{Hebelarm} an.
+
+\begin{definition}[Drehmoment, Drehimpuls]\index{Drehmoment}\index{Drehimpuls}
+\label{def:drehimpuls}
+Für einen Massenpunkt am Ort $\vec r$ mit Impuls $\vec p$, auf den die Kraft
+$\vec F$ wirkt, heissen
+\begin{equation}
+  \vec M = \vec r\times\vec F \qquad\text{\emph{Drehmoment}},
+  \qquad
+  \vec L = \vec r\times\vec p \qquad\text{\emph{Drehimpuls}} .
+\end{equation}
+Beide sind in Bezug auf einen Ursprung (Drehpunkt) definiert. Die Einheit des
+Drehmoments ist $\einh{M} = \si{N.m}$; es ist eine Vektorgrösse und keine
+Energie, weshalb man nicht Joule schreibt.
+\end{definition}
+
+\paragraph{Hebelarm.}
+Der Betrag des Drehmoments ist
+\begin{equation*}
+  \abs{\vec M} = rF\sin\theta = r_\perp F ,
+\end{equation*}
+wobei $r_\perp = r\sin\theta$ der senkrechte Abstand der Wirkungslinie vom
+Drehpunkt ist, der \emph{Hebelarm}. Die Komponente von $\vec r$ parallel zu
+$\vec F$ trägt wegen $\vec F\times\vec F = 0$ nichts bei; eine Kraft, deren
+Wirkungslinie durch den Drehpunkt geht, hat kein Drehmoment.
+
+Ebenso ist $\abs{\vec L} = r_\perp p$: Ein Körper, der geradlinig am
+Drehpunkt vorbeifliegt, hat einen Drehimpuls, obwohl er sich nicht im Kreis
+bewegt. Genauer trägt nur die Impulskomponente senkrecht zu $\vec r$ bei: In
+ebenen Polarkoordinaten ist
+$\vec v = \dot r\,\uv r + r\dot\varphi\,\uv\varphi$ (\cref{satz:polar-allgemein}),
+und wegen $\uv r\times\uv r = 0$ bleibt
+\begin{equation*}
+  \abs{\vec L} = mr^2\abs{\dot\varphi} .
+\end{equation*}
+Der Drehimpuls ist also durch die Winkelgeschwindigkeit bezüglich des
+Drehpunkts bestimmt, die radiale Bewegung geht nicht ein.
+
+Drehmoment und Drehimpuls hängen vom gewählten Bezugspunkt ab. Verschiebt man
+den Ursprung um $\vec a$, also $\vec r\to\vec r - \vec a$, so wird
+\begin{equation*}
+  \vec L\to\vec L - \vec a\times\vec p ,
+  \qquad
+  \vec M\to\vec M - \vec a\times\vec F .
+\end{equation*}
+Eine Aussage über Drehimpulserhaltung ist daher stets auf einen bestimmten
+Punkt bezogen. Nur wenn der Gesamtimpuls bzw.\ die Gesamtkraft verschwindet,
+ist $\vec L$ bzw.\ $\vec M$ vom Bezugspunkt unabhängig (vgl.\ das Kräftepaar,
+\cref{def:kraeftepaar}).
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/drehimpuls}
+\caption{Drehimpuls $\vec L = \vec r\times\vec p$ eines Massenpunkts bezüglich $O$: Er steht senkrecht auf der von $\vec r$ und $\vec p$ aufgespannten Ebene (Rechte-Hand-Regel).}
+\label{fig:drehimpuls}
+\end{figure}
+
+\begin{satz}[Drallsatz]\index{Drallsatz}
+\label{satz:drallsatz}
+\leavevmode\par\begin{kernformel}
+\begin{equation}
+  \dot{\vec L} = \vec M .
+\end{equation}
+\end{kernformel}
+Dies ist die Bewegungsgleichung für Drehbewegungen.
+\end{satz}
+
+\begin{herleitung}
+\emph{Idee:} $\vec L$ ableiten und das zweite Newtonsche Axiom einsetzen; der
+Term mit $\dot{\vec r}$ fällt weg, weil $\dot{\vec r}$ und $\vec p$ parallel sind.
+Mit der Produktregel und $\dot{\vec p} = \vec F$ ist
+\begin{equation*}
+  \dv{\vec L}{t} = \dv{}{t}(\vec r\times\vec p)
+  = \dot{\vec r}\times\vec p + \vec r\times\dot{\vec p}
+  = m\,\underbrace{\vec v\times\vec v}_{=\,0} + \vec r\times\vec F
+  = \vec M . \qedhere
+\end{equation*}
+\end{herleitung}
+
+\subsection{Drehimpulserhaltung}
+
+Wie $\dot{\vec p} = \vec F$ auf die Impulserhaltung führt, so führt
+$\dot{\vec L} = \vec M$ auf eine Erhaltung des Drehimpulses, sobald das
+Drehmoment verschwindet. Die Frage ist, unter welchen Bedingungen das der
+Fall ist.
+
+Analog zur Impulserhaltung gilt: Wirkt kein äusseres Drehmoment, so ist der
+Drehimpuls konstant. Man beachte aber, dass eine äussere Kraft nicht
+automatisch ein Drehmoment bedeutet.
+
+\begin{satz}[Drehimpulserhaltung im Zentralfeld]\index{Drehimpulserhaltung im Zentralfeld}
+\label{satz:L-zentral}
+Für eine Zentralkraft $\vec F = F(r)\,\uv r$ ist
+\begin{equation*}
+  \vec M = \vec r\times\vec F = rF(r)\,\uv r\times\uv r = 0 .
+\end{equation*}
+Der Drehimpuls
+bezüglich des Kraftzentrums ist daher erhalten, und die Bewegung verläuft in
+der Ebene senkrecht zu $\vec L$.
+\end{satz}
+
+Die ebene Bahn folgt aus der Definition: $\vec L = \vec r\times\vec p$ steht
+in jedem Augenblick senkrecht auf $\vec r$. Ist $\vec L$ konstant, so liegt
+$\vec r(t)$ für alle Zeiten in der festen Ebene durch den Ursprung senkrecht
+zu $\vec L$. Für $\vec L = 0$ ist $\vec r\parallel\vec p$, und die Bewegung
+verläuft auf einer Geraden durch das Zentrum.
+
+\paragraph{Erhaltungssätze und Symmetrien.}
+Hinter den drei Erhaltungssätzen stehen Symmetrien:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Erhaltungsgrösse & Symmetrie & Grund \\
+\midrule
+Drehimpuls & Drehungen & Zentralkraft zeichnet keine Richtung aus \\
+Impuls & räumliche Verschiebungen & innere Kräfte hängen nur von $\vec r_i - \vec r_j$ ab \\
+Energie & zeitliche Verschiebungen & Kräfte hängen nicht explizit von $t$ ab \\
+\bottomrule
+\end{tabular}
+\end{center}
+Der allgemeine Zusammenhang (Noether-Theorem) wird in der theoretischen
+Mechanik bewiesen.
+
+Für die Anwendung genügt die Regel: Bricht ein äusseres Feld eine
+Symmetrie, so ist nur noch die zugehörige Komponente erhalten. Im homogenen
+Schwerefeld $-g\,\uv z$ sind etwa $p_x$, $p_y$ und $L_z$ erhalten, nicht
+aber $p_z$, $L_x$ und $L_y$.
+
+\begin{beispiel}[Masse im Gravitationsfeld]
+Für $\vec F = -G\frac{m_1m_2}{r^2}\,\uv r$ ist
+$\vec r\times\vec F = \mathrm{const}\cdot\uv r\times\uv r = 0$: Die Gravitation
+übt als Zentralkraft kein Drehmoment aus, der Drehimpuls eines Planeten
+bezüglich der Sonne ist erhalten.
+\end{beispiel}
+
+\begin{satz}[Flächensatz]\index{Flächensatz}
+\label{satz:flaechensatz}
+Im Zentralfeld überstreicht der Ortsvektor in gleichen Zeiten gleiche Flächen:
+\begin{equation}
+  \dv{\vec A}{t} = \tfrac12\,\vec r\times\dot{\vec r} = \frac{\vec L}{2m}
+  = \mathrm{const} .
+\end{equation}
+\end{satz}
+
+\begin{herleitung}
+\emph{Idee:} Die in $\dd t$ überstrichene Fläche ist ein schmales Dreieck,
+dessen Fläche sich als Kreuzprodukt schreiben lässt; dieses ist bis auf den
+Faktor $1/(2m)$ der Drehimpuls.
+
+\schritt{Fläche}In der Zeit $\dd t$ überstreicht $\vec r$ das Dreieck mit den Seiten $\vec r$
+und $\dd\vec r$. Ein Dreieck aus zwei Vektoren hat die halbe Fläche des von
+ihnen aufgespannten Parallelogramms, $\tfrac12\abs{\vec r\times\dd\vec r}$.
+Mit der Flächennormalen $\uv n$ als Richtung ($\vec A = A\,\uv n$) ist daher
+\begin{equation*}
+  \dd\vec A = \tfrac12\,\vec r\times\dd\vec r
+  \quad\Big|\;:\dd t
+  \qquad\Longrightarrow\qquad
+  \dv{\vec A}{t} = \tfrac12\,\vec r\times\dot{\vec r}
+  = \frac{1}{2m}\,\vec r\times m\dot{\vec r} = \frac{\vec L}{2m} .
+\end{equation*}
+\schritt{Folgerung}Im Zentralfeld ist $\vec L$ konstant (\cref{satz:L-zentral}), also auch
+$\dd\vec A/\dd t$: Der Betrag liefert gleiche Flächen in gleichen Zeiten, die
+feste Richtung von $\vec L$ eine ebene Bahn.
+\end{herleitung}
+
+Dies ist das zweite Keplersche Gesetz (\cref{sec:kepler}).
+Mit $L = m\,r\,v_\perp$ bedeutet konstanter Drehimpuls, dass ein Planet nahe
+der Sonne (kleines $r$) schneller ist als fern von ihr: $v_\perp\propto1/r$.
+Für den starren Körper wird daraus $I\omega = \mathrm{const}$
+(\cref{kap:starr}). In die Herleitung ging nur ein, dass die Kraft zentral ist,
+nicht ihre Abhängigkeit von $r$. Das zweite Keplersche Gesetz bestätigt daher
+lediglich, dass die Sonne eine Zentralkraft ausübt; das $1/r^2$-Gesetz zeigt
+sich erst im ersten und dritten Gesetz.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/flaechensatz}
+\caption{Flächensatz: In gleichen Zeiten überstreicht der Ortsvektor gleiche Flächen. Nahe beim Zentralkörper ist der Planet daher schneller als weit weg.}
+\label{fig:flaechensatz}
+\end{figure}
+
+\experiment{Flächensatz.}
+
+\subsection{Kreisbewegung und Trägheitsmoment}
+
+Für die Translation gilt $\vec p = m\vec v$. Gibt es für die Rotation einen
+ebenso einfachen Zusammenhang zwischen $\vec L$ und $\vec\omega$, und welche
+Grösse spielt dann die Rolle der Masse?
+
+Für einen Massenpunkt auf einer Kreisbahn um die $z$-Achse ist
+$\vec v = \vec\omega\times\vec r$ (\cref{sec:omega-vektor}) mit
+$\vec r\perp\vec\omega$. Mit der Entwicklungsformel («BAC-CAB»,
+\cref{sec:kreuzprodukt})
+\begin{equation*}
+  \vec a\times(\vec b\times\vec c) = \vec b\,(\vec a\cdot\vec c) - \vec c\,(\vec a\cdot\vec b)
+\end{equation*}
+und $\vec r\cdot\vec\omega = 0$ folgt für den Drehimpuls
+\begin{equation}
+  \vec L = \vec r\times\vec p = m\,\vec r\times\vec v
+  = m\,\vec r\times(\vec\omega\times\vec r)
+  = m\bigl[\vec\omega\,(\vec r\cdot\vec r) - \vec r\,(\vec r\cdot\vec\omega)\bigr]
+  = m r^2\,\vec\omega = I\,\vec\omega .
+\end{equation}
+
+\begin{definition}[Trägheitsmoment eines Massenpunkts]\index{Trägheitsmoment eines Massenpunkts}
+$I = mr^2$ heisst \emph{Trägheitsmoment}\index{Trägheitsmoment}. Ein System von Massenpunkten, die um dieselbe Achse kreisen, hat
+$I = \sum_i m_i r_i^2$, wobei $r_i$ der Abstand zur Drehachse ist.
+\end{definition}
+
+Für $\vec\omega = \omega\,\uv z$ ist $L_z = I\dot\varphi$, und der Drallsatz
+lautet $M_z = I\ddot\varphi$. Die kinetische Energie der Kreisbewegung ist
+\begin{equation}
+  T_\tx{rot} = \tfrac12 m v^2 = \tfrac12 m\omega^2r^2 = \tfrac12 I\omega^2
+  = \frac{L^2}{2I} ,
+\end{equation}
+wobei im letzten Schritt $\abs{\vec L} = L = I\omega$ eingesetzt wurde.
+Im Drallsatz $M_z = I\ddot\varphi$ übernimmt $I$ die Rolle der Masse in
+$F_x = m\ddot x$. Anders als die Masse ist $I$ keine Eigenschaft des Körpers
+allein, sondern hängt über die Abstände $r_i$ von der Lage der Drehachse ab,
+und zwar quadratisch: Masse in doppeltem Abstand trägt vierfach bei, einmal
+über den längeren Hebelarm im Drehmoment und einmal über die grössere
+Bahngeschwindigkeit $v = \omega r$.
+
+\subsection{Drehimpuls von Systemen von Massenpunkten}
+
+Beim Impuls liess sich der Gesamtimpuls eines Systems allein durch die
+Schwerpunktsbewegung ausdrücken. Für den Drehimpuls gelingt dies nicht ganz:
+Ein Körper kann um seinen Schwerpunkt rotieren, während dieser ruht.
+
+\begin{satz}
+\label{satz:L-system}
+Für ein System von Massenpunkten gilt (mit $\vec r_i = \vec r_S + \vec r_i\,'$
+und $\vec p_i = m_i\vec v_S + \vec p_i\,'$ wie in \cref{sec:sps})
+\begin{equation}
+  \vec L = \sum_i\vec r_i\times\vec p_i
+  = \underbrace{M\,\vec r_S\times\vec v_S}_{\vec L_S}
+  + \underbrace{\sum_i\vec r_i\,'\times\vec p_i\,'}_{\vec L'} ,
+\end{equation}
+und
+\begin{equation}
+  \dv{\vec L}{t} = \sum_i\vec r_i\times\vec F_{\tx{äussere},i}
+  = \vec M_\tx{äussere} .
+\end{equation}
+Ohne äusseres Drehmoment ist der Gesamtdrehimpuls erhalten.
+\end{satz}
+
+\begin{herleitung}
+\emph{Idee:} Wie bei der kinetischen Energie (\cref{satz:T-sps}) Ort und
+Impuls in Schwerpunkts- und Relativanteil zerlegen; die gemischten Terme
+verschwinden. Für die Zeitableitung heben sich die Drehmomente der inneren
+Kräfte paarweise auf.
+
+\schritt{Zerlegung}Im Laborsystem ist
+\begin{align*}
+  \vec L = \sum_i\vec r_i\times\vec p_i
+  &= \sum_i(\vec r_S + \vec r_i\,')\times(m_i\vec v_S + \vec p_i\,') \\
+  &= \underbrace{\sum_i m_i}_{=\,M}\vec r_S\times\vec v_S
+   + \vec r_S\times\underbrace{\sum_i\vec p_i\,'}_{=\,0}
+   + \underbrace{\sum_i m_i\vec r_i\,'}_{=\,0}\times\vec v_S
+   + \underbrace{\sum_i\vec r_i\,'\times\vec p_i\,'}_{=\,\vec L'} \\
+  &= \vec L_S + \vec L' ,
+\end{align*}
+da $\sum_i m_i\vec r_i\,' = 0$ (Definition des Schwerpunkts) und damit auch
+$\sum_i\vec p_i\,' = 0$.
+
+\schritt{Zeitableitung}Nach dem Drallsatz für jeden Massenpunkt gilt
+\begin{equation*}
+  \dv{}{t}(\vec r_i\times\vec p_i) = \vec r_i\times\vec F_i
+  \quad\Longrightarrow\quad
+  \dot{\vec L} = \sum_i\vec r_i\times\vec F_i .
+\end{equation*}
+
+\schritt{Innere Drehmomente}Nun zerlegt man die Kraft auf
+jeden Massenpunkt in innere und äussere Kräfte. Für ein Paar innerer Kräfte $\vec F_{ij} = -\vec F_{ji}$ sind
+die Drehmomente $\vec M_i = \vec r_i\times\vec F_{ij}$ und
+$\vec M_j = \vec r_j\times\vec F_{ji}$, also
+\begin{equation*}
+  \vec M_i + \vec M_j = (\vec r_i - \vec r_j)\times\vec F_{ij} = 0 ,
+\end{equation*}
+sofern die innere Kraft entlang
+der Verbindungslinie $\vec r_i - \vec r_j$ wirkt (was für alle hier
+betrachteten Wechselwirkungen zutrifft). Es bleiben nur die äusseren
+Drehmomente:
+\begin{equation*}
+  \dv{\vec L}{t} = \sum_i\vec r_i\times\vec F_{\tx{äussere},i}
+  = \sum_i\vec M_{\tx{äussere},i} = \vec M_\tx{äussere} . \qedhere
+\end{equation*}
+\end{herleitung}
+
+\subsection{Analogie zwischen Translation und Rotation}
+\label{sec:analogie}
+
+Die Grössen der Rotation sind so gebildet, dass ihre Gleichungen dieselbe
+Struktur haben wie die der Translation. Die Gegenüberstellung erlaubt es,
+jedes Ergebnis der einen Seite auf die andere zu übertragen.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+\multicolumn{2}{@{}l}{Translation in $\uv x$} & \multicolumn{2}{l@{}}{Rotation um $\uv z$} \\
+\midrule
+Ort & $x$ & Winkel & $\varphi$ \\
+Geschwindigkeit & $\dot x$ & Winkelgeschwindigkeit & $\omega = \dot\varphi$ \\
+Beschleunigung & $\ddot x$ & Winkelbeschleunigung & $\alpha = \ddot\varphi$ \\
+Kraft & $\vec F$ & Drehmoment & $\vec M = \vec r\times\vec F$ \\
+Impuls & $\vec p$ & Drehimpuls & $\vec L = \vec r\times\vec p$ \\
+Bewegungsgleichung & $\vec F = \dot{\vec p}$ & Drallsatz & $\vec M = \dot{\vec L}$ \\
+Masse & $m$ & Trägheitsmoment & $I = \sum_i m_ir_i^2$ \\
+ & $F_x = m\ddot x$ & & $M_z = I\ddot\varphi$ \\
+ & $p_x = m\dot x$ & & $L_z = I\dot\varphi$ \\
+kinetische Energie & $T = \tfrac12mv^2$ & Rotationsenergie & $T_\tx{rot} = \tfrac12I\omega^2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Die Entsprechung ist kein Zufall, sondern entsteht durch Anwenden von
+$\vec r\times$ auf das zweite Newtonsche Axiom (\cref{satz:drallsatz}). Sie
+gilt in dieser einfachen Form nur für die Drehung um eine feste Achse. Im
+Allgemeinen sind $\vec L$ und $\vec\omega$ nicht parallel, und an die Stelle
+der Zahl $I$ tritt der Trägheitstensor (\cref{kap:starr}).
+
+% ----------------------------------------------------------------------
+\section{Zweikörperproblem und Keplersche Gesetze}
+\label{sec:kepler}
+% ----------------------------------------------------------------------
+
+Die Bewegung der Planeten um die Sonne ist die klassische Anwendung der
+Erhaltungssätze. Wir zeigen, dass die Keplerschen Gesetze aus den Newtonschen
+Axiomen, dem Gravitationsgesetz und den Erhaltungssätzen folgen.
+
+\subsection{Reduktion auf ein Einkörperproblem}
+
+Zwei Körper $m_1, m_2$ wechselwirken nur miteinander. 
+\schritt{Idee}Das
+System ist abgeschlossen, der Schwerpunkt bewegt sich also trivial; es bleibt
+die Bewegung des Relativvektors, für die wir eine eigene Bewegungsgleichung
+herleiten. Mit
+$\vec r_{12} = \vec r_2 - \vec r_1$ und $\vec F_{12} = \vec F_{1\to2}$ lauten
+die Bewegungsgleichungen
+\begin{equation*}
+  m_1\ddot{\vec r}_1 = -\vec F_{12},\qquad m_2\ddot{\vec r}_2 = \vec F_{12}.
+\end{equation*}
+Der Schwerpunkt $\vec r_S = (m_1\vec r_1 + m_2\vec r_2)/(m_1+m_2)$ bewegt sich
+geradlinig gleichförmig. Im Schwerpunktsystem ist
+\begin{align*}
+  \vec r_1\,' = \vec r_1 - \vec r_S
+  &= \vec r_1 - \frac{m_1\vec r_1 + m_2\vec r_2}{m_1+m_2}
+   = \frac{m_2}{m_1+m_2}\,(\vec r_1 - \vec r_2)
+   = -\frac{m_2}{m_1+m_2}\,\vec r_{12} ,\\
+  \vec r_2\,' = \vec r_2 - \vec r_S
+  &= \frac{m_1}{m_1+m_2}\,(\vec r_2 - \vec r_1)
+   = \frac{m_1}{m_1+m_2}\,\vec r_{12} .
+\end{align*}
+Für die Relativkoordinate teilt man die Bewegungsgleichungen durch die Massen
+und subtrahiert sie:
+\begin{equation*}
+  \ddot{\vec r}_{12} = \ddot{\vec r}_2 - \ddot{\vec r}_1
+  = \frac{\vec F_{12}}{m_2} + \frac{\vec F_{12}}{m_1}
+  = \Bigl(\frac1{m_1} + \frac1{m_2}\Bigr)\vec F_{12} .
+\end{equation*}
+
+Die Rechnung hat eine einfache Deutung: Beide Körper bewegen sich um den
+gemeinsamen Schwerpunkt, der schwerere auf einer kleineren Bahn. Für den
+Abstand zwischen ihnen zählt, wie stark \emph{beide} auf die gemeinsame Kraft
+reagieren, und die Beschleunigungen $F/m_1$ und $F/m_2$ addieren sich.
+
+\begin{definition}[Reduzierte Masse]\index{Reduzierte Masse}
+\begin{equation}
+  \frac1\mu = \frac1{m_1} + \frac1{m_2}
+  \iff \mu = \frac{m_1m_2}{m_1+m_2} .
+\end{equation}
+Für $m_1\gg m_2$ ist $\mu\approx m_2$.
+\end{definition}
+
+\begin{satz}
+Die Relativbewegung zweier Körper genügt der Bewegungsgleichung eines
+\emph{einzigen} Teilchens der Masse $\mu$ im Zentralfeld:
+\begin{equation}
+  \mu\,\ddot{\vec r}_{12} = \vec F_{12} .
+\end{equation}
+Für die Gravitation ist $\vec F_{12} = -G\,\frac{m_1m_2}{r_{12}^2}\,\uv r_{12}$.
+\end{satz}
+
+\begin{beispiel}[Gravitation]
+Ausgeschrieben lauten die Bewegungsgleichungen
+\begin{align*}
+  m_2\ddot{\vec r}_2 &= -G\,m_1m_2\,\frac{\vec r_{12}}{r_{12}^3}, \tag{I}\\
+  m_1\ddot{\vec r}_1 &= -G\,m_1m_2\,\frac{\vec r_1 - \vec r_2}{\abs{\vec r_1-\vec r_2}^3}
+  = G\,m_1m_2\,\frac{\vec r_{12}}{r_{12}^3} . \tag{II}
+\end{align*}
+Teilt man (I) durch $m_2$ und (II) durch $m_1$ und subtrahiert, so folgt
+\begin{equation*}
+  \ddot{\vec r}_{12} = \ddot{\vec r}_2 - \ddot{\vec r}_1
+  = -G\,(m_1+m_2)\,\frac{\vec r_{12}}{r_{12}^3}
+  \quad\Longrightarrow\quad
+  \mu\,\ddot{\vec r}_{12} = -\frac{G\,m_1m_2}{r_{12}^2}\,\uv r_{12} ,
+\end{equation*}
+die bekannte Bewegungsgleichung \emph{eines} Körpers im Zentralkraftfeld.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/zweikoerper}
+\caption{Zweikörperproblem: Ortsvektoren der beiden Körper, Schwerpunkt $S$ und Relativvektor $\vec r_{12} = \vec r_2 - \vec r_1$.}
+\label{fig:zweikoerper}
+\end{figure}
+
+\subsection{Die Keplerschen Gesetze}
+
+Kepler fand seine drei Gesetze empirisch aus den Beobachtungsdaten von Tycho
+Brahe, ohne Kenntnis der Gravitation. Mit der reduzierten Bewegungsgleichung
+lassen sich alle drei herleiten: das zweite aus der Drehimpulserhaltung, das
+erste aus der Bahngleichung und das dritte aus beiden zusammen.
+
+\begin{satz}[Keplersche Gesetze]\index{Keplersche Gesetze}
+\label{satz:kepler}
+\begin{enumerate}[label=(\arabic*)]
+  \item Die Planeten bewegen sich auf Ellipsen, in deren einem Brennpunkt die
+        Sonne steht.
+  \item Der Fahrstrahl von der Sonne zum Planeten überstreicht in gleichen
+        Zeiten gleiche Flächen.
+  \item Das Verhältnis aus dem Quadrat der Umlaufzeit und der dritten Potenz
+        der grossen Halbachse ist für alle Planeten gleich:
+        \begin{equation}
+          \frac{T^2}{a^3} = \frac{4\pi^2}{G\,(m_1+m_2)}
+          \approx \frac{4\pi^2}{G\,M_\odot} .
+        \end{equation}
+\end{enumerate}
+\end{satz}
+
+\begin{figure}[ht]
+\centering
+\input{abbildungen/ellipse}
+\caption{Ellipse mit grosser und kleiner Halbachse $a,b$, numerischer
+Exzentrizität $\varepsilon$ und Halbparameter $p = b^2/a$; die Sonne $S$ steht
+im Brennpunkt.}
+\label{fig:ellipse}
+\end{figure}
+
+Eine Ellipse mit Brennpunkt im Ursprung lautet in Polarkoordinaten
+\begin{equation}
+  r(\varphi) = \frac{p}{1+\varepsilon\cos\varphi}
+  \iff
+  \frac{1}{r(\varphi)} = \frac1p + \frac{\varepsilon}{p}\cos\varphi ,
+  \label{eq:kegelschnitt}
+\end{equation}
+mit dem \emph{Halbparameter}\index{Halbparameter} $p = b^2/a$ und der \emph{numerischen
+Exzentrizität} $0\le\varepsilon<1$. Für $\varepsilon = 1$ beschreibt
+\eqref{eq:kegelschnitt} eine Parabel, für $\varepsilon>1$ einen Hyperbelast
+(Herleitung und Übersicht in \cref{sec:kegelschnitte}).
+
+\begin{herleitung}[Herleitung des zweiten Gesetzes]
+\emph{Idee:} Das zweite Gesetz ist der Flächensatz, angewandt auf die
+Gravitation; zu zeigen ist nur, dass $\vec L$ erhalten ist, und $L$ in
+Polarkoordinaten auszudrücken.
+Die Gravitation ist eine Zentralkraft; nach \cref{satz:L-zentral} ist
+$\vec L$ erhalten und die Bewegung eben. In ebenen Polarkoordinaten ist
+$\vec r = r\,\uv r$ und $\dot{\uv r} = \dot\varphi\,\uv\varphi$, also
+$\dot{\vec r} = \dot r\,\uv r + r\dot\varphi\,\uv\varphi$ und
+\begin{equation*}
+  \vec L = \mu\,\vec r\times\dot{\vec r}
+  = \mu\,r\,\uv r\times(\dot r\,\uv r + r\dot\varphi\,\uv\varphi)
+  = \mu r^2\dot\varphi\;\uv r\times\uv\varphi ,
+  \qquad L = \mu r^2\dot\varphi = \mathrm{const} .
+\end{equation*}
+Nach \cref{satz:flaechensatz} ist damit
+\begin{equation*}
+  \dv{A}{t} = \tfrac12\abs{\vec r\times\dot{\vec r}} = \tfrac12 r^2\dot\varphi
+  = \frac{L}{2\mu} = \mathrm{const} . \qedhere
+\end{equation*}
+\end{herleitung}
+
+\begin{herleitung}[Herleitung des ersten Gesetzes]
+Plan: Wir zeigen, dass das zweite Newtonsche Axiom auf eine
+Differentialgleichung führt, deren Lösungen die Form \eqref{eq:kegelschnitt}
+haben.
+
+\schritt{Schritt 1: Bewegungsgleichung in Polarkoordinaten}Mit
+$\vec r = \vec r_{12}$ ist
+(\cref{satz:polar-allgemein})
+\begin{equation*}
+  \ddot{\vec r} = (\ddot r - r\dot\varphi^2)\,\uv r
+  + (r\ddot\varphi + 2\dot r\dot\varphi)\,\uv\varphi .
+\end{equation*}
+Da die Gravitation radial ist ($\vec F_G = F_G\,\uv r$), gibt es nur eine
+radiale Beschleunigung, und die $\uv\varphi$-Komponente verschwindet:
+$r\ddot\varphi + 2\dot r\dot\varphi = 0$. Das führt zurück auf die
+Drehimpulserhaltung: Aus $L = \mu r^2\dot\varphi$, also
+$L/\mu = r^2\dot\varphi = \mathrm{const}$, folgt
+\begin{equation*}
+  \dv{}{t}(r^2\dot\varphi) = 2r\dot r\dot\varphi + r^2\ddot\varphi = 0
+  \quad\Big|\;:r
+  \quad\Longrightarrow\quad 2\dot r\dot\varphi + r\ddot\varphi = 0 .
+\end{equation*}
+\schritt{Schritt 2: Radialgleichung}Der radiale Teil
+\begin{equation*}
+  \ddot r - r\dot\varphi^2 = -\frac{G\,(m_1+m_2)}{r^2}
+  = -\frac{G\,m_1m_2}{\mu\,r^2}
+  \tag{$*$}
+\end{equation*}
+folgt aus $\mu\ddot{\vec r} = \vec F_G$ mit $F_G = -Gm_1m_2/r^2$ nach
+Division durch $\mu = m_1m_2/(m_1+m_2)$. Er ist eine nichtlineare, mit
+$\varphi$ gekoppelte Differentialgleichung.
+
+\schritt{Schritt 3: Substitution $u = 1/r$}Für die Bahnkurve genügt
+$r(\varphi)$; wir ersetzen also $\dd t$ durch $\dd\varphi$. Dazu
+substituieren wir
+\begin{equation*}
+  u(\varphi) = \frac{1}{r(\varphi)}
+  \iff r(\varphi) = \frac{1}{u(\varphi)},
+  \qquad \dv{r}{\varphi} = -\frac{1}{u^2}\,\dv{u}{\varphi} .
+\end{equation*}
+Die Drehimpulserhaltung liefert
+\begin{equation*}
+  \dv{\varphi}{t} = \frac{1}{r^2}\,\frac{L}{\mu} = u^2\,\frac{L}{\mu} .
+\end{equation*}
+Mit dem Variablenwechsel (Kettenregel) wird
+\begin{equation*}
+  \dv{r}{t} = \dv{r}{\varphi}\,\dv{\varphi}{t}
+  = -\frac{1}{u^2}\,\dv{u}{\varphi}\cdot\frac{L}{\mu}\,u^2
+  = -\frac{L}{\mu}\,\dv{u}{\varphi} ,
+\end{equation*}
+und nochmaliges Ableiten auf dieselbe Weise: $\dot r$ ist jetzt als
+Funktion von $\varphi$ bekannt; da $L/\mu$ konstant ist, gilt
+\begin{equation*}
+  \dv{\dot r}{\varphi} = -\frac L\mu\,\ddv u\varphi ,
+\end{equation*}
+und mit der Kettenregel
+\begin{equation*}
+  \ddot r = \dv{\dot r}{\varphi}\,\dv{\varphi}{t}
+  = -\frac{L}{\mu}\,\ddv{u}{\varphi}\cdot\frac{L}{\mu}\,u^2
+  = -\frac{L^2}{\mu^2}\,u^2\,\ddv{u}{\varphi},
+  \qquad
+  r\dot\varphi^2 = \frac1u\,\frac{L^2}{\mu^2}\,u^4 = \frac{L^2}{\mu^2}\,u^3 .
+\end{equation*}
+\schritt{Schritt 4: Lineare Gleichung}Einsetzen in ($*$),
+\begin{equation*}
+  -\frac{L^2}{\mu^2}\,u^2\,\ddv{u}{\varphi} - \frac{L^2}{\mu^2}\,u^3
+  = -\frac{G\,m_1m_2}{\mu}\,u^2
+  \quad\Big|\;:\Bigl(-\frac{L^2u^2}{\mu^2}\Bigr),
+\end{equation*}
+ergibt (auf der rechten Seite
+$\frac{Gm_1m_2}{\mu}u^2\cdot\frac{\mu^2}{L^2u^2} = \frac{Gm_1m_2\,\mu}{L^2}$)
+die \emph{lineare} Differentialgleichung (eine Schwingungsgleichung)
+\begin{equation*}
+  \ddv{u}{\varphi} + u = \frac{G\,m_1m_2\,\mu}{L^2} .
+\end{equation*}
+\schritt{Schritt 5: Lösung}Ihre allgemeine Lösung ist die Summe aus der
+partikulären und der homogenen Lösung,
+\begin{equation*}
+  u_p = \frac{G\,m_1m_2\,\mu}{L^2},\qquad
+  u_h = A\cos\varphi + B\sin\varphi ,
+\end{equation*}
+also
+\begin{equation*}
+  u(\varphi) = \underbrace{\frac{G\,m_1m_2\,\mu}{L^2}}_{\mathrm{const}}
+  + \underbrace{A\cos\varphi + B\sin\varphi}_{\text{Schwingung}} .
+\end{equation*}
+Mit $A\cos\varphi + B\sin\varphi = C\cos(\varphi+\varphi_0)$, wobei
+$C = \sqrt{A^2+B^2}$ (Additionstheorem, wie in \cref{satz:ho-loesung}), und
+der Wahl $\varphi_0 = 0$ (die Winkelzählung beginnt im Perihel) wird
+\begin{equation*}
+  u(\varphi) = \frac{G\,m_1m_2\,\mu}{L^2} + C\cos\varphi .
+\end{equation*}
+\schritt{Schritt 6: Vergleich}Ziel war
+$u(\varphi) = \frac1p + \frac{\varepsilon}{p}\cos\varphi$; das ist
+genau die Form \eqref{eq:kegelschnitt}, die Ellipsen sind also Lösungen des
+zweiten Newtonschen Axioms für die Gravitation, mit
+\begin{equation}
+  p = \frac{L^2}{G\,m_1m_2\,\mu},\qquad \varepsilon = C\,p .
+  \label{eq:kepler-p}
+\end{equation}
+Welche Exzentrizität sich einstellt, folgt aus der Energie
+(\cref{sec:veff}).
+\end{herleitung}
+
+\begin{bemerkung}
+Die Substitution $u = 1/r$ führt nur beim $1/r^2$-Gesetz auf eine lineare
+Gleichung mit der Kreisfrequenz \emph{genau} $1$ in $\varphi$. Deshalb ist
+$u(\varphi)$ $2\pi$-periodisch, und die Bahn schliesst sich nach einem Umlauf.
+Bei einem anderen Kraftgesetz (oder einer kleinen Störung des
+$1/r^2$-Gesetzes) ist die Periode in $\varphi$ von $2\pi$ verschieden: Das
+Perihel wandert von Umlauf zu Umlauf weiter (\emph{Periheldrehung}\index{Periheldrehung}).
+Beim Merkur verursachen vor allem die anderen Planeten eine solche Drehung;
+ein kleiner Rest von $43''$ pro Jahrhundert wird erst durch die allgemeine
+Relativitätstheorie erklärt.
+\end{bemerkung}
+
+\begin{herleitung}[Herleitung des dritten Gesetzes]
+\emph{Idee:} In einem vollen Umlauf überstreicht der Fahrstrahl die ganze
+Ellipsenfläche, und zwar mit der konstanten Rate aus dem zweiten Gesetz.
+Nach dem zweiten Gesetz ist $\dot A = L/(2\mu)$ konstant, also gleich der
+Ellipsenfläche $A_\tx{Ellipse} = \pi ab$ geteilt durch die Umlaufzeit $T$:
+\begin{equation*}
+  \frac{A_\tx{Ellipse}}{T} = \dv{A}{t}
+  \iff \frac{\pi ab}{T} = \frac{L}{2\mu}
+  \iff T = \frac{2\pi ab\mu}{L} .
+\end{equation*}
+Mit $L^2 = Gm_1m_2\mu\,p$ aus \eqref{eq:kepler-p} und $p = b^2/a$ folgt
+\begin{equation*}
+  T^2 = \frac{4\pi^2a^2b^2\mu^2}{L^2}
+  = \frac{4\pi^2a^2b^2\mu^2}{G\,m_1m_2\,\mu\,b^2/a}
+  = \frac{4\pi^2\,\mu}{G\,m_1m_2}\,a^3 = \frac{4\pi^2}{G\,(m_1+m_2)}\,a^3 . \qedhere
+\end{equation*}
+\end{herleitung}
+
+Für eine Kreisbahn ($a = r$) lässt sich das dritte Gesetz sofort überprüfen:
+Die Gravitation liefert die Zentripetalkraft,
+$Gm_1m_2/r^2 = \mu\,\omega^2 r$ mit $\omega = 2\pi/T$, und daraus folgt
+$T^2 = 4\pi^2r^3/(G(m_1+m_2))$. Weiter entfernte Planeten laufen also nicht
+nur auf längeren Bahnen, sondern auch langsamer, weil die Anziehung schwächer
+ist.
+
+\begin{bemerkung}
+Die Umlaufzeit hängt nur von der grossen Halbachse ab, nicht von der kleinen.
+Für $m_1 = M_\odot\gg m_2$ hängt sie zudem nur von der Sonnenmasse ab, nicht von
+der Masse des Planeten. (Deshalb können etwa die Trojaner-Asteroiden mit
+Jupiter auf derselben Bahn umlaufen.)
+\end{bemerkung}
+
+Die Form des dritten Gesetzes folgt bereits aus einer Dimensionsanalyse. Die
+Bewegungsgleichung $\ddot{\vec r}_{12} = -G(m_1+m_2)\,\vec r_{12}/r_{12}^3$
+enthält als einzigen Parameter $G(m_1+m_2)$ mit der Einheit
+$\si{m^3/s^2}$. Die einzige Zeit, die sich daraus mit einer Länge $a$ bilden
+lässt, ist $\sqrt{a^3/(G(m_1+m_2))}$; also muss $T^2\propto a^3$ gelten, und
+die Herleitung liefert nur noch den Faktor $4\pi^2$. Umgekehrt bestimmt die
+Messung von $T$ und $a$ die Summe $m_1+m_2$; so werden die Massen von
+Planeten (über ihre Monde) und von Doppelsternen bestimmt. Für Jupiter um die
+Sonne ist $m_2/m_1\approx10^{-3}$, die Korrektur gegenüber
+$4\pi^2/(GM_\odot)$ also klein, aber messbar.
+
+\subsection{Effektives Potential}
+\label{sec:veff}
+
+Welche Bahn entsteht, ob Ellipse ($\varepsilon<1$) oder Hyperbel
+($\varepsilon>1$), zeigt die Energie der Relativbewegung. Sie ist erhalten:
+\begin{equation*}
+  E = T + U = \tfrac12\mu\,\dot{\vec r}^{\,2} - G\,\frac{m_1m_2}{r} .
+\end{equation*}
+In Polarkoordinaten ist
+$\dot{\vec r}^{\,2} = \dot r^2 + r^2\dot\varphi^2$, und mit
+$r^2\dot\varphi = L/\mu$, also $r^2\dot\varphi^2 = L^2/(\mu^2r^2)$, folgt
+\begin{equation}
+  E = \tfrac12\mu\,(\dot r^2 + r^2\dot\varphi^2) - G\,\frac{m_1m_2}{r}
+  = \tfrac12\mu\dot r^2
+  + \underbrace{\frac{L^2}{2\mu r^2} - G\,\frac{m_1m_2}{r}}_{V_\tx{eff}(r)} .
+\end{equation}
+
+\begin{definition}[Effektives Potential]\index{Effektives Potential}
+$V_\tx{eff}(r) = \frac{L^2}{2\mu r^2} + U(r)$ heisst \emph{effektives
+Potential}. Der Term $\frac{L^2}{2\mu r^2}$ (\emph{Zentrifugalpotential}\index{Zentrifugalpotential}) ist
+der Winkelanteil der kinetischen Energie; er beschreibt keine zusätzliche
+Wechselwirkung.
+\end{definition}
+
+Das effektive Potential beantwortet die Frage, warum ein Planet nicht in die
+Sonne fällt. Wegen der Drehimpulserhaltung müsste er sich bei Annäherung
+immer schneller um die Sonne drehen; der dafür nötige Anteil
+$L^2/(2\mu r^2)$ der kinetischen Energie wächst für kleine $r$ schneller,
+als das Gravitationspotential $-1/r$ fällt. Für kleine $r$ steigt
+$V_\tx{eff}$ deshalb steil an (\enquote{Zentrifugalbarriere}), und der radiale
+Fall kehrt um. Nur ein Körper ohne Drehimpuls, $L = 0$, fällt geradewegs
+hinein.
+
+Aus $\tfrac12\mu\dot r^2 = E - V_\tx{eff}(r)\ge0$ folgt, dass sich der Körper
+nur dort aufhalten kann, wo $V_\tx{eff}(r)\le E$ ist. Die Umkehrpunkte der
+Radialbewegung sind die Lösungen von $V_\tx{eff}(r) = E$. Da $V_\tx{eff}$ für
+$r\to\infty$ von unten gegen null geht, ist der erlaubte Bereich für $E<0$
+beschränkt ($r_\tx{min}\le r\le r_\tx{max}$, gebundene Bahn) und für $E\ge0$
+nach aussen offen. Die Bahnform lässt sich so ablesen, bevor man die
+Bahngleichung kennt.
+
+\begin{satz}
+Für jede zeitunabhängige Zentralkraft gilt
+$\mu\ddot r = -\dv{V_\tx{eff}}{r}$. Der radiale Anteil der Bewegung verläuft
+also wie die Bewegung eines Teilchens in einem eindimensionalen Potential.
+\end{satz}
+
+\begin{herleitung}
+\emph{Idee:} Die Energie ist erhalten, ihre Zeitableitung also null; diese
+Ableitung enthält genau die gesuchte Bewegungsgleichung als Faktor.
+Da $L$ erhalten ist, hängt $V_\tx{eff}$ nur von $r$ ab. Ableiten der
+erhaltenen Energie $E = \tfrac12\mu\dot r^2 + V_\tx{eff}(r)$ nach der Zeit
+(Kettenregel) ergibt
+\begin{equation*}
+  0 = \dv Et = \mu\dot r\,\ddot r + \dv{V_\tx{eff}}{r}\,\dot r
+  = \dot r\Bigl(\mu\ddot r + \dv{V_\tx{eff}}{r}\Bigr) .
+\end{equation*}
+Für $\dot r\neq0$ verschwindet die Klammer. An den Umkehrpunkten mit
+$\dot r = 0$ folgt die Gleichung aus der Stetigkeit von $\ddot r$.
+\end{herleitung}
+
+\begin{figure}[ht]
+\centering
+\input{abbildungen/veff}
+\caption{Effektives Potential als Summe von Zentrifugalpotential und
+Gravitationspotential. Die Gesamtenergie bestimmt
+die Bahnform; bei $E<0$ pendelt $r$ zwischen $r_\tx{min}$ und $r_\tx{max}$.}
+\label{fig:veff}
+\end{figure}
+
+\begin{satz}[Energie und Bahnform]\index{Bahnform}
+\label{satz:bahnform}
+Für die Bahnen im Gravitationsfeld gilt
+\begin{equation}
+  E = \frac{G\,m_1m_2}{2p}\,(\varepsilon^2 - 1) .
+\end{equation}
+Somit ist die Bahn eine Ellipse für $E<0$ (Kreis für den Minimalwert von
+$E$, $\varepsilon = 0$), eine Parabel für $E=0$ und eine Hyperbel für $E>0$.
+Für die Ellipse bestimmen Energie und Drehimpuls die Halbachsen:
+\begin{equation}
+  a = \frac{p}{1-\varepsilon^2} = \frac{G\,m_1m_2}{2\abs E},\qquad
+  b = \frac{p}{\sqrt{1-\varepsilon^2}} = \frac{L}{\sqrt{2\mu\abs E}} .
+\end{equation}
+\end{satz}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/kegelschnitte}
+\caption{Kegelschnitte $r(\varphi) = p/(1+\varepsilon\cos\varphi)$ mit gleichem Halbparameter $p$ und dem Zentralkörper im Brennpunkt.}
+\label{fig:kegelschnitte}
+\end{figure}
+
+\begin{herleitung}
+\emph{Idee:} Die Energie ist erhalten; wir dürfen sie also an einem bequemen
+Punkt der Bahn auswerten. Im Perihel ist $\dot r = 0$, sodass $E$ dort gleich
+$V_\tx{eff}$ ist und nur noch $r_\tx{min}$ und $L$ enthält, die beide durch
+$p$ und $\varepsilon$ gegeben sind.
+
+\schritt{Kreisbahn}Im Minimum $r_0$ von $V_\tx{eff}$ gilt
+\begin{equation*}
+  \dv{V_\tx{eff}}{r}\bigg|_{r_0} = -\frac{L^2}{\mu r_0^3}
+  + \frac{Gm_1m_2}{r_0^2} = 0
+  \quad\Big|\;+\frac{L^2}{\mu r_0^3},\;\cdot r_0^3,\;:Gm_1m_2
+  \quad\Longrightarrow\quad
+  r_0 = \frac{L^2}{Gm_1m_2\,\mu} = p ;
+\end{equation*}
+dies ist die Kreisbahn mit $\varepsilon = 0$.
+
+\schritt{Allgemeine Bahn}Im Perihel ($\varphi = 0$) ist $\dot r = 0$
+(Umkehrpunkt), $\cos\varphi = 1$ und $r_\tx{min} = p/(1+\varepsilon)$, also
+\begin{equation*}
+  E = V_\tx{eff}(r_\tx{min})
+  = \frac{L^2}{2\mu r_\tx{min}^2} - \frac{Gm_1m_2}{r_\tx{min}} .
+\end{equation*}
+\schritt{Einsetzen}Eliminiert man $L$ mit $L^2 = p\,Gm_1m_2\mu$ aus \eqref{eq:kepler-p} und
+setzt $1/r_\tx{min} = (1+\varepsilon)/p$ ein, so ergibt sich (im ersten Term
+kürzt sich $\mu$)
+\begin{equation*}
+  E = \frac{p\,Gm_1m_2\,(1+\varepsilon)^2}{2p^2}
+  - \frac{Gm_1m_2\,(1+\varepsilon)}{p}
+  = \frac{Gm_1m_2}{2p}\bigl[1 + 2\varepsilon + \varepsilon^2 - 2 - 2\varepsilon\bigr]
+  = \frac{Gm_1m_2}{2p}\,(\varepsilon^2-1) .
+\end{equation*}
+Das Vorzeichen von $E$ bestimmt also $\varepsilon$: Für $\varepsilon = 1$ ist
+$E = 0$ (Parabel). Für $E<0$ folgt
+\begin{equation*}
+  1-\varepsilon^2 = \frac{2p\abs E}{Gm_1m_2}
+  \quad\Longrightarrow\quad
+  a = \frac{p}{1-\varepsilon^2} = \frac{Gm_1m_2}{2\abs E},
+  \qquad
+  b = \sqrt{pa} = \frac{p}{\sqrt{1-\varepsilon^2}} ,
+\end{equation*}
+und mit $p = L^2/(Gm_1m_2\mu)$ wird $b = L/\sqrt{2\mu\abs E}$. \qedhere
+\end{herleitung}
+
+Die grosse Halbachse hängt nur von der Energie ab, nicht vom Drehimpuls; der
+Drehimpuls bestimmt bei gegebener Energie nur die Exzentrizität. Zusammen mit
+dem dritten Gesetz folgt: Bahnen gleicher Energie haben dieselbe Umlaufzeit.
+Für die Kreisbahn ($a = r$) ist
+$E = -Gm_1m_2/(2r) = \tfrac12U$ und damit $T = E - U = -E$: Die kinetische
+Energie ist halb so gross wie der Betrag der potentiellen. Eine Bahn auf
+grösserem Radius hat also eine \emph{höhere} Gesamtenergie, aber eine
+\emph{kleinere} kinetische Energie. Bremsender Luftwiderstand senkt $E$ und
+damit $r$, wobei $T = -E$ zunimmt: Ein Satellit wird durch Reibung schneller.
+
+% ----------------------------------------------------------------------
+\rueckblick
+
+Erhaltungssätze sind erste Integrale der Bewegungsgleichung: Sie verknüpfen
+zwei Zustände, ohne dass der Verlauf dazwischen berechnet werden muss. Jeder
+folgt aus einer Eigenschaft der Kräfte, und hinter jeder dieser
+Eigenschaften steht eine Symmetrie.
+
+Der Arbeitssatz $W_{12} = T_2 - T_1$ gilt immer; er ist nur eine
+integrierte Form von $\vec F = m\dot{\vec v}$. Erst bei konservativen Kräften,
+deren Arbeit nicht vom Weg abhängt, lässt sich die Arbeit als Differenz einer
+potentiellen Energie schreiben, und $T + U$ wird erhalten. Die Kraft ist dann
+$\vec F = -\grad U$, das Potential enthält also dieselbe Information wie die
+Kraft, in einer skalaren Funktion. Reibungskräfte sind nicht konservativ; ihre
+Arbeit erscheint als innere Energie, und nur die Gesamtenergie bleibt
+erhalten.
+
+Der Impulssatz folgt aus dem dritten Axiom: Innere Kräfte heben sich paarweise
+auf, und die Bewegung des Schwerpunkts ist allein durch die äusseren Kräfte
+bestimmt. Bei Stössen ist der Impuls daher immer erhalten, die kinetische
+Energie nur beim elastischen Stoss. Im Schwerpunktsystem ist der
+Gesamtimpuls null, und die Stossgesetze nehmen ihre einfachste Form an. Bei
+veränderlicher Masse, wie bei der Rakete, ist $\vec F = \dot{\vec p}$ auf das
+Gesamtsystem aus Körper und ausgestossener Masse anzuwenden.
+
+Der Drehimpuls ist das Analogon des Impulses für Drehungen:
+$\dot{\vec L} = \vec M$ entspricht $\dot{\vec p} = \vec F$. Bei Zentralkräften
+verschwindet das Drehmoment, der Drehimpuls ist erhalten, und die Bewegung
+verläuft in einer Ebene mit konstanter Flächengeschwindigkeit. Für das
+Zweikörperproblem der Gravitation liefern Schwerpunktsatz, Drehimpuls- und
+Energieerhaltung zusammen die drei Keplerschen Gesetze; das effektive
+Potential zeigt, dass allein das Vorzeichen der Energie über gebundene und
+ungebundene Bahnen entscheidet.
+
+Bisher wurden Körper als Massenpunkte oder Systeme weniger Massenpunkte
+behandelt. Ein ausgedehnter Körper kann sich zusätzlich drehen; seine
+Massenverteilung bestimmt, wie er auf ein Drehmoment reagiert. Das nächste
+Kapitel überträgt die hier gewonnenen Sätze auf starre Körper.
+
+
+% ----------------------------------------------------------------------
+\begin{formeluebersicht}
+\fu{Arbeit, Leistung}{$W_{12} = \int_{\vec r_1}^{\vec r_2}\vec F\cdot\dd\vec r$, \ $P = \vec F\cdot\vec v$}
+  {Wegintegral längs der tatsächlichen Bahn}{def:arbeit}
+\fu{Arbeitssatz}{$W_{12} = T_2 - T_1$, \ $T = \tfrac12mv^2$}
+  {$W_{12}$ Arbeit der Summe aller Kräfte am Massenpunkt}{satz:arbeitssatz}
+\fu{Konservative Kraft}{$\oint\vec F\cdot\dd\vec r = 0\iff\vec F = -\grad U\iff\grad\times\vec F = \vec0$}
+  {einfach zusammenhängendes Gebiet}{satz:konservativ-aequivalent}
+\fu{Potentielle Energien}{$mgh$; \ $\tfrac12Dx^2$; \ $-G\,m_1m_2/r$}
+  {homogenes Feld; Hooke; Nullpunkt im Unendlichen}{def:potential}
+\fu{Energieerhaltung}{$E = T + U = \text{const}$; \ $\Delta E_\tx{mech} = W_\tx{nk}$}
+  {nur konservative Kräfte bzw.\ Arbeit der nicht-konservativen}{satz:energieerhaltung}
+\fu{Fluchtgeschwindigkeit}{$v_\tx{Flucht} = \sqrt{2Gm_E/r_E} = \sqrt2\,v_\tx{Orbit}\approx\SI{11.2}{km/s}$}
+  {ohne Luftwiderstand und Erdrotation}{bsp:flucht}
+\fu{Schwerpunkt}{$\vec r_S = \frac1M\sum_im_i\vec r_i$}
+  {beliebiges System von Massenpunkten}{sec:schwerpunkt}
+\fu{Impulssatz}{$\vec F_\tx{ext} = \dot{\vec p}_\tx{ges} = M\ddot{\vec r}_S$}
+  {innere Kräfte erfüllen das dritte Axiom}{satz:impulssatz}
+\fu{Elastischer Stoss}{$v_{1,A} - v_{2,A} = -(v_{1,E} - v_{2,E})$}
+  {zentral, eindimensional, $T$ erhalten}{satz:elastisch-1d}
+\fu{Energie im Schwerpunktsystem}{$T = \tfrac12Mv_S^2 + T'$, \ $T' = \tfrac12\mu v_\tx{rel}^2$, \ $\mu = \frac{m_1m_2}{m_1+m_2}$}
+  {$T'$ für zwei Körper; nur $T'$ ist bei Stössen umwandelbar}{eq:T-strich-mu}
+\fu{Raketengleichung}{$\Delta v = v_\tx{rel}\ln(m_0/m_1)$}
+  {keine äusseren Kräfte, $v_\tx{rel}$ konstant}{satz:rakete}
+\fu{Drallsatz}{$\vec L = \vec r\times\vec p$, \ $\vec M = \vec r\times\vec F$, \ $\dot{\vec L} = \vec M$}
+  {beide bezüglich desselben, im Inertialsystem festen Punkts}{satz:drallsatz}
+\fu{Flächensatz}{$\dv{\vec A}{t} = \frac{\vec L}{2m} = \text{const}$}
+  {Zentralkraft, $\vec F\parallel\vec r$}{satz:flaechensatz}
+\fu{Drittes Keplergesetz}{$\dfrac{T^2}{a^3} = \dfrac{4\pi^2}{G(m_1+m_2)}$}
+  {Zweikörperproblem mit Gravitation}{satz:kepler}
+\fu{Bahnform}{$r = \dfrac{p}{1+\varepsilon\cos\varphi}$, \ $E = \dfrac{Gm_1m_2}{2p}(\varepsilon^2-1)$, \ $a = \dfrac{Gm_1m_2}{2\abs E}$}
+  {$E<0$ Ellipse, $E = 0$ Parabel, $E>0$ Hyperbel}{satz:bahnform}
+\end{formeluebersicht}
+
+% ----------------------------------------------------------------------
+\verstaendnisfragen
+\begin{fragen}
+\frage{k4-1}{Ein Körper gleitet reibungsfrei aus der Ruhe eine beliebig geformte
+  Bahn um die Höhe $h$ hinunter. Mit welcher Geschwindigkeit kommt er unten an?
+  Welche Grösse hängt dagegen von der Form der Bahn ab, und warum?}
+\frage{k4-2}{Ist das Kraftfeld $\vec F(x,y,z) = F_0\,(y/a,\,-x/a,\,0)^\top$
+  konservativ? Berechnen Sie die Arbeit längs eines Kreises vom Radius $a$ um den
+  Ursprung, gegen den Uhrzeigersinn durchlaufen.}
+\frage{k4-3}{Ein Körper der Masse $m_1$ trifft mit $v$ auf einen ruhenden Körper
+  der Masse $m_2$, beide bleiben aneinander haften. Welcher Bruchteil der
+  kinetischen Energie geht verloren? Warum kann bei diesem Stoss nicht auch die
+  kinetische Energie erhalten sein?}
+\frage{k4-4}{Zeigen Sie, dass bei einem elastischen zentralen Stoss zweier gleicher
+  Massen die Körper ihre Geschwindigkeiten austauschen.}
+\frage{k4-5}{Eine Rakete hat die Ausströmgeschwindigkeit
+  $v_\tx{rel} = \SI{3}{km/s}$. Welches Massenverhältnis $m_0/m_1$ braucht sie
+  ohne Schwerkraft für $\Delta v = \SI{9}{km/s}$? Warum baut man
+  mehrstufige Raketen?}
+\frage{k4-6}{Eine Eiskunstläuferin dreht sich und zieht die Arme an; ihre
+  Winkelgeschwindigkeit steigt. Bleibt die kinetische Energie erhalten? Woher
+  kommt gegebenenfalls die Differenz?}
+\frage{k4-7}{Warum liegt die Bahn eines Planeten in einer festen Ebene durch die
+  Sonne? Welche Annahme über die Kraft geht ein?}
+\end{fragen}

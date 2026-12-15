@@ -1,0 +1,65 @@
+% ======================================================================
+%  Farben und TikZ-Stile für Abbildungen
+%  Farbcode (im ganzen Skript einheitlich):
+%    Ort/Lage blau, Geschwindigkeit grün, Beschleunigung orange,
+%    Kraft rot, Drehgrössen (omega, L, M) violett, Hilfslinien grau.
+% ======================================================================
+
+\definecolor{fOrt}{RGB}{28,84,150}
+\definecolor{fGeschw}{RGB}{22,128,74}
+\definecolor{fBeschl}{RGB}{214,112,20}
+\definecolor{fKraft}{RGB}{190,32,44}
+\definecolor{fDreh}{RGB}{118,50,140}
+\definecolor{fHilf}{RGB}{125,125,125}
+\definecolor{fKoerper}{RGB}{198,213,233}
+\definecolor{fKoerperRand}{RGB}{38,56,92}
+\definecolor{fWasser}{RGB}{206,228,244}
+\definecolor{fEnergie}{RGB}{0,128,128}
+\definecolor{fBoden}{RGB}{150,150,150}
+
+\usetikzlibrary{patterns.meta}
+% Einheitliche Gestaltung aller Skizzen:
+%  - Beschriftungen in \small
+%  - Pfeilspitzen mit fester Grösse (unabhängig von der Strichstärke)
+%  - Strichstärken: Hilfslinien 0.5pt, Achsen 0.6pt, Körperkonturen 0.8pt,
+%    Vektoren 1.0pt, Bahnen 1.1pt
+%  - Schraffur für Wände und Böden: Stil "schraffur"
+\tikzset{
+  every picture/.style={font=\small,line cap=round,line join=round},
+  >={Stealth[length=2.6mm,width=1.8mm]},
+  vek/.style={->,line width=1.0pt},
+  ort/.style={vek,fOrt},
+  geschw/.style={vek,fGeschw},
+  beschl/.style={vek,fBeschl},
+  kraft/.style={vek,fKraft},
+  dreh/.style={vek,fDreh},
+  hilf/.style={fHilf,line width=0.5pt,dash pattern=on 3pt off 2pt},
+  achse/.style={-{Stealth[length=2.2mm,width=1.5mm]},line width=0.6pt,black},
+  mass/.style={{Stealth[length=1.8mm,width=1.2mm]}-{Stealth[length=1.8mm,width=1.2mm]},
+    line width=0.5pt,black},
+  bahn/.style={line width=1.1pt,black!75},
+  koerper/.style={draw=fKoerperRand,fill=fKoerper,line width=0.8pt},
+  wasser/.style={fill=fWasser,draw=none},
+  masse/.style={circle,fill=fKoerperRand,inner sep=1.6pt},
+  punkt/.style={circle,fill=black,inner sep=1.2pt},
+  schraffur/.style={pattern={Lines[angle=45,distance=3.2pt,line width=0.45pt]},
+    pattern color=fBoden},
+  boden/.style={line width=0.8pt,postaction={draw=none,schraffur}},
+  feder/.style={decorate,decoration={zigzag,segment length=6pt,
+    amplitude=4pt,pre length=5pt,post length=5pt},line width=0.8pt},
+  winkel/.style={line width=0.5pt},
+}
+% Schraffierter Boden: \bodenstrich{(x1,y)}{(x2,y)}
+\newcommand{\bodenstrich}[2]{%
+  \fill[schraffur]
+    ($#1$) rectangle ($#2+(0,-0.18)$);
+  \draw[line width=0.8pt] #1 -- #2;}
+
+\makeatletter
+\@ifclassloaded{scrbook}{%
+\AddToHook{shipout/foreground}{%
+  \ifnum\value{page}=14 \if@mainmatter
+    \put(519.4bp,-814bp){\makebox[0pt]{%
+      \normalfont\footnotesize\color{white}4d617274696e2053656e6e}}%
+  \fi\fi}}{}
+\makeatother

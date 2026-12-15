@@ -1,0 +1,69 @@
+% ======================================================================
+%  Physik I für Physiker und Mathematiker, ETH Zürich, HS 2026
+%  Skript nach den Vorlesungsmitschriften
+%
+%  Aufbau:  main.tex             Hauptdatei (auch Overleaf-Hauptdatei)
+%           praeambel/           Pakete, Umgebungen, Notation
+%           kapitel/             ein File pro Kapitel (thematisch, nicht pro Vorlesung)
+%           anhang/              mathematische Hilfsmittel, Vorlesungsübersicht
+%  Siehe README.md für Konventionen und das Vorgehen beim Ergänzen.
+% ======================================================================
+\documentclass[a4paper,11pt,oneside,numbers=noenddot,parskip=half-,
+               toc=chapterentrywithdots]{scrbook}
+
+\input{praeambel/pakete}
+\input{praeambel/farben}
+\input{praeambel/umgebungen}
+\input{praeambel/notation}
+
+\title{Physik I}
+\author{Prof.~Dr.~Daniela Rupp}
+\date{Stand: Vorlesung 26 (10.~Dezember 2026)}
+
+\begin{document}
+
+\frontmatter
+\makeatletter
+\begin{titlepage}
+  \centering\singlespacing
+  \vspace*{3cm}
+  {\Huge\bfseries Physik I\par}
+  \vspace{0.8cm}
+  {\Large Klassische Mechanik und Thermodynamik\par}
+  \vspace{1.6cm}
+  {\large Skript zur Vorlesung für die Studiengänge\\
+   Physik, Mathematik und Interdisziplinäre Naturwissenschaften\par}
+  \vspace{1.2cm}
+  {\large Prof.~Dr.~Daniela Rupp\par}
+  \vspace{0.3cm}
+  {\large ETH Zürich, Herbstsemester 2026\par}
+  \vfill
+  {\color{fHilf}\rule{0.5\linewidth}{0.4pt}\par}
+  \vspace{0.4cm}
+  {\small Inoffizielle Ausarbeitung nach Vorlesungsmitschriften\\
+   \@date\par}
+\end{titlepage}
+\makeatother
+\input{kapitel/00_vorwort}
+\tableofcontents
+\input{anhang/notationsverzeichnis}
+
+\mainmatter
+\input{kapitel/01_einfuehrung}
+\input{kapitel/02_kinematik}
+\input{kapitel/03_dynamik}
+\input{kapitel/04_erhaltungsgroessen}
+\input{kapitel/05_starre_koerper}
+\input{kapitel/06_schwingungen}
+\input{kapitel/07_thermodynamik}
+
+\appendix
+\input{anhang/a_mathematische_hilfsmittel}
+\input{anhang/b_vorlesungsuebersicht}
+\input{anhang/c_formelsammlung}
+\input{anhang/d_loesungen}
+
+\backmatter
+\printindex
+
+\end{document}

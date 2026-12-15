@@ -1,0 +1,17 @@
+name: Verbesserungsvorschlag
+description: Etwas ist korrekt, aber schwer verständlich, fehlt oder könnte besser dargestellt werden
+title: "[Vorschlag] "
+labels: ["vorschlag"]
+body:
+  - type: input
+    id: stelle
+    attributes:
+      label: Stelle (falls es eine gibt)
+      placeholder: "Abschnitt 4.5, Abb. 4.12"
+  - type: textarea
+    id: vorschlag
+    attributes:
+      label: Vorschlag
+      description: Was sollte anders sein, und warum hilft das beim Lernen?
+    validations:
+      required: true

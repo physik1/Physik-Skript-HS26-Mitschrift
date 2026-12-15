@@ -1,0 +1,157 @@
+% ======================================================================
+%  Satzartige Umgebungen
+%  Gemeinsame Nummerierung pro Kapitel: Definition 2.3, Satz 2.4, ...
+% ======================================================================
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{axiom}[definition]{Axiom}
+
+\theoremstyle{plain}
+\newtheorem{satz}[definition]{Satz}
+\newtheorem{korollar}[definition]{Korollar}
+
+\theoremstyle{remark}
+\newtheorem{bemerkung}[definition]{Bemerkung}
+\newtheorem{beispiel}[definition]{Beispiel}
+
+% Gliederungsschritt in Beispielen und Herleitungen (Gesucht, Modell, Idee,
+% Kontrolle ...): beginnt eine eigene Zeile mit fettem Stichwort
+\newcommand{\schritt}[1]{\par\addvspace{0.5\baselineskip}\noindent\textbf{#1:}\enspace\ignorespaces}
+
+% Herleitung: wie ein Beweis, aber mit eigenem Titel
+\newenvironment{herleitung}[1][Herleitung]
+  {\begin{proof}[#1]}
+  {\end{proof}}
+
+% Hinweis auf ein Demonstrationsexperiment der Vorlesung.
+% Bewusst zurückhaltend gesetzt: kleine Schrift, eingerückt.
+\newcommand{\experiment}[1]{%
+  \par\smallskip
+  \noindent\hspace*{1.5em}\begin{minipage}{\dimexpr\linewidth-1.5em}
+    \small\textit{Demonstration:} #1
+  \end{minipage}\par\smallskip}
+
+% ----------------------------------------------------------------------
+%  Optische Gliederung (tcolorbox)
+%  Definition/Axiom: blauer Balken links, Satz/Korollar: grauer Rahmen,
+%  Beispiel: dünner grauer Balken. Bemerkungen und Herleitungen bleiben
+%  ungerahmt, damit die Hierarchie auf einen Blick erkennbar ist.
+% ----------------------------------------------------------------------
+\definecolor{fDef}{RGB}{0,84,159}
+\definecolor{fSatz}{RGB}{70,80,95}
+\definecolor{fZentral}{RGB}{0,84,159}
+\tcbset{
+  skriptbasis/.style={enhanced,lines before break=4,before skip=0.9\baselineskip,
+    after skip=0.9\baselineskip,left=6pt,right=6pt,top=5pt,bottom=5pt,
+    boxsep=0pt,arc=0pt,outer arc=0pt,
+    % Abgesetzte Formeln im Kasten: gleichmässige, gut abgesetzte Abstände
+    before upper={\setlength{\abovedisplayskip}{11pt plus 2pt minus 1pt}%
+      \setlength{\abovedisplayshortskip}{11pt plus 2pt minus 1pt}%
+      \setlength{\belowdisplayskip}{11pt plus 2pt minus 1pt}%
+      \setlength{\belowdisplayshortskip}{11pt plus 2pt minus 1pt}},
+    },
+  defbox/.style={skriptbasis,breakable,colback=fDef!5,frame hidden,
+    boxrule=0pt,top=6.4pt,bottom=6.4pt,left=7.4pt,right=7.4pt,
+    % Balken links exakt so hoch wie der Hintergrund (ohne Linienkappen)
+    overlay={\fill[fDef] ([xshift=-1.1pt]frame.south west) rectangle
+      ([xshift=1.1pt]frame.north west);}},
+  satzbox/.style={skriptbasis,breakable,colback=fSatz!6,colframe=fSatz!70,
+    boxrule=0.5pt,leftrule=2.2pt,top=6.4pt,bottom=6.4pt},
+  beispielbox/.style={skriptbasis,breakable,colback=white,frame hidden,
+    boxrule=0pt,left=9.4pt,right=1.4pt,top=1.4pt,bottom=1.4pt,
+    overlay={\fill[fHilf!70] ([xshift=-0.3pt]frame.south west) rectangle
+      ([xshift=0.3pt]frame.north west);}},
+}
+\tcolorboxenvironment{definition}{defbox}
+\tcolorboxenvironment{axiom}{defbox}
+\tcolorboxenvironment{satz}{satzbox}
+\tcolorboxenvironment{korollar}{satzbox}
+\tcolorboxenvironment{beispiel}{beispielbox}
+% Boxen dürfen umbrechen; sie beginnen aber nur, wenn noch mindestens
+% sechs Zeilen Platz sind (vermeidet Lücken und kleine Restfragmente)
+\BeforeBeginEnvironment{definition}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{axiom}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{satz}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{korollar}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{beispiel}{\Needspace{4\baselineskip}}
+
+% Zentrale Resultate (Kernformeln): getönte Box mit Rahmen
+\newcommand{\zentral}[1]{%
+  \par\begin{tcolorbox}[enhanced,colback=fZentral!6,colframe=fZentral!75,
+      boxrule=0.8pt,arc=1.5pt,width=0.9\linewidth,center,
+      before skip=0.8\baselineskip,after skip=0.8\baselineskip,
+      top=4pt,bottom=4pt]
+    \centering #1\par
+  \end{tcolorbox}\par}
+
+% Kernformel mit Gleichungsnummer: wie \zentral, aber als Umgebung
+\newtcolorbox{kernformel}{enhanced,colback=fZentral!6,colframe=fZentral!75,
+  boxrule=0.8pt,arc=1.5pt,width=0.9\linewidth,center,
+  before skip=0.6\baselineskip,after skip=0.6\baselineskip,
+  top=0pt,bottom=2pt,left=4pt,right=4pt,
+  % Formel bündig in der Box: alle vier Display-Abstände explizit klein,
+  % sonst greift nach der leeren Startzeile der (grosse) Short-Skip
+  before upper={\abovedisplayskip=3pt\abovedisplayshortskip=3pt%
+    \belowdisplayskip=3pt\belowdisplayshortskip=3pt}}
+
+% Rückblick am Ende eines Kapitels (Fliesstext: Kernaussagen, Zusammenhänge)
+\newcommand{\rueckblick}{%
+  \section*{Rückblick}%
+  \addcontentsline{toc}{section}{Rückblick}}
+
+% Verständnisfragen am Kapitelende, Lösungen in Anhang D
+\newcommand{\verstaendnisfragen}{%
+  \needspace{14\baselineskip}%
+  \section*{Verständnisfragen}%
+  \addcontentsline{toc}{section}{Verständnisfragen}%
+  \noindent Die Fragen prüfen das Verständnis der Kapitelinhalte. Ausführliche,
+  begründete Lösungen stehen in \cref{anh:loesungen}; der Verweis am Ende
+  jeder Frage nennt die Seite. Erst selbst lösen, dann nachschlagen.\par}
+\newenvironment{fragen}
+  {\begin{enumerate}[label=\textbf{F\thechapter.\arabic*},ref=F\thechapter.\arabic*,
+     leftmargin=3.4em,itemsep=0.7em,topsep=0.8em]}
+  {\end{enumerate}}
+\newcommand{\frage}[2]{\item\label{vf:#1}#2\nobreak\hfill\nobreak
+  \mbox{\small\color{fHilf}$\to$\,Lösung S.~\pageref{loes:#1}}}
+\newcommand{\loesung}[1]{\par\bigskip\noindent\phantomsection\label{loes:#1}%
+  {\bfseries\color{fSatz}\ref*{vf:#1}}\enspace
+  {\small\color{fHilf}(Frage auf S.~\pageref{vf:#1})}\par\nopagebreak\smallskip\noindent\ignorespaces}
+
+% Formelübersicht am Ende eines Kapitels: Tabelle der Kernformeln mit
+% Gültigkeitsbedingungen und anklickbarer Seitenzahl der Herleitung
+\newenvironment{formeluebersicht}
+  {\needspace{10\baselineskip}%
+   \section*{Formelübersicht}%
+   \addcontentsline{toc}{section}{Formelübersicht}%
+   \noindent Die zentralen Beziehungen des Kapitels mit ihren Voraussetzungen.
+   Die Seitenzahl in der letzten Spalte führt zur Herleitung.\par
+   \small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}%
+   \setlength{\LTpre}{0.5\baselineskip}\setlength{\LTpost}{0pt}%
+   \begin{longtable}{@{}>{\raggedright\arraybackslash\leavevmode\bfseries\color{fSatz}\hspace{0pt}}p{0.215\linewidth}
+       >{\raggedright\arraybackslash}p{0.395\linewidth}
+       >{\raggedright\arraybackslash}p{0.275\linewidth}
+       >{\raggedleft\arraybackslash}p{0.045\linewidth}@{}}
+   \toprule
+   \leavevmode\normalfont\bfseries Beziehung & \bfseries Formel & \bfseries Gültigkeit & \bfseries S.\\
+   \midrule\endfirsthead
+   \toprule
+   \leavevmode\normalfont\bfseries Beziehung & \bfseries Formel & \bfseries Gültigkeit & \bfseries S.\\
+   \midrule\endhead
+   \bottomrule\endfoot}
+  {\end{longtable}\par}
+% Zeile: Name, Formel, Gültigkeit, Label der Herleitung
+\newcommand{\fu}[4]{\addlinespace[2pt]#1 & #2 & #3 & \pageref{#4}\\}
+% Zwischenüberschrift in der Formelübersicht
+\newcommand{\fugruppe}[1]{\multicolumn{4}{@{}l}{\normalfont\itshape #1}\\\addlinespace[1pt]}
+
+% Kapitelübersicht (Mini-Inhaltsverzeichnis) direkt unter dem Kapiteltitel
+\newcommand{\kapiteluebersicht}{%
+  \begin{tcolorbox}[enhanced,colback=white,frame hidden,
+      borderline north={0.4pt}{0pt}{fHilf},borderline south={0.4pt}{0pt}{fHilf},
+      left=0pt,right=0pt,top=3pt,bottom=3pt,arc=0pt,
+      before skip=0.3\baselineskip,after skip=1\baselineskip,fontupper=\small]
+    \etocsetnexttocdepth{section}%
+    \etocsettocstyle{}{}%
+    \localtableofcontents
+  \end{tcolorbox}}

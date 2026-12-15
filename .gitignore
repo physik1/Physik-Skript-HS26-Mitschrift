@@ -1,0 +1,30 @@
+# LaTeX-Hilfsdateien
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.bbl
+*.blg
+*.lof
+*.lot
+*.idx
+*.ilg
+*.ind
+*.xdv
+*.nav
+*.snm
+
+# Build-Ausgabe (die aktuelle Fassung liegt als Physik1_Skript_HS26.pdf im Repository)
+main.pdf
+
+# Editoren und Betriebssysteme
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+*~
+__pycache__/

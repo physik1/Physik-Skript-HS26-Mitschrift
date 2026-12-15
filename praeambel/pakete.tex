@@ -1,0 +1,129 @@
+% ======================================================================
+%  Pakete und Seitenlayout
+% ======================================================================
+
+% --- Sprache und Schrift ----------------------------------------------
+\usepackage{scrhack}                  % KOMA-kompatible Anpassungen (listings)
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[nswissgerman]{babel}      % Schweizer Rechtschreibung, kein ß
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[autostyle=true]{csquotes} % «Guillemets» via \enquote{...}
+
+% --- Seitenlayout -----------------------------------------------------
+\usepackage{xcolor}
+% Satzspiegel: Seite effizient nutzen, Kopf- und Fusszeile nahe am Text
+\usepackage[a4paper,left=25mm,right=25mm,top=17mm,bottom=15mm,
+            includehead,includefoot,headheight=17pt,headsep=5mm,
+            footskip=10mm]{geometry}
+\usepackage{setspace}
+\onehalfspacing                       % Zeilenabstand 1,5
+% Abgesetzte Formeln: mehr Luft zum Fliesstext (oben und unten, auch nach
+% kurzen Zeilen); \normalsize setzt die Werte sonst bei jedem Aufruf zurück
+\newcommand{\formelabstaende}{%
+  \setlength{\abovedisplayskip}{15pt plus 3pt minus 2pt}%
+  \setlength{\belowdisplayskip}{15pt plus 3pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{12pt plus 3pt minus 2pt}%
+  \setlength{\belowdisplayshortskip}{12pt plus 3pt minus 2pt}}
+\AtBeginDocument{\appto\normalsize{\formelabstaende}\formelabstaende}
+% Gleitobjekte grosszügiger platzieren (weniger halbleere Seiten)
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+% Tabellen einzeilig setzen, dafür etwas Luft zwischen den Zeilen
+\AtBeginEnvironment{tabular}{\setstretch{1}}
+\renewcommand{\arraystretch}{1.15}
+\setkomafont{descriptionlabel}{\normalfont\bfseries}
+% Kopf- und Fusszeile: Kopf mit Kapitel (innen) und Abschnitt (aussen) über
+% einer feinen grauen Linie, Seitenzahl unten aussen ohne Linie. Die
+% Seitenzahl gibt der Fusszeile Gewicht, eine leere Fusslinie wäre nur
+% Dekoration.
+\usepackage[automark,autooneside=false,headsepline=0.6pt,footsepline=0.6pt,plainfootsepline]{scrlayer-scrpage}
+\automark[section]{chapter}
+\pagestyle{scrheadings}
+\clearpairofpagestyles
+\ihead{\leftmark}
+\ohead{\Ifstr{\leftmark}{\rightmark}{}{\rightmark}}
+\ofoot*{\pagemark}
+\setkomafont{pageheadfoot}{\normalfont\small\color{black!80}}
+\setkomafont{pagenumber}{\normalfont\small\color{black}}
+\setkomafont{headsepline}{\color{black}}
+\setkomafont{footsepline}{\color{black}}
+% Breitere Spalte für Seitenzahlen im Inhaltsverzeichnis (fette dreistellige Zahlen)
+\makeatletter\renewcommand*{\@pnumwidth}{2.2em}\makeatother
+% Überschriften schwarz; Kapitelnummer gross in Schwarz
+\definecolor{fTitel}{RGB}{0,0,0}
+\setkomafont{disposition}{\normalfont\bfseries\color{fTitel}}
+\renewcommand*{\chapterformat}{%
+  {\fontsize{44}{44}\selectfont\color{black}\thechapter}}
+\makeatletter
+\renewcommand*{\chapterlinesformat}[3]{%
+  \Ifstr{#2}{}{#3}{#2\par\nobreak\vspace{0.35\baselineskip}#3}%
+}
+\makeatother
+\RedeclareSectionCommand[beforeskip=-0.5\baselineskip,
+  afterskip=1.0\baselineskip]{chapter}
+% Gerahmte Umgebungen nicht mit wenigen Zeilen am Seitenende beginnen
+\usepackage{needspace}
+% Keine einzelnen Zeilen (Schusterjungen/Hurenkinder) am Seitenrand
+\clubpenalty=5000 \widowpenalty=5000 \displaywidowpenalty=3000
+
+% --- Mathematik -------------------------------------------------------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{esvect}                   % saubere Vektorpfeile \vv
+\usepackage[locale=DE,per-mode=fraction,
+            separate-uncertainty=true]{siunitx}
+\sisetup{inter-unit-product=\ensuremath{\,}}
+
+% --- Grafik -----------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns,decorations.pathmorphing,decorations.markings,decorations.pathreplacing,shapes.geometric,shapes.misc,3d,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,format=hang}
+
+% --- Tabellen und Listen ----------------------------------------------
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\setlist{itemsep=0.2em,topsep=0.4em}
+
+% --- Verweise ---------------------------------------------------------
+\usepackage{etoc}                     % Kapitelübersichten
+\usepackage{imakeidx}
+\makeindex[intoc,columns=2,title=Stichwortverzeichnis]
+\indexsetup{othercode=\markboth{Stichwortverzeichnis}{Stichwortverzeichnis}}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\crefname{definition}{Definition}{Definitionen}
+\crefname{satz}{Satz}{Sätze}
+\crefname{axiom}{Axiom}{Axiome}
+\crefname{bemerkung}{Bemerkung}{Bemerkungen}
+\crefname{beispiel}{Beispiel}{Beispiele}
+\crefname{figure}{Abbildung}{Abbildungen}
+\crefname{table}{Tabelle}{Tabellen}
+\crefname{equation}{Gleichung}{Gleichungen}
+\crefformat{equation}{#2(#1)#3}
+\crefname{chapter}{Kapitel}{Kapitel}
+\AtBeginDocument{%
+  \def\crefrangeconjunction{ bis~}%
+  \def\crefpairconjunction{ und~}%
+  \def\crefmiddleconjunction{, }%
+  \def\creflastconjunction{ und~}}
+\crefname{section}{Abschnitt}{Abschnitte}
+\crefname{subsection}{Abschnitt}{Abschnitte}
+\crefname{subsubsection}{Abschnitt}{Abschnitte}
+\crefname{appendix}{Anhang}{Anhänge}
+
+\numberwithin{equation}{chapter}
+\numberwithin{figure}{chapter}

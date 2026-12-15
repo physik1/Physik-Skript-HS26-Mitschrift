@@ -1,0 +1,16 @@
+\begin{tikzpicture}[
+  box/.style={draw=fKoerperRand,fill=fKoerper!60,rounded corners=2pt,line width=0.6pt,
+    minimum height=0.8cm,text width=3.15cm,inner sep=2pt,align=center,font=\small},
+  pf/.style={->,line width=0.8pt,fHilf}]
+  \node[box] (k) at (0,1.5) {Kinematik\\\scriptsize Beschreibung};
+  \node[box] (d) at (3.75,1.5) {Dynamik\\\scriptsize Ursachen};
+  \node[box] (e) at (7.5,1.5) {Erhaltungsgrössen\\\scriptsize Einsichten};
+  \draw[pf] (k) -- (d); \draw[pf] (d) -- (e);
+  \node[box,fill=fGeschw!20,draw=fGeschw] (m) at (0,-0.3) {Massenpunkt};
+  \node[box,fill=fGeschw!20,draw=fGeschw] (s) at (3.75,-0.3) {System von\\Massenpunkten};
+  \node[box,fill=fGeschw!20,draw=fGeschw] (st) at (7.5,-0.3) {starrer Körper};
+  \node[box,fill=fGeschw!20,draw=fGeschw] (def) at (11.25,-0.3) {deformierbare Körper, Fluide};
+  \draw[pf] (m) -- (s); \draw[pf] (s) -- (st); \draw[pf] (st) -- (def);
+  \node[box,fill=fBeschl!20,draw=fBeschl] (a) at (11.25,1.5) {Anwendungen\\\scriptsize Schwingungen, Wellen, Wärme};
+  \draw[pf] (e) -- (a);
+\end{tikzpicture}

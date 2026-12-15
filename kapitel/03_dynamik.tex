@@ -1,0 +1,1924 @@
+% ======================================================================
+\chapter{Dynamik von Massenpunkten}
+\label{kap:dynamik}
+% ======================================================================
+\kapiteluebersicht
+
+Mit der Kinematik können Bewegungen beschrieben werden; nun wenden wir uns
+der Frage nach ihren Ursachen zu.
+
+\zentral{Die Ursache von Geschwindigkeitsänderungen sind Kräfte.}
+
+Diese Aussage ist kurz, aber begrifflich anspruchsvoll, und sie widerspricht
+verbreiteten Alltagsvorstellungen. Zwei typische Fehlvorstellungen sind:
+\begin{itemize}
+  \item das \emph{Motorkonzept}: Bewegung benötige eine Kraft als Ursache;
+  \item die Vorstellung, Ruhe und Bewegung seien grundsätzlich verschiedene
+        Zustände.
+\end{itemize}
+Beide werden durch die drei Newtonschen Axiome (\emph{Newtonsche Gesetze})
+korrigiert, die die Grundlage der klassischen Mechanik bilden.
+
+% ----------------------------------------------------------------------
+\section{Erstes Newtonsches Axiom: Trägheitsgesetz}
+\label{sec:newton1}
+% ----------------------------------------------------------------------
+
+Bevor man angeben kann, wie eine Kraft die Bewegung ändert, muss geklärt
+sein, welche Bewegung ein Körper \emph{ohne} Kraft ausführt. Erst dieser
+Referenzfall legt fest, was überhaupt als Wirkung einer Kraft zu zählen ist.
+
+\begin{axiom}[Trägheitsgesetz]\index{Trägheitsgesetz}
+\label{ax:newton1}
+Jeder Körper verharrt in seinem Zustand der Ruhe oder der gleichförmig
+geradlinigen Bewegung, wenn er nicht durch einwirkende Kräfte gezwungen wird,
+seinen Zustand zu ändern.
+\end{axiom}
+
+\Needspace{5\baselineskip}
+Folgerungen:
+\begin{itemize}
+  \item Bewegung an sich benötigt keine Ursache (im Gegensatz zum
+        Motorkonzept); nur \emph{Änderungen} der Bewegung erfordern eine Kraft.
+  \item Das Axiom gilt uneingeschränkt nur in \emph{Inertialsystemen}.
+  \item Alle Inertialsysteme sind gleichwertig, auch das Ruhesystem.
+\end{itemize}
+
+Der scheinbare Widerspruch zur Beobachtung, dass Körper ohne Antrieb zur Ruhe
+kommen, löst sich, sobald man die Reibung als Kraft erkennt. Galilei schloss
+aus der Extrapolation einer Reihe von Experimenten mit abnehmender Reibung auf
+den Grenzfall verschwindender Reibung, in dem die Geschwindigkeit konstant
+bleibt; das Abbremsen ist die Wirkung einer Kraft, nicht das Ausbleiben einer
+solchen. Das Trägheitsgesetz ordnet die Kraft
+also der Änderung von $\vec v$ zu, nicht $\vec v$ selbst.
+
+\subsection{Inertialsysteme}
+
+Das Trägheitsgesetz kann nicht in jedem Bezugssystem gelten: In einem
+Karussell beschreibt ein kräftefreier Körper eine gekrümmte Bahn. Es muss
+also angegeben werden, in welchen Bezugssystemen das Gesetz gemeint ist.
+
+\begin{definition}[Inertialsystem]\index{Inertialsystem}
+\label{def:inertialsystem}
+Ein \emph{Inertialsystem} ist ein nicht beschleunigtes (insbesondere nicht
+rotierendes) Bezugssystem. In ihm bewegt sich ein kräftefreier Körper
+geradlinig gleichförmig oder ruht.
+\end{definition}
+
+\begin{bemerkung}
+Inertialsysteme sind eine Idealisierung. Das Laborsystem ist keines: Die Erde
+rotiert, und auf alle Körper wirkt die Schwerkraft. Ein Bezugssystem neben der
+Erde, das nicht mitrotiert, kreist um die Sonne; das Sonnensystem wiederum
+bewegt sich in der Galaxis, und so fort. Für viele Zwecke ist das Laborsystem
+aber in guter Näherung ein Inertialsystem; die Abweichungen werden in
+\cref{sec:beschleunigte-bs} behandelt.
+\end{bemerkung}
+
+\subsection{Relativitätsprinzip und Galilei-Transformation}
+\label{sec:galilei}
+
+Ist ein Inertialsystem gefunden, so ist jedes dagegen gleichförmig
+geradlinig bewegte System ebenfalls eines, denn eine konstante
+Relativgeschwindigkeit ändert keine Beschleunigung. Es gibt also unendlich
+viele gleichberechtigte Inertialsysteme. Wie hängen die Koordinaten in zwei
+solchen Systemen zusammen, und ist eines davon ausgezeichnet?
+
+\begin{satz}[Galileisches Relativitätsprinzip]\index{Galileisches Relativitätsprinzip}
+Es gibt keine Möglichkeit, ein absolut ruhendes Bezugssystem auszuzeichnen. Es
+gibt daher keine absolute Geschwindigkeit, sondern nur Geschwindigkeiten
+\emph{relativ} zu einem Koordinatensystem. Die physikalischen Gesetze haben in
+allen Inertialsystemen dieselbe Form.
+\end{satz}
+
+\experiment{Relativgeschwindigkeit.}
+
+Es seien $\IS$ (z.\,B.\ der Bahnsteig) und $\BS$ (z.\,B.\ ein durchfahrender
+Zug) zwei Koordinatensysteme. Gestrichene Grössen beziehen sich auf das
+mitbewegte System $\BS$; Grossbuchstaben beschreiben die Relativbewegung der
+beiden Systeme. Ist $\vec R(t)$ der Ortsvektor des Ursprungs $O'$ von $\BS$,
+gemessen in $\IS$, so gilt für den Ort eines Punktes $P$
+(\cref{fig:trafo}):
+\begin{equation}
+  \vec r(t) = \vec R(t) + \vec r\,'(t)
+  \quad\iff\quad
+  \vec r\,'(t) = \vec r(t) - \vec R(t) .
+  \label{eq:trafo}
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\input{abbildungen/trafo}
+\caption{Koordinatentransformation zwischen $\IS$ und $\BS$.}
+\label{fig:trafo}
+\end{figure}
+
+\begin{definition}[Galilei-Transformation]\index{Galilei-Transformation}
+\label{def:galilei}
+Bewegt sich $\BS$ gegenüber $\IS$ geradlinig gleichförmig,
+$\vec R(t) = \vec R_0 + \vec V_0\,t$, und sind die Achsen parallel, so lautet
+die Transformation
+\begin{equation}
+  \vec r\,' = \vec r - \vec R_0 - \vec V_0\,t,\qquad t' = t,
+\end{equation}
+in Komponenten z.\,B.\ $x' = x - (X_0 + V_{0,x}t)$. Sind die Achsen
+gegeneinander gedreht, kommt eine Drehmatrix hinzu (\cref{sec:drehmatrix}).
+Zeitableitung ergibt die Geschwindigkeitsaddition $\vec v\,' = \vec v - \vec V_0$
+und $\vec a\,' = \vec a$.
+\end{definition}
+
+\begin{beispiel}[Person im Zug]
+\emph{Gesucht:} die Bewegung einer im Zug sitzenden Person, beschrieben im
+Zugsystem $\BS$. 
+\schritt{Idee}Transformation \eqref{eq:trafo} anwenden.
+Ein Zug fahre in $y$-Richtung mit $v_\tx{Zug} = \mathrm{const}$, also
+$\vec R(t) = (X_0,\,Y_0 + v_\tx{Zug}t,\,Z_0)^\top$. Eine im Zug sitzende
+Person bewegt sich vom Bahnsteig aus gesehen gemäss
+$\vec r(t) = (x_0,\,y_0+v_\tx{Zug}t,\,z_0)^\top$. Im mitbewegten System gilt
+\begin{equation*}
+  \vec r\,'(t) = \vec r(t) - \vec R(t)
+  = \spv{x_0-X_0}{y_0-Y_0}{z_0-Z_0} = \vec r_0 - \vec R_0 = \mathrm{const};
+\end{equation*}
+die Person ruht in $\BS$.
+\end{beispiel}
+
+Dass die Beschleunigung in beiden Systemen gleich ist, liegt daran, dass sich
+die konstante Relativgeschwindigkeit $\vec V_0$ beim Ableiten heraushebt. Zwei
+Beobachter, die sich gleichförmig gegeneinander bewegen, messen also
+verschiedene Geschwindigkeiten, aber dieselben Beschleunigungen und schliessen
+deshalb auf dieselben Kräfte. Kein mechanisches Experiment innerhalb eines
+Inertialsystems kann dessen Geschwindigkeit bestimmen; erst eine Beschleunigung
+von $\BS$ ($\dot{\vec V}\ne0$) wird messbar (\cref{sec:beschleunigte-bs}).
+
+Da die Beschleunigung unter Galilei-Transformationen invariant ist, gilt das
+zweite Newtonsche Axiom (\cref{sec:newton2}) in allen Inertialsystemen in
+derselben Form. Zusammengefasst:
+\begin{itemize}
+  \item Ort und Geschwindigkeit sind nur in Bezug auf ein Koordinatensystem
+        sinnvoll definiert.
+  \item Die Physik ändert sich beim Wechsel zwischen Inertialsystemen nicht.
+\end{itemize}
+
+\experiment{Auffahrunfall; Raumsonde Voyager.}
+
+% ----------------------------------------------------------------------
+\section{Zweites Newtonsches Axiom: Bewegungsgesetz}
+\label{sec:newton2}
+% ----------------------------------------------------------------------
+
+Das erste Axiom sagt nur, \emph{dass} eine Kraft die Geschwindigkeit ändert.
+Für Vorhersagen braucht man ein quantitatives Gesetz: Wie gross ist die
+Änderung bei gegebener Kraft, und welche Eigenschaft des Körpers bestimmt sie?
+
+\begin{axiom}[Bewegungsgesetz]\index{Bewegungsgesetz}
+\label{ax:newton2-original}
+Die Änderung der Bewegung ist der Einwirkung der bewegenden Kraft
+proportional und geschieht nach der Richtung derjenigen geraden Linie, nach
+welcher die Kraft wirkt.
+\end{axiom}
+
+\subsection{Kraftbegriff}
+
+Die Kraft wird über die von ihr bewirkte Bewegungsänderung definiert: Eine
+Kraft ist die Ursache einer Geschwindigkeitsänderung. Um das Bewegungsgesetz
+quantitativ zu fassen, gehen wir in zwei Schritten vor. Zuerst lesen wir aus
+Experimenten mit Körpern konstanter Masse den Zusammenhang
+$\vec F = m\vec a$ ab (\cref{sec:newton2-fma}). Danach formulieren wir das
+Gesetz mit dem Impuls allgemein, sodass es auch für veränderliche Massen gilt
+(\cref{sec:newton2-impuls}).
+
+\subsection{Experimenteller Zugang: \texorpdfstring{$F = ma$}{F = ma}}
+\label{sec:newton2-fma}
+
+Die Messung der Beschleunigung eines Körpers konstanter Masse zeigt:
+\begin{itemize}
+  \item Ist die Kraft $F$ konstant, so ist auch die Beschleunigung $a$
+        konstant.
+  \item Bei doppelter Kraft verdoppelt sich die Beschleunigung.
+  \item Bei doppelter Masse halbiert sich die Beschleunigung.
+\end{itemize}
+Die Beschleunigung ist also proportional zur Kraft und umgekehrt proportional
+zur Masse, $a\propto F/m$. Wählt man die Krafteinheit so, dass der
+Proportionalitätsfaktor eins ist, so erhält man für Körper konstanter Masse
+\begin{equation}
+  \vec F = m\,\vec a,\qquad \einh{F} = \si{kg.m/s^2} = \si{N}\ (\text{\emph{Newton}}).
+  \label{eq:fma}
+\end{equation}
+Die Kraft ist eine Vektorgrösse und zeigt in Richtung der Beschleunigung. Dies
+ist noch keine Herleitung, sondern eine aus der Erfahrung gewonnene
+Gesetzmässigkeit; ihre allgemeine Form folgt im nächsten Abschnitt.
+
+Man könnte einwenden, $\vec F = m\vec a$ sei nur eine Definition der Kraft
+und sage daher nichts aus. Der physikalische Inhalt liegt darin, dass Kräfte
+\emph{unabhängig} von der Bewegung angegeben werden können: Eine Feder übt
+bei gleicher Dehnung immer dieselbe Kraft aus, gleichgültig, welcher Körper
+daran hängt, und die Erde zieht jeden Körper mit $mg$ an. Erst zusammen mit
+einem solchen \emph{Kraftgesetz}\index{Kraftgesetz} wird $\vec F = m\vec a$ zu einer Vorhersage:
+Man kennt die Kraft, also die Beschleunigung, also durch Integration die
+Bahn. Die Masse erscheint dabei als das Mass für die Trägheit: Je grösser
+$m$, desto kleiner die Beschleunigung bei gleicher Kraft.
+
+\subsection{Kraft als Impulsänderung}
+\label{sec:newton2-impuls}
+
+Die Form $\vec F = m\vec a$ setzt eine konstante Masse voraus. Bei einer
+Rakete, die Treibstoff ausstösst, oder einem Förderband, auf das Material
+fällt, ändert sich die Masse. Gesucht ist eine Formulierung, die auch dann
+gilt; sie verwendet statt der Geschwindigkeit das Produkt aus Masse und
+Geschwindigkeit.
+
+\begin{definition}[Impuls]\index{Impuls}
+\label{def:impuls}
+Der \emph{Impuls} eines Massenpunkts ist
+\begin{equation}
+  \vec p = m\,\vec v, \qquad \einh{p} = \si{kg.m/s}.
+\end{equation}
+Er ist eine Vektorgrösse und zeigt in Bewegungsrichtung.
+\end{definition}
+
+Masse und Geschwindigkeit gehen linear ein. Um den Impuls $\vec p$ auf null zu
+bringen, braucht es nach $\vec F = \dot{\vec p}$ einen Kraftstoss
+$\int\vec F\,\dd t = -\vec p$: Bei gegebenem Impuls ist die nötige Kraft umso
+grösser, je kürzer die Bremszeit (\cref{sec:impuls}).
+
+Die Zeitableitung des Impulses ist nach der Produktregel
+\begin{equation*}
+  \dot{\vec p} = \dot m\,\vec v + m\,\dot{\vec v} .
+\end{equation*}
+Für konstante Masse ist $\dot m = 0$, und mit \eqref{eq:fma} folgt
+\begin{equation*}
+  \dot{\vec p} = m\,\dot{\vec v} = m\,\vec a = \vec F .
+\end{equation*}
+Die Kraft ist also gleich der Impulsänderung. Diese Form setzt keine konstante
+Masse mehr voraus, und Newton hat sie zum allgemeinen Gesetz erhoben:
+
+\begin{axiom}[Zweites Newtonsches Axiom]\index{Zweites Newtonsches Axiom}
+\label{ax:newton2}
+\leavevmode\par\begin{kernformel}
+\begin{equation}
+  \vec F = \dot{\vec p} = \dv{\vec p}{t} .
+  \label{eq:newton2}
+\end{equation}
+\end{kernformel}
+\end{axiom}
+
+\noindent Im Spezialfall konstanter Masse ($\dot m = 0$) wird daraus wieder
+\begin{equation}
+  \vec F = m\,\vec a .
+\end{equation}
+
+\begin{bemerkung}
+Die Formulierung $\vec F = \dot{\vec p}$ gilt auch für veränderliche Massen;
+das wichtigste Beispiel ist die Rakete (\cref{sec:raketen}). Ist $\vec F = 0$,
+so folgt $\dot{\vec p} = 0$, also $\vec p = \mathrm{const}$: Dies ist die
+\emph{Impulserhaltung}, die in \cref{sec:impuls} allgemein behandelt wird.
+\end{bemerkung}
+
+\subsection{Vektoraddition von Kräften}
+\label{sec:kraefteaddition}
+
+Auf einen Körper wirken fast immer mehrere Kräfte gleichzeitig. Das
+Bewegungsgesetz ist nur brauchbar, wenn klar ist, wie sie zusammenwirken.
+Experimentell gilt: Wirken mehrere Kräfte auf einen Körper, so addieren sie sich vektoriell zur
+\emph{resultierenden Kraft}
+\begin{equation}
+  \vec F_\tx{res} = \sum_i \vec F_i = m\,\vec a .
+\end{equation}
+Bewährtes Vorgehen:
+\begin{enumerate}
+  \item Skizze anfertigen.
+  \item System und Systemgrenzen festlegen: Welchen Körper betrachten wir?
+  \item Alle Kräfte einzeichnen, die über die Systemgrenzen hinweg wirken.
+  \item Resultierende Kraft durch Vektoraddition bestimmen
+        (Kräfteparallelogramm).
+\end{enumerate}
+
+\begin{beispiel}[Kiste anheben und tragen]
+\label{bsp:kiste}
+Zwei Personen heben eine Kiste mit den Kräften $\vec F_1$ und $\vec F_2$ an;
+zudem wirkt die Gewichtskraft $\vec F_G$.
+
+\schritt{Modell}Wir betrachten die Kiste als System, beschreiben sie im Inertialsystem des Bodens und wenden in jeder Phase
+$\vec F_\tx{res} = m\vec a$ an; das Vorzeichen von $\vec a$ bestimmt die Richtung
+der resultierenden Kraft.
+
+\schritt{Phasen}Der Bewegungsablauf gliedert sich in vier Phasen:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Anheben}: Die Kiste wird aus der Ruhe beschleunigt,
+        $\vec F_\tx{res} = \vec F_G + \vec F_1 + \vec F_2 = m\vec a \ne 0$
+        zeigt in $+\uv y$-Richtung.
+  \item Die Kiste bewegt sich mit $v = \mathrm{const}$ nach oben:
+        $\vec F_\tx{res} = 0$ (\emph{Kräftegleichgewicht}\index{Kräftegleichgewicht}, stationärer Zustand).
+  \item \emph{Abbremsen} vor der Sollhöhe: $\vec F_\tx{res} \ne 0$ zeigt in
+        $-\uv y$-Richtung.
+  \item Die Kiste ruht auf Sollhöhe: wieder $\sum_i \vec F_i = 0$.
+\end{enumerate}
+\schritt{Deutung}In den Phasen (2) und (4) gilt dieselbe Bedingung
+$\vec F_\tx{res}=0$, obwohl sich die Kiste einmal bewegt und einmal ruht.
+Die verbreitete Vorstellung, beim Hochheben müssten die Personen \emph{immer}
+stärker ziehen als die Gewichtskraft, stimmt also nur für das Anfahren in
+Phase~(1). Solange die Kiste gleichmässig steigt, ziehen sie genau mit der
+Gewichtskraft, und beim Abbremsen in Phase~(3) sogar schwächer.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/kiste}
+\caption{Kiste anheben: Kräfte an der Kiste (links) und ihre Vektoraddition zur resultierenden Kraft (rechts, Phase 1).}
+\label{fig:kiste}
+\end{figure}
+
+\begin{bemerkung}[Statik]
+Ein ausgedehnter Körper ist nur dann \emph{statisch} (in Ruhe und ohne
+Drehung), wenn sowohl $\sum_i\vec F_i = 0$ als auch $\sum_i \vec M_i = 0$ gilt,
+wobei $\vec M_i$ die Drehmomente sind (\cref{sec:statik}). Ein Boot, an dem zwei
+entgegengesetzt gleiche, aber nicht auf einer Linie liegende Kräfte
+$\vec F_2 = -\vec F_1$ angreifen, beginnt sich zu drehen. Bücher auf einem
+Regalbrett dagegen sind statisch: Ihre Gewichtskraft wird durch die
+Spannkraft des sich leicht durchbiegenden Bretts kompensiert.
+\end{bemerkung}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/statik}
+\caption{(a) Zwei entgegengesetzt gleiche Kräfte auf verschiedenen Wirkungslinien drehen das Boot. (b) Die Gewichtskraft der Bücher wird von der Kraft des leicht durchgebogenen Bretts kompensiert.}
+\label{fig:statik}
+\end{figure}
+
+\subsection{Gewichtskraft und Federkraft}
+\label{sec:gewicht-feder}
+
+Das Bewegungsgesetz verknüpft Kraft und Beschleunigung, sagt aber nicht, wie
+gross die Kraft in einer konkreten Situation ist. Dazu braucht man
+\emph{Kraftgesetze}, die die Kraft als Funktion von Ort, Geschwindigkeit oder
+Zeit angeben. Erst mit ihnen wird $m\ddot{\vec r} = \vec F$ zu einer lösbaren
+Gleichung. Die zwei einfachsten sind die Gewichtskraft (konstant) und die
+Federkraft (linear im Ort).
+
+\begin{definition}[Gewichtskraft]\index{Gewichtskraft}
+In der Nähe der Erdoberfläche wirkt auf einen Körper der Masse $m$ die
+\emph{Gewichtskraft}
+\begin{equation}
+  \vec F_G = -m\,g\,\uv y, \qquad g \approx \SI{9.81}{m/s^2}.
+\end{equation}
+Die resultierende Beschleunigung $\vec a = -g\,\uv y$ ist unabhängig von der
+Masse.
+\end{definition}
+
+Dass alle Körper gleich schnell fallen, folgt daraus, dass die Gewichtskraft
+proportional zur Masse ist: Ein doppelt so schwerer Körper wird doppelt so
+stark gezogen, ist aber auch doppelt so träge, und in $a = F/m$ kürzt sich
+$m$ heraus. Bei keiner anderen Kraft ist das so; eine Feder beschleunigt eine
+schwere Masse langsamer als eine leichte. Dass verschiedene Körper in Luft
+trotzdem verschieden fallen, liegt an der Luftreibung, die von Form
+und Querschnitt, nicht aber von der Masse abhängt (\cref{sec:reibung}).
+
+\experiment{Fall im Vakuum.}
+
+\begin{definition}[Federkraft, Hookesches Gesetz]\index{Federkraft}\index{Hookesches Gesetz}
+\label{def:hooke}
+Eine um $x$ aus ihrer Ruhelage ausgelenkte Feder übt die rücktreibende Kraft
+\begin{equation}
+  \vec F_\tx{Feder} = -D\,x\,\uv x
+\end{equation}
+aus. Die Konstante $D$ heisst \emph{Federkonstante}\index{Federkonstante} oder \emph{Federhärte}. Die
+resultierende Beschleunigung $\vec a = -\frac{D}{m}\,x\,\uv x$ hängt von der
+Masse ab.
+\end{definition}
+
+Das Minuszeichen drückt aus, dass die Kraft immer zur Ruhelage zurück zeigt:
+Bei Dehnung ($x>0$) zieht die Feder zurück, bei Stauchung ($x<0$) drückt sie.
+Das lineare Gesetz ist keine exakte Naturkonstante, sondern eine Näherung
+für kleine Auslenkungen: Jede glatte Kraft, die in der Ruhelage
+verschwindet, sieht in deren Nähe linear aus (erstes Glied der
+Taylorentwicklung, \cref{sec:taylor}). Deshalb verhält sich fast jedes System
+in der Nähe eines Gleichgewichts wie eine Feder, und deshalb sind
+harmonische Schwingungen so allgegenwärtig (\cref{kap:schwingungen}).
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/feder}
+\caption{Federkraft: Die um $x$ aus der Ruhelage ausgelenkte Feder zieht die Masse mit $\vec F_\tx{Feder} = -Dx\,\uv x$ zurück.}
+\label{fig:feder}
+\end{figure}
+
+\experiment{Federkraft.}
+
+\begin{bemerkung}[Masse und Gewicht]
+\label{bem:masse}
+Die Masse ist eine intrinsische Eigenschaft eines Körpers, die Gewichtskraft
+nicht: Sie hängt vom Himmelskörper ab, auf dem man sich befindet
+($g \approx \SI{9.81}{m/s^2}$ auf der Erde, \SI{1.6}{m/s^2} auf dem Mond,
+\SI{3.7}{m/s^2} auf dem Mars). Genau genommen treten zwei verschiedene
+Massenbegriffe auf:
+\begin{itemize}
+  \item Die \emph{träge Masse}\index{Masse!träge} misst, wie stark sich ein Körper einer
+        Beschleunigung widersetzt ($\vec F = m\vec a$).
+  \item Die \emph{schwere Masse}\index{Masse!schwere} misst, wie stark ein Körper an das
+        Gravitationsfeld koppelt (Ursache der gravitativen Anziehung).
+\end{itemize}
+Dass träge und schwere Masse gleich sind, ist eine experimentelle Tatsache,
+die in der Newtonschen Mechanik keine Begründung findet. Erst die Allgemeine
+Relativitätstheorie erklärt sie: Gravitation ist dort keine Kraft, sondern
+eine Eigenschaft der Raumzeit.
+\end{bemerkung}
+
+\begin{bemerkung}[Bewegungsgleichung]
+Das zweite Newtonsche Axiom liefert eine Differentialgleichung für die
+Bahnkurve, die \emph{Bewegungsgleichung}\index{Bewegungsgleichung}. Für die beiden Beispiele lautet sie
+\begin{equation}
+  \ddot y = -g, \qquad \ddot x = -\frac{D}{m}\,x .
+\end{equation}
+Beides sind lineare Differentialgleichungen zweiter Ordnung: linear, weil die
+gesuchte Funktion nur linear auftritt (keine Terme wie $x^2$ oder $\cos x$),
+und zweiter Ordnung, weil höchstens die zweite Zeitableitung vorkommt.
+Begriffe und Lösungsverfahren für solche Gleichungen sind in \cref{sec:dgl}
+zusammengestellt.
+\end{bemerkung}
+
+\subsection{Typische Kraftkomponenten}
+\label{sec:kraftkomponenten}
+
+Eine Bewegung längs einer schiefen Ebene oder auf einer Kreisbahn ist
+einfacher zu behandeln, wenn man nicht die Komponenten bezüglich fester
+$x$- und $y$-Achsen verwendet, sondern bezüglich Richtungen, die durch die
+Bewegung selbst ausgezeichnet sind. Kräfte werden deshalb häufig in
+Komponenten zerlegt, die der Geometrie des Problems angepasst sind (Zerlegung
+durch Projektion).
+
+\begin{definition}[Normalkraft]\index{Normalkraft}
+Die \emph{Normalkraft} $\vec F_N$ ist die Kraft, die eine Auflagefläche auf
+einen Körper ausübt. Sie steht senkrecht zur Auflage und ist
+entgegengesetzt gleich der Anpresskraft $\vec F_A$, mit der der Körper auf die
+Auflage drückt (\cref{fig:normalkraft}).
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/normalkraft}
+\caption{Normalkraft $\vec F_N$ (Kraft der Auflage auf den Körper) und Anpresskraft $\vec F_A$ (Kraft des Körpers auf die Auflage) stehen senkrecht zur Auflage und sind entgegengesetzt gleich, (a) auf einer waagrechten und (b) auf einer geneigten Auflage.}
+\label{fig:normalkraft}
+\end{figure}
+
+\begin{definition}[Hangabtriebskraft]\index{Hangabtriebskraft}
+Auf einer um den Winkel $\alpha$ geneigten Ebene zerlegt man die
+Gewichtskraft in eine Komponente senkrecht zur Auflage (die Anpresskraft
+$\vec F_A$) und eine Komponente parallel zur Auflage, die
+\emph{Hangabtriebskraft} $\vec F_\tx{Hang}$:
+\begin{equation}
+  \vec F_G = \vec F_A + \vec F_\tx{Hang},\qquad
+  \abs{\vec F_\tx{Hang}} = \abs{\vec F_G}\sin\alpha,\qquad
+  \abs{\vec F_A} = \abs{\vec F_G}\cos\alpha .
+\end{equation}
+Wegen $\vec F_N = -\vec F_A$ ist die resultierende Kraft
+$\vec F_G + \vec F_N = \vec F_\tx{Hang}$.
+\end{definition}
+
+Die Winkel ergeben sich so: $\vec F_G$ steht senkrecht auf der Horizontalen,
+$\vec F_A$ senkrecht auf der Ebene. Zwei Winkel, deren Schenkel paarweise
+aufeinander senkrecht stehen, sind gleich; der Winkel zwischen $\vec F_G$ und
+$\vec F_A$ ist daher der Neigungswinkel $\alpha$. Im rechtwinkligen Dreieck
+$\vec F_G = \vec F_A + \vec F_\tx{Hang}$ ist $\vec F_G$ die Hypotenuse,
+$\vec F_A$ die Ankathete und $\vec F_\tx{Hang}$ die Gegenkathete von $\alpha$.
+
+Daraus folgt die Beschleunigung eines reibungsfrei gleitenden Körpers,
+$a = F_\tx{Hang}/m = g\sin\alpha$. Sie ist wie beim freien Fall unabhängig von
+der Masse, aber um den Faktor $\sin\alpha$ kleiner. Galilei nutzte genau das:
+Auf einer flachen Rinne läuft der «Fall» so langsam ab, dass man ihn mit
+einfachen Mitteln messen kann. Man beachte auch, dass die Normalkraft hier
+nur $F_G\cos\alpha$ beträgt, nicht $F_G$. Die Normalkraft ist nicht
+grundsätzlich gleich dem Gewicht; sie ist so gross, wie es die Zwangsbedingung
+verlangt (\cref{sec:zwangskraefte}).
+
+Kontrolle der Grenzfälle: Für $\alpha = 0$ ist $F_\tx{Hang} = 0$ (waagrechte Ebene), für
+$\alpha = \ang{90}$ ist $F_\tx{Hang} = F_G$ (freier Fall).
+
+\begin{figure}[ht]
+\centering
+\input{abbildungen/schiefe-ebene}
+\caption{Klotz auf der reibungsfreien schiefen Ebene. Links: Die Gewichtskraft greift im Schwerpunkt an, die Normalkraft an der Kontaktfläche; sie ist entgegengesetzt gleich der Anpresskraft auf die Unterlage, $\abs{\vec F_N} = \abs{\vec F_A} = F_G\cos\alpha$, und ihre Wirkungslinie geht durch den Schwerpunkt. Rechts: Zerlegung $\vec F_G = \vec F_\tx{Hang} + \vec F_A$ in die Komponenten parallel und senkrecht zur Auflage, also $\vec F_G + \vec F_N = \vec F_\tx{Hang}$. Im Massenpunktmodell zeichnet man alle Kräfte im Schwerpunkt; für Drehmomente zählen die tatsächlichen Angriffspunkte. Ruht der Klotz dank Haftreibung (an der Kontaktfläche, hangaufwärts), so verschiebt sich der Angriffspunkt von $\vec F_N$ hangabwärts, bis die Drehmomente bezüglich $S$ verschwinden.}
+\label{fig:schiefe-ebene}
+\end{figure}
+
+\begin{definition}[Zentripetalkraft]\index{Zentripetalkraft}
+Die \emph{Zentripetalkraft} $\vec F_\tx{ZP}$ ist die Kraftkomponente senkrecht
+zu einer gekrümmten Bahn, die zum lokalen Krümmungszentrum zeigt
+(\cref{bem:kruemmungskreis}). Bei einer Kreisbewegung mit Radius $R$ ist
+\begin{equation}
+  \abs{\vec F_\tx{ZP}} = m\,a_\perp = m\,\omega^2 R = m\,\frac{v^2}{R} .
+\end{equation}
+Die beiden Formen sind wegen $v = \omega R$ gleichwertig:
+$\omega^2R = (v/R)^2R = v^2/R$.
+\end{definition}
+
+Die Zentripetalkraft ist keine eigene Kraftart wie die Gewichts- oder die
+Federkraft, sondern eine \emph{Rolle}, die eine oder mehrere echte Kräfte
+übernehmen: beim Hammerwurf die Seilkraft, bei einem Fahrzeug in der Kurve die
+Haftreibung, beim Mond die Gravitation. In einer Kräftebilanz tritt sie daher
+nie zusätzlich auf; die Bedingung lautet vielmehr, dass die Normalkomponente
+der Resultierenden aller Kräfte gleich $mv^2/R$ ist. Für ein Fahrzeug auf
+ebener Strasse folgt daraus mit $F_\tx H\le\mu_\tx Hmg$ die Grenze
+$v\le\sqrt{\mu_\tx HgR}$; darüber ist die Kreisbahn nicht möglich.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/zentripetalkraft}
+\caption{Bei der Kreisbewegung zeigt die Zentripetalkraft $\vec F_\tx{ZP}$ zum Mittelpunkt, senkrecht zur Geschwindigkeit $\vec v$.}
+\label{fig:zentripetalkraft}
+\end{figure}
+
+\begin{definition}[Zentralkraft]\index{Zentralkraft}
+Eine \emph{Zentralkraft} entsteht durch eine physikalische Wechselwirkung und
+wirkt stets entlang der Verbindungslinie zu einem festen Zentrum (anziehend
+oder abstossend), z.\,B.\ die Gravitationskraft zur Sonne,
+die elektrostatische Anziehung zu einer Ladung oder die Seilkraft zur Hand des
+Hammerwerfers.
+\end{definition}
+
+Bei der gleichförmigen Kreisbewegung ist die Zentralkraft gerade die
+Zentripetalkraft, $\vec F_\tx{ZP} = \vec F_\tx{zentral}$. Auf einer
+elliptischen Bahn (etwa eines Kometen um die Sonne) zeigt die Zentralkraft
+dagegen im Allgemeinen nicht senkrecht zur Bahn; nur ihre Komponente senkrecht
+zur Bahn wirkt als Zentripetalkraft, die tangentiale Komponente ändert den
+Betrag der Geschwindigkeit.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/komet}
+\caption{Komet auf einer stark elliptischen Bahn: Die Zentralkraft zeigt zur Sonne, aber im Allgemeinen nicht senkrecht zur Geschwindigkeit $\vec v$.}
+\label{fig:komet}
+\end{figure}
+
+\subsection{Zwangskräfte}
+\label{sec:zwangskraefte}
+
+Für die Normalkraft gibt es kein Kraftgesetz wie für die Feder: Sie ist bei
+einem Buch auf dem Tisch so gross wie dessen Gewicht, in einem anfahrenden
+Aufzug grösser. Wodurch ist sie dann festgelegt?
+
+\begin{definition}[Zwangskraft]\index{Zwangskraft}
+\label{def:zwangskraft}
+Eine \emph{Zwangskraft} ist eine Kraft, deren Grösse nicht durch ein
+Kraftgesetz vorgegeben ist, sondern durch eine \emph{Zwangsbedingung}\index{Zwangsbedingung}: Sie ist
+gerade so gross, dass die Bedingung erfüllt bleibt. Beispiele sind die
+Normalkraft (der Körper dringt nicht in die Unterlage ein), die Haftreibung
+(der Körper rutscht nicht), die Seilkraft (die Seillänge bleibt konstant) und
+die Kraft einer Führungsschiene (der Körper folgt der Bahn).
+\end{definition}
+
+So passt sich die Normalkraft eines Tisches der Last an, solange er nicht
+bricht, und die Seilkraft bei einer Kreisbewegung am Faden liefert genau die
+Zentripetalkraft, die zum Radius $R = \mathrm{const}$ gehört. Zwangskräfte
+haben Grenzen (Haftgrenze, Reissfestigkeit); wird eine solche überschritten,
+geht die Zwangsbedingung verloren (\cref{sec:gg-verlust}).
+
+Ein Beispiel zeigt, warum man Zwangskräfte nicht «nach Gefühl» einsetzen darf.
+In einem Lift, der mit $a$ nach oben anfährt, muss der Boden eine Person nicht
+nur tragen, sondern auch beschleunigen: $F_N - mg = ma$, also
+$F_N = m(g+a) > mg$. Eine Personenwaage, die $F_N$ misst, zeigt mehr an; beim
+Anhalten nach oben zeigt sie weniger. Die Masse der Person ändert sich dabei
+nicht, wohl aber die Kraft, mit der der Boden auf sie drückt.
+
+\subsection{Reibungskräfte}
+\label{sec:reibung}
+
+Nach dem Trägheitsgesetz müsste ein angestossener Körper ohne Ende
+weitergleiten. Dass er zur Ruhe kommt, verlangt eine Kraft entgegen der
+Bewegung. Reibungskräfte sind keine fundamentalen Kräfte, sondern die
+gemittelte Wirkung vieler mikroskopischer Wechselwirkungen; sie werden
+deshalb durch empirische Kraftgesetze beschrieben, deren Gültigkeitsbereich
+jeweils mitzudenken ist.
+
+\paragraph{Kontaktreibung.}
+Kontaktreibung tritt zwischen sich berührenden Festkörpern auf, wirkt parallel
+zur Auflage und hängt von der Beschaffenheit der Oberflächen ab.
+
+\begin{definition}[Haftreibung]\index{Haftreibung}
+Solange ein Körper auf seiner Unterlage ruht, ist die \emph{Haftreibungskraft}\index{Reibung!Haft-}
+$\vec F_\tx{H}$ entgegengesetzt gleich der parallel zur Auflage angreifenden
+Kraft. Sie kann jedoch einen Grenzwert nicht überschreiten:
+\begin{equation}
+  \abs{\vec F_\tx{H}} \le F_{\tx{H},\max} = \mu_\tx{H}\,F_N .
+\end{equation}
+Der \emph{Haftreibungskoeffizient}\index{Reibung!Haftreibungskoeffizient} $\mu_\tx{H}$ ist eine tabellierte
+Materialkonstante. Wird in $\uv x$-Richtung geschoben, so ist
+$\vec F_{\tx{H},\max} = -\mu_\tx{H}F_N\,\uv x$.
+\end{definition}
+
+Wichtig ist das Ungleichheitszeichen: $\mu_\tx HF_N$ ist nur der
+\emph{Höchstwert}. Eine Kiste, an der niemand zieht, erfährt gar keine
+Haftreibung; zieht man schwach, so ist die Haftreibung genau so schwach. Ein
+typischer Fehler ist, in eine Rechnung stets $F_\tx H = \mu_\tx HF_N$
+einzusetzen. Das ist nur am Rand des Rutschens richtig.
+
+\begin{definition}[Gleitreibung]\index{Gleitreibung}
+Gleitet ein Körper über eine Unterlage, so wirkt die \emph{Gleitreibungskraft}\index{Reibung!Gleit-}
+\begin{equation}
+  \vec F_\tx{G} = -\mu_\tx{G}\,F_N\,\uv v .
+\end{equation}
+Sie ist der Bewegung entgegengerichtet, proportional zur Normalkraft und in
+guter Näherung unabhängig von der Geschwindigkeit. Der
+\emph{Gleitreibungskoeffizient}\index{Reibung!Gleitreibungskoeffizient} $\mu_\tx{G}$ ist tabelliert; meist gilt
+$\mu_\tx{G} < \mu_\tx{H}$.
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\input{abbildungen/reibung}
+\caption{Reibungskraft beim langsam zunehmenden Schieben einer Kiste: Die
+Haftreibung wächst mit der angreifenden Kraft bis $\mu_\tx{H}F_N$; danach gleitet
+die Kiste mit der kleineren Gleitreibung $\mu_\tx{G}F_N$.}
+\label{fig:reibung}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/kiste-schieben}
+\caption{Eine Kiste wird mit zunehmender Kraft geschoben: Die Haftreibung $\vec F_\tx{R}$ ist jeweils entgegengesetzt gleich der angreifenden Kraft, bis ihr Grenzwert erreicht ist. Danach gleitet die Kiste, und die kleinere Gleitreibung wirkt.}
+\label{fig:kiste-schieben}
+\end{figure}
+
+\begin{bemerkung}
+Die Normalkraft zeigt typischerweise in $\uv y$-Richtung, die Reibungskraft
+dagegen parallel zur Auflage.
+\end{bemerkung}
+
+\paragraph{Mikroskopische Deutung.}
+Warum hängt die Reibung von der Normalkraft ab, aber kaum von der Grösse der
+Auflagefläche? Unter dem Mikroskop sind auch glatte Oberflächen rau und
+berühren sich nur an wenigen Spitzen.
+\begin{itemize}
+  \item \emph{Abhängigkeit von $F_N$.} Drückt man stärker, so werden diese
+Spitzen plattgedrückt, und die \emph{tatsächliche} Kontaktfläche wächst
+proportional zur Normalkraft.
+  \item \emph{Keine Abhängigkeit von der Auflagefläche.} Eine grössere Auflage
+        verteilt dieselbe Last auf mehr Spitzen, die dafür weniger stark
+        gedrückt werden; die wahre Kontaktfläche bleibt gleich.
+  \item \emph{Haften stärker als Gleiten.} Im Ruhezustand haben die
+        Kontaktstellen Zeit, sich ineinander zu verzahnen; beim Gleiten nicht.
+        Deshalb ist meist $\mu_\tx{G} < \mu_\tx{H}$, und eine Kiste, die
+        einmal rutscht, ist leichter in Bewegung zu halten, als sie
+        loszureissen war (\cref{fig:reibung}).
+\end{itemize}
+
+\experiment{Haftreibung; schiefe Ebene; Oberflächen im Mikroskop.}
+
+\paragraph{Reibung in Fluiden.}
+In Flüssigkeiten und Gasen ist die Reibungskraft der Geschwindigkeit
+entgegengerichtet. Man unterscheidet zwei Grenzfälle:
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Laminare Strömung}\index{Reibung!in Fluiden} (ohne Verwirbelungen): bei langsamen
+        Bewegungen und hoher Viskosität (z.\,B.\ Honig). Die Reibungskraft ist
+        näherungsweise proportional zu $v$,
+        \begin{equation}
+          \vec F_\tx{R} = -b\,\vec v = -b\,v\,\uv v ,
+          \label{eq:reibung-laminar}
+        \end{equation}
+        mit einem Reibungskoeffizienten $b$, der von der Form des Körpers und
+        von der Viskosität $\eta$ des Fluids abhängt.
+        \emph{Beispiel:} Für eine Kugel vom Radius $R$ ist nach dem
+        \emph{Stokesschen Gesetz}\index{Stokessches Gesetz} $b = 6\pi\,\eta\,R$, also
+        \begin{equation*}
+          \vec F_\tx{Stokes} = -6\pi\,\eta\,R\,\vec v .
+        \end{equation*}
+  \item \emph{Turbulente Strömung}\index{Reibung!turbulente}: bei schnellen Bewegungen und geringer
+        Viskosität. Die Reibungskraft ist näherungsweise proportional zu
+        $v^2$,
+        \begin{equation}
+          \vec F_\tx{R} = -\tfrac12\,c_w\,\rho\,A\,v^2\,\uv v,
+          \label{eq:reibung-turbulent}
+        \end{equation}
+        mit der Querschnittsfläche $A$, der Dichte $\rho$ des Fluids und dem
+        dimensionslosen Widerstandsbeiwert $c_w$, der die Form des Körpers
+        enthält. \emph{Beispiele:} $c_w \approx 0.45$ für eine Kugel,
+        $c_w \approx 0.3$ für ein Auto, $c_w \approx 1$ für einen
+        Fallschirmspringer in Bauchlage (vgl.\ \cref{bsp:cw}).
+\end{enumerate}
+
+\paragraph{Reynolds-Zahl.}
+Welcher Fall vorliegt, lässt sich mit einer Abschätzung verstehen:
+\begin{itemize}
+  \item Die \emph{laminare}\index{Reibung!laminare} Reibung entsteht durch die Zähigkeit des Fluids
+        und ist von der Grössenordnung $\eta R v$.
+  \item Bei der \emph{turbulenten} Reibung muss der Körper das Fluid vor sich
+        her beschleunigen: In der Zeit $\dd t$ verdrängt er die Masse
+        $\rho A v\,\dd t$ und bringt sie auf eine Geschwindigkeit der
+        Grössenordnung $v$. Die Impulsänderung pro Zeit ist also von der
+        Grössenordnung $\rho A v^2$.
+\end{itemize}
+Das Verhältnis der beiden heisst \emph{Reynolds-Zahl}\index{Reynolds-Zahl}:
+\begin{equation*}
+  \mathit{Re} \sim \frac{\rho A v^2}{\eta R v} \sim \frac{\rho v R}{\eta}
+  \qquad(A\sim R^2) .
+\end{equation*}
+Ist sie klein (langsam, klein, zäh), dominiert die laminare Reibung, ist sie
+gross (schnell, gross, dünnflüssig), die turbulente. Ein Pfefferkorn in Öl liegt im ersten, ein Auto auf der
+Autobahn im zweiten Fall.
+
+Bei rollenden Rädern tritt zusätzlich die \emph{Rollreibung}\index{Reibung!Roll-} auf; sie ist
+etwa hundertmal kleiner als die Gleitreibung und wird in \cref{sec:rollreibung}
+behandelt.
+
+\begin{bemerkung}[Übersicht der Kraftgesetze]
+\label{bem:kraftgesetze}
+Die in der Mechanik auftretenden Kräfte $\vec F(\vec r,\dot{\vec r},t)$ lassen
+sich grob einteilen in
+\begin{itemize}
+  \item konstante Kräfte, etwa $\vec F_G = -mg\,\uv z$;
+  \item ortsabhängige Kräfte, etwa die Federkraft $-Dx\,\uv x$ oder die
+        Gravitation $-\Gkonst mM/r^2\,\uv r$;
+  \item geschwindigkeitsabhängige, dissipative Kräfte
+        $-\mathrm{const}\cdot v^n\,\uv v$ mit $n=0$ (Gleit- und Rollreibung),
+        $n=1$ (laminare Strömung) und $n=2$ (turbulente Strömung);
+  \item explizit zeitabhängige Kräfte, etwa eine periodische Anregung
+        $F_0\cos(\omega t)$ (\cref{sec:erzwungen}).
+\end{itemize}
+Mit dem Kraftgesetz wird $\vec F = m\ddot{\vec r}$ zu einer
+Differentialgleichung, deren Lösung zusammen mit den Anfangsbedingungen die
+Bahn bestimmt (\cref{sec:lineare-dgl}).
+\end{bemerkung}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/fluidreibung}
+\caption{Betrag der Reibungskraft in Abhängigkeit von der Geschwindigkeit für die Kraftgesetze $\abs{\vec F_\tx{R}} \propto v^n$.}
+\label{fig:fluidreibung}
+\end{figure}
+
+\begin{beispiel}[Pfefferkorn in Öl]
+\label{bsp:pfefferkorn}
+Ein Pfefferkorn (Kugel mit Radius $R$, Masse $m$, Dichte $\rho_\tx{K}$) wird
+waagrecht in ein Glas Öl (Dichte $\rho_\tx{Öl}$, Viskosität $\eta$) geworfen und
+trifft mit $\vec v_a = (v_{x,a}, v_{y,a})^\top$ auf die Oberfläche.
+
+\schritt{Gesucht}$v_x(t)$ und die Sinkgeschwindigkeit $v_\tx{sink}$.
+
+\schritt{Modell}Inertialsystem des Glases, $y$-Achse nach oben, langsame
+Bewegung im zähen Öl, also laminare Reibung nach Stokes
+(\cref{eq:reibung-laminar}). Im Öl wirken Gewichtskraft, Auftrieb
+(\cref{sec:auftrieb}) und Reibung,
+\begin{equation*}
+  \vec F_G = -mg\,\uv y,\qquad
+  \vec F_\tx{A} = \tfrac43\pi R^3\rho_\tx{Öl}\,g\,\uv y,\qquad
+  \vec F_\tx{Reib} = -6\pi\eta R\,\vec v .
+\end{equation*}
+Beobachtet wird, dass das Korn horizontal rasch abgebremst wird und danach mit
+konstanter Geschwindigkeit sinkt (\cref{fig:pfefferkorn}).
+
+\schritt{Idee}$\vec F = m\vec a$ in Komponenten. Gewichtskraft und Auftrieb
+sind vertikal, daher wirkt horizontal nur die Reibung; die beiden Richtungen
+lassen sich getrennt behandeln.
+\begin{itemize}
+  \item \emph{Horizontal}: In $x$-Richtung wirkt nur die Reibung,
+        \begin{equation*}
+          m\dot v_x = -6\pi\eta R\,v_x .
+        \end{equation*}
+        Trennung der Variablen
+        (\cref{sec:trennung-variablen}): Division durch $m\,v_x$ bringt
+        alle $v_x$ auf die linke Seite, dann wird von $0$ bis $t$ integriert,
+        links mit der Substitution $\dd v_x = \dot v_x\,\dd t$ und
+        $\int\dd v_x/v_x = \ln v_x$:
+        \begin{equation*}
+          \frac{1}{v_x}\dv{v_x}{t} = -\frac{6\pi\eta R}{m}
+          \;\Longrightarrow\;
+          \int_{v_{x,a}}^{v_x(t)}\frac{\dd v_x}{v_x}
+          = -\frac{6\pi\eta R}{m}\int_0^t\dd\tilde t
+          \;\Longrightarrow\;
+          \ln\frac{v_x(t)}{v_{x,a}} = -\frac{6\pi\eta R}{m}\,t ,
+        \end{equation*}
+        also nach Exponenzieren
+        \begin{equation*}
+          v_x(t) = v_{x,a}\,e^{-6\pi\eta R\,t/m} .
+        \end{equation*}
+        Die Horizontalgeschwindigkeit nimmt exponentiell ab, mit der
+        Zeitkonstanten $\tau = m/(6\pi\eta R)$ (Einheit
+        $\si{kg}/(\si{Pa.s}\cdot\si{m}) = \si{s}$). Je zäher das Öl, desto
+        schneller ist die Horizontalbewegung abgeklungen.
+  \item \emph{Vertikal}: Die konstante Sinkgeschwindigkeit stellt sich ein, wenn
+        $\vec F_G + \vec F_\tx{A} + \vec F_\tx{Reib} = 0$ gilt. Mit
+        $\vec v = -v_\tx{sink}\,\uv y$ und $m = \tfrac43\pi R^3\rho_\tx{K}$
+        lautet die $y$-Komponente
+        \begin{equation*}
+          -\tfrac43\pi R^3\rho_\tx{K}\,g + \tfrac43\pi R^3\rho_\tx{Öl}\,g
+          + 6\pi\eta R\,v_\tx{sink} = 0 ,
+        \end{equation*}
+        also
+        \begin{equation*}
+          v_\tx{sink} = \frac{\tfrac43\pi R^3(\rho_\tx{K}-\rho_\tx{Öl})\,g}{6\pi\eta R}
+          = \frac{4}{3\cdot6}\,\frac{\pi R^3}{\pi R}\,
+            \frac{(\rho_\tx{K}-\rho_\tx{Öl})\,g}{\eta}
+          = \frac{2R^2(\rho_\tx{K}-\rho_\tx{Öl})\,g}{9\eta} .
+        \end{equation*}
+        
+\schritt{Kontrolle}Für $\rho_\tx{K} = \rho_\tx{Öl}$ schwebt das Korn
+        ($v_\tx{sink} = 0$), für $\rho_\tx{K} < \rho_\tx{Öl}$ steigt es
+        ($v_\tx{sink} < 0$). Ein doppelt so grosses Korn sinkt viermal so schnell.
+\end{itemize}
+Das Beispiel zeigt ein allgemeines Muster: Eine geschwindigkeitsabhängige
+Reibung wächst, bis sie die antreibende Kraft gerade kompensiert. Danach ist
+$\vec F_\tx{res} = 0$, und der Körper bewegt sich mit konstanter
+\emph{Grenzgeschwindigkeit}\index{Grenzgeschwindigkeit}. Ein Fallschirmspringer erreicht auf dieselbe
+Weise eine Endgeschwindigkeit, nur mit turbulenter Reibung.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/pfefferkorn}
+\caption{Pfefferkorn in Öl: Die Stokes-Reibung bremst die Horizontalbewegung exponentiell ab. Danach sinkt das Korn mit konstanter Geschwindigkeit, $\vec F_G + \vec F_A + \vec F_\tx{Reib} = 0$.}
+\label{fig:pfefferkorn}
+\end{figure}
+
+% ----------------------------------------------------------------------
+\section{Drittes Newtonsches Axiom: Reaktionsprinzip}
+\label{sec:newton3}
+% ----------------------------------------------------------------------
+
+Die ersten beiden Axiome betreffen einen einzelnen Körper und die Kräfte auf
+ihn. Eine Kraft wird aber immer von einem anderen Körper ausgeübt. Wirkt
+dieser andere Körper dabei selbst eine Kraft, und wenn ja, welche?
+
+\begin{axiom}[Reaktionsprinzip, \emph{actio = reactio}\index{actio = reactio}]
+\label{ax:newton3}
+Die Wirkung zweier Körper aufeinander ist stets gleich gross und von
+entgegengesetzter Richtung:
+\begin{equation}
+  \vec F_{1\to2} = -\vec F_{2\to1} .
+\end{equation}
+\end{axiom}
+
+\experiment{Zwei Wagen mit Seil; zwei Federwaagen; Nachweis von Exoplaneten
+über die Bewegung des Sterns.}
+
+Das Reaktionsprinzip besagt, dass Kräfte stets als \emph{Wechselwirkung}\index{Wechselwirkung}
+zwischen zwei Körpern auftreten; Kraft und Gegenkraft sind zwei Seiten
+derselben Wechselwirkung und gehören zum selben Kraftgesetz (beide
+Gravitation, beide Kontaktkraft usw.). Auch die Erde wird von einem Körper der
+Masse $m$ mit $mg$ angezogen. Ihre Beschleunigung ist aber
+$a_E = mg/m_E$, also um den Faktor $m/m_E\sim10^{-25}$ (für $m\sim\SI{1}{kg}$)
+kleiner als $g$. Zusammen mit dem zweiten Axiom folgt aus dem dritten die
+Impulserhaltung (\cref{satz:impulssatz}).
+
+\subsection{Reaktionsprinzip und Kräftegleichgewicht}
+
+Das Reaktionsprinzip wird häufig mit dem Kräftegleichgewicht verwechselt.
+Der entscheidende Unterschied:
+\begin{itemize}
+  \item \emph{Kraft und Gegenkraft}\index{Kraft und Gegenkraft} im Sinne von \cref{ax:newton3} greifen
+        \emph{nie} am selben Körper an, sondern stets an verschiedenen
+        Körpern.
+  \item \emph{Kräftegleichgewicht} bedeutet, dass sich alle Kräfte, die an
+        \emph{einem} Körper angreifen, zu null summieren; dieser Körper wird
+        dann nicht beschleunigt.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/actio-reactio}
+\caption{(a) Kraft und Gegenkraft greifen an verschiedenen Körpern an. (b) Beim Kräftegleichgewicht summieren sich die Kräfte an \emph{einem} Körper zu null; $\vec F_N$ ist nicht die Gegenkraft zu $\vec F_G$.}
+\label{fig:actio-reactio}
+\end{figure}
+
+Formal: In der Bewegungsgleichung $m_k\ddot{\vec r}_k = \sum\vec F_{\to k}$
+eines Körpers $k$ stehen nur Kräfte, die \emph{an} $k$ angreifen. Das Paar
+$\vec F_{1\to2}$, $\vec F_{2\to1}$ verteilt sich auf zwei verschiedene
+Gleichungen und kann sich daher in keiner von ihnen aufheben. Erst wenn man
+beide Körper zu einem System zusammenfasst und die Gleichungen addiert, fällt
+das Paar heraus (\cref{sec:innere-aeussere}).
+
+\begin{beispiel}[Tastendruck]
+\emph{Ziel:} Kräftegleichgewicht und Reaktionsprinzip auseinanderhalten.
+Wir wählen zuerst die Taste als System. Drückt ein Finger auf eine gefederte
+Taste, so ist die resultierende Kraft auf die Taste
+\begin{equation*}
+  \vec F_\tx{res} = m\vec a = \vec F_{\tx{Finger}\to\tx{Taste}}
+  + \vec F_{\tx{Feder}\to\tx{Taste}} .
+\end{equation*}
+Ruht die Taste, so herrscht an ihr \emph{Kräftegleichgewicht}: Alle Kräfte,
+die an \emph{einem} Körper angreifen, summieren sich zu null. Davon zu
+unterscheiden ist das Prinzip «actio = reactio»: Kraft und Gegenkraft greifen
+nie am selben Körper an, sondern immer an verschiedenen. Die Gegenkraft zu
+$\vec F_{\tx{Finger}\to\tx{Taste}}$ ist
+\begin{equation*}
+  \vec F_{\tx{Taste}\to\tx{Finger}} = -\vec F_{\tx{Finger}\to\tx{Taste}} ;
+\end{equation*}
+sie greift am Finger an.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/taste}
+\caption{Tastendruck: An der Taste greifen die Kräfte des Fingers und der Feder an. Die Gegenkraft $\vec F_{\tx{Taste}\to\tx{Finger}}$ greift am Finger an.}
+\label{fig:taste}
+\end{figure}
+
+\begin{beispiel}[Tasse schieben]
+Ein Finger schiebt eine Tasse über den Tisch; System ist die Tasse.
+Nach dem Reaktionsprinzip gilt
+\emph{immer}, ob die Tasse ruht oder sich bewegt und ob $\vec F_\tx{res} = 0$
+ist oder nicht,
+\begin{equation*}
+  \vec F_{\tx{Finger}\to\tx{Tasse}} = -\vec F_{\tx{Tasse}\to\tx{Finger}} .
+\end{equation*}
+Ein Kräftegleichgewicht an der Tasse ist dagegen nur in bestimmten Fällen
+möglich:
+\begin{align*}
+  \vec F_{\tx{Finger}\to\tx{Tasse}} &= -\vec F_\tx{Haft}
+  &&\text{(Tasse ruht)},\\
+  \vec F_{\tx{Finger}\to\tx{Tasse}} &= -\vec F_{\tx{Reib},\tx{Boden}\to\tx{Tasse}}
+  &&\text{(wenn $\abs{\vec v} = \mathrm{const}$)} .
+\end{align*}
+Hier stehen zwei verschiedene Kräfte an \emph{demselben} Körper im
+Gleichgewicht; sie sind kein Paar aus Kraft und Gegenkraft.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/tasse}
+\caption{Tasse schieben: Kraft und Gegenkraft zwischen Finger und Tasse greifen an verschiedenen Körpern an; an der Tasse wirkt zusätzlich die Reibung.}
+\label{fig:tasse}
+\end{figure}
+
+\subsection{Innere und äussere Kräfte}
+\label{sec:innere-aeussere}
+
+Betrachtet man mehrere Körper zusammen, etwa einen Zug aus Lok und Wagen,
+so treten Kräftepaare auf, deren beide Partner zum betrachteten System
+gehören. Nach dem dritten Axiom heben sie sich in der Summe auf. Welche
+Kräfte bestimmen dann die Bewegung des Systems als Ganzes?
+
+\begin{definition}[Innere und äussere Kräfte]\index{Kräfte!innere}\index{Kräfte!äussere}
+\label{def:innere-aeussere}
+Bei einem System aus mehreren Körpern heissen Kräfte, die über die
+Systemgrenzen hinweg wirken, \emph{äussere Kräfte}\index{Kraft!äussere}; Kräfte, die nur innerhalb
+der Systemgrenzen wirken, heissen \emph{innere Kräfte}\index{Kraft!innere}. Die Wahl des Systems ist
+frei, sollte aber dem Problem angepasst sein.
+\end{definition}
+
+\begin{satz}
+Für die Beschleunigung eines Systems zählen nur die äusseren Kräfte. Innere
+Kräfte können den Schwerpunkt eines Systems nicht beschleunigen; die
+beschleunigende Kraft ist die Vektorsumme aller äusseren Kräfte.
+\end{satz}
+
+Der Beweis folgt in \cref{sec:schwerpunkt}: Nach dem Reaktionsprinzip treten
+innere Kräfte stets paarweise entgegengesetzt auf und heben sich in der Summe
+auf. (Man kann sich deshalb nicht, wie Baron Münchhausen, am eigenen Schopf
+aus dem Sumpf ziehen.)
+
+Daraus folgt etwa für ein Fahrzeug: Die Kräfte des Motors sind innere
+Kräfte und können den Schwerpunkt nicht beschleunigen. Die beschleunigende
+äussere Kraft ist die Haftreibung der Strasse an den Rädern; sie ist durch
+$\mu_\tx HF_N$ begrenzt, und damit auch die erreichbare Beschleunigung,
+$a\le\mu_\tx Hg$ (bei Antrieb aller Räder auf ebener Strasse).
+
+\subsection{Auftrieb}
+\label{sec:auftrieb}
+
+Ein Körper, der in eine Flüssigkeit oder ein Gas eintaucht, ist von allen
+Seiten einem Druck ausgesetzt. Die resultierende Kraft verschwindet nicht,
+weil der Druck mit der Tiefe zunimmt. Ihre Grösse lässt sich ohne Rechnung
+über die Oberfläche angeben:
+
+\begin{satz}[Archimedisches Prinzip]\index{Archimedisches Prinzip}
+Ein in ein Fluid eingetauchter Körper erfährt eine \emph{Auftriebskraft}\index{Auftrieb}, die
+entgegengesetzt gleich der Gewichtskraft des von ihm verdrängten Fluids ist.
+\end{satz}
+
+Die Ursache des Auftriebs ist der Druck im Fluid, der mit der Tiefe zunimmt,
+weil jede Schicht das Gewicht der darüberliegenden tragen muss. Auf die
+Unterseite eines eingetauchten Körpers drückt das Fluid daher stärker als auf
+die Oberseite, und die Differenz zeigt nach oben. Wie gross sie ist, sieht man
+ohne Rechnung mit einem Trick.
+
+Begründung: Ein Fluidvolumen im Inneren des Fluids «schwebt», d.\,h.\ es ist im
+Kräftegleichgewicht; das umgebende Fluid übt also eine Kraft
+$-\vec F_{G,\tx{Fluid}}$ auf dieses Volumen aus. Ersetzt man das Fluidvolumen
+durch einen Körper derselben Form, so bleibt diese Kraft unverändert.
+
+Entscheidend ist die \emph{Dichte}\index{Dichte} $\rho = m/V$, $\einh{\rho} = \si{kg/m^3}$.
+Mit $m_\tx{K} = \rho_\tx{K}V_\tx{K}$ und
+$m_\tx{Fluid} = \rho_\tx{Fluid}V_\tx{K}$ folgt
+\begin{equation}
+  \vec F_\tx{res} = \vec F_G + \vec F_\tx{Auftrieb}
+  = -m_\tx{K}\,g\,\uv y + m_\tx{Fluid}\,g\,\uv y
+  = -(\rho_\tx{K}-\rho_\tx{Fluid})\,V_\tx{K}\,g\,\uv y .
+\end{equation}
+Der Körper sinkt für $\rho_\tx{K} > \rho_\tx{Fluid}$, steigt für
+$\rho_\tx{K} < \rho_\tx{Fluid}$ und schwebt für $\rho_\tx{K} = \rho_\tx{Fluid}$.
+Für einen zusammengesetzten Körper (etwa einen Hohlkörper) ist dabei die
+mittlere Dichte $\bar\rho = m_\tx K/V_\tx K$ massgebend, mit dem gesamten
+verdrängten Volumen $V_\tx K$.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/auftrieb}
+\caption{Auftrieb: Auf den eingetauchten Körper wirken die Gewichtskraft $\vec F_G$ und die Auftriebskraft $\vec F_\tx{A}$, die gleich der Gewichtskraft des verdrängten Fluids ist.}
+\label{fig:auftrieb}
+\end{figure}
+
+\experiment{Auftrieb in Luft und Wasser; Becher mit Löchern.}
+
+\begin{beispiel}[Wasserspiegel]
+Eine Kugel (Masse $m_\tx{K}$, Dichte $\rho_\tx{K}>\rho_\tx{W}$) liegt in einem
+Schiffchen (Masse $m_\tx{S}$), das in einem Becken mit Querschnitt $A$
+schwimmt. Die Kugel wird ins Wasser geworfen und sinkt auf den Boden.
+
+\schritt{Gesucht}Steigt oder sinkt der Wasserspiegel?
+
+\schritt{Idee}Der Wasserspiegel hängt nur vom gesamten verdrängten Volumen ab;
+wir berechnen es in beiden Fällen mit dem Archimedischen Prinzip.
+\begin{itemize}
+  \item \emph{Kugel im Schiffchen:} Das Schiffchen schwimmt, also ist der
+        Auftrieb gleich der gesamten Gewichtskraft,
+        $\rho_\tx{W}V_a\,g = (m_\tx{S}+m_\tx{K})\,g$, und
+        $V_a = (m_\tx{S}+m_\tx{K})/\rho_\tx{W}$.
+  \item \emph{Kugel am Boden:} Das Schiffchen allein verdrängt
+        $m_\tx{S}/\rho_\tx{W}$; die Kugel verdrängt nur ihr eigenes Volumen
+        $V_\tx{K} = m_\tx{K}/\rho_\tx{K}$ (sie schwimmt nicht, der Boden
+        trägt den Rest ihres Gewichts). Also
+        $V_b = m_\tx{S}/\rho_\tx{W} + m_\tx{K}/\rho_\tx{K}$.
+\end{itemize}
+Die Differenz ist
+\begin{equation*}
+  V_a - V_b = m_\tx{K}\Bigl(\frac{1}{\rho_\tx{W}} - \frac{1}{\rho_\tx{K}}\Bigr) > 0
+  \quad\text{für } \rho_\tx{K} > \rho_\tx{W} ,
+\end{equation*}
+der Wasserspiegel sinkt also um $\Delta h = (V_a - V_b)/A$.
+
+\schritt{Kontrolle}Für $\rho_\tx{K} = \rho_\tx{W}$ (die Kugel würde schweben)
+ändert sich nichts.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/wasserspiegel}
+\caption{Wasserspiegel: (a) Kugel im Schiffchen, (b) Kugel am Beckenboden. In (b) liegt der Wasserspiegel tiefer (gestrichelt: Höhe in (a)).}
+\label{fig:wasserspiegel}
+\end{figure}
+
+Für die Statik schwimmender Körper ist zudem wichtig, \emph{wo} die
+Auftriebskraft angreift, nämlich im Schwerpunkt des verdrängten Fluids
+(\cref{sec:schwimmend}).
+
+% ----------------------------------------------------------------------
+\section{Beschleunigte Bezugssysteme}
+\label{sec:beschleunigte-bs}
+% ----------------------------------------------------------------------
+
+In Inertialsystemen bewegen sich kräftefreie Körper geradlinig gleichförmig,
+und für $\vec F\ne0$ ändert sich die Bewegung nach $\vec F = \dot{\vec p}$. In
+beschleunigten Bezugssystemen sehen die Newtonschen Axiome anders aus. Sie
+bleiben gültig, wenn man zusätzliche Beschleunigungsterme als
+\emph{Scheinkräfte} interpretiert.
+
+\subsection{Linear beschleunigte Bezugssysteme: Trägheitskraft}
+\label{sec:traegheitskraft}
+
+Der Ursprung von $\BS$ bewege sich gegenüber dem Inertialsystem $\IS$ mit
+konstanter Beschleunigung $\vec A_0$, die Achsen seien parallel:
+\begin{equation*}
+  \vec R(t) = \vec R_0 + \vec V_0\,t + \tfrac12\vec A_0\,t^2 .
+\end{equation*}
+
+\schritt{Idee}Wir drücken die Beschleunigung in $\BS$ durch die in $\IS$ aus,
+wo $\vec F = m\vec a$ gilt. Mit \cref{eq:trafo} folgt durch zweimaliges
+Ableiten
+\begin{equation*}
+  \vec r\,' = \vec r - \vec R,\qquad
+  \dot{\vec r}\,' = \dot{\vec r} - \vec V_0 - \vec A_0 t,\qquad
+  \ddot{\vec r}\,' = \ddot{\vec r} - \vec A_0 .
+\end{equation*}
+Multiplikation mit $m$ ergibt
+\begin{equation}
+  m\,\ddot{\vec r}\,' = m\,\ddot{\vec r} - m\vec A_0
+  = \vec F_\tx{res} + \vec F_\tx{T},
+  \qquad
+  \vec F_\tx{T} = -m\,\vec A_0 .
+\end{equation}
+
+Deutung: Ein kräftefreier Körper behält im Inertialsystem seine
+Geschwindigkeit bei; relativ zum beschleunigten System hat er deshalb die
+Beschleunigung $-\vec A_0$. Wer in $\BS$ die Newtonschen Axiome anwenden will,
+muss diese Beschleunigung einer Kraft $-m\vec A_0$ zuschreiben, die keine
+Wechselwirkungspartnerin hat und daher keine Gegenkraft im Sinne des dritten
+Axioms besitzt.
+Bemerkenswert ist, dass diese Kraft wie die Gewichtskraft proportional zur
+Masse ist und daher alle Körper gleich beschleunigt. Im Inneren eines
+geschlossenen Wagens kann man sie durch kein Experiment von einer
+zusätzlichen Schwerkraft unterscheiden.
+
+Das Pendel im Wagen (\cref{fig:traegheitskraft}) lässt sich in beiden
+Systemen beschreiben. Im Inertialsystem wird die Masse mit $\vec A_0$
+beschleunigt; dafür muss das Seil schräg stehen, damit seine
+Horizontalkomponente die Kraft $mA_0$ liefert, während die Vertikalkomponente
+das Gewicht trägt: $\tan\alpha = mA_0/(mg)$. Im Wagensystem ruht die Masse,
+und das Seil hält Gewicht und Trägheitskraft das Gleichgewicht. Beide Wege
+liefern $\tan\alpha = A_0/g$; die Trägheitskraft ist nur eine andere
+Buchführung für dieselbe Physik.
+
+\begin{definition}[Trägheitskraft, Scheinkraft]\index{Trägheitskraft}\index{Scheinkraft}
+Der kinematische Term $\vec F_\tx{T} = -m\vec A_0$ heisst
+\emph{Trägheitskraft}. Er ist keine echte Kraft, denn es gibt keinen zweiten
+Körper, der sie ausübt (vgl.\ \cref{ax:newton3}). Solche Terme heissen
+\emph{Scheinkräfte}. Allgemein gilt in einem beschleunigten Bezugssystem
+\begin{equation}
+  m\,\vec a\,' = m\,\vec a + \vec F_\tx{Schein} .
+\end{equation}
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/traegheitskraft}
+\caption{Pendel in einem Wagen, der mit $\vec A_0$ beschleunigt. Im mitbeschleunigten System ruht die Masse: $\vec F_G + \vec F_\tx{Seil} + \vec F_\tx{T} = 0$ mit $\vec F_\tx{T} = -m\vec A_0$, also $\tan\alpha = A_0/g$.}
+\label{fig:traegheitskraft}
+\end{figure}
+
+\begin{beispiel}[Startendes Flugzeug]
+Ein Flugzeug beschleunigt beim Start mit $\vec A_0$. Ein Passagier beschreibt
+die Situation im mitbeschleunigten System $\BS$, ein Beobachter am Boden im
+Inertialsystem $\IS$:
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.45\linewidth}p{0.45\linewidth}@{}}
+\toprule
+Beschreibung in $\BS$ & Beschreibung in $\IS$ \\
+\midrule
+Sitzender Passagier: Die Trägheitskraft drückt mich in den Sitz, der Sitz
+drückt dagegen; ich ruhe. &
+Der Körper wird vom Sitz beschleunigt (echte Kraft). \\
+\addlinespace
+Stehender Passagier: Die Trägheitskraft beschleunigt mich nach hinten; ich
+stolpere den Gang entlang. &
+Der Körper bleibt in Ruhe, bis ihn die Reibungskraft des Bodens beschleunigt.
+\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/flugzeug}
+\caption{Startendes Flugzeug im mitbeschleunigten System $\BS$: Auf den sitzenden Passagier wirkt die Trägheitskraft $\vec F_\tx{T} = -m\vec A_0$ nach hinten (Angriff im Schwerpunkt), die heckseitige Rückenlehne drückt ihn mit $\vec F_\tx{Sitz} = -\vec F_\tx{T}$ nach vorne; der Passagier ruht in $\BS$.}
+\label{fig:flugzeug}
+\end{figure}
+
+\experiment{Würfel werfen; Wasserflasche.}
+
+\subsection{Schwerelosigkeit}
+\label{sec:schwerelosigkeit}
+
+Wenn die Trägheitskraft $-m\vec A_0$ wie die Gewichtskraft proportional zur
+Masse ist, kann sie diese für alle Körper gleichzeitig aufheben. Welches
+Bezugssystem leistet das? Ein Bezugssystem, dessen Ursprung sich wie ein frei fallender Körper bewegt,
+\begin{equation*}
+  \vec R(t) = \vec R_0 + \vec V_0\,t - \tfrac12 g t^2\,\uv y ,
+  \qquad \vec A_0 = -g\,\uv y,
+\end{equation*}
+ist ein besonderer Fall: Die Trägheitskraft $-m\vec A_0 = m g\,\uv y$ hebt die
+Gewichtskraft für alle Körper exakt auf.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/schwerelos}
+\caption{Schwerelosigkeit: (a) In einer frei fallenden Kapsel haben alle Körper dieselbe Beschleunigung $\vec g$ und schweben relativ zueinander. (b) Eine Raumstation fällt auf ihrer Kreisbahn ständig um die Erde; die Gewichtskraft wirkt als Zentripetalkraft.}
+\label{fig:schwerelos}
+\end{figure}
+
+\begin{beispiel}[Parabelflug]
+Beim Parabelflug gleichen die Piloten die Luftreibung aus und fliegen genau
+die Parabelbahn, die ein geworfener Körper ohne Luftreibung nehmen würde
+($v_x = \mathrm{const}$, $v_y = v_{0,y} - g t$). Für eine Person, die sich
+ebenfalls frei fallend bewegt, gilt im Inertialsystem
+\begin{equation*}
+  \vec r(t) = \vec r_0 + \vec v_0 t - \tfrac12 g t^2\,\uv y :
+\end{equation*}
+Sie verfolgt eine Parabelbahn. Im Flugzeugsystem mit
+$\vec R(t) = \vec R_0 + \vec V_0t - \tfrac12gt^2\,\uv y$ dagegen ist
+\begin{equation*}
+  \vec r\,'(t) = \vec r(t) - \vec R(t) = \mathrm{const} :
+\end{equation*}
+Sie ruht, sie ist
+\emph{schwerelos}\index{Schwerelosigkeit} (\cref{fig:parabelflug}).
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/parabelflug}
+\caption{Parabelflug: Auf dem Parabelstück fliegt das Flugzeug wie ein frei geworfener Körper, $\vec a = \vec g$. Alle Körper an Bord fallen gemeinsam, im Flugzeugsystem herrscht Schwerelosigkeit.}
+\label{fig:parabelflug}
+\end{figure}
+
+Schwerelosigkeit herrscht also, wenn entweder keine Kraft wirkt oder die
+Gravitation die einzige wirkende Kraft ist: Dann fallen alle Körper gemeinsam.
+Dies gilt auch für Raumstationen auf einer Umlaufbahn, die sich in ständigem
+freiem Fall um die Erde befinden; die Zentripetalkraft wird dort allein von der
+Gravitation aufgebracht (vgl.\ \cref{sec:gravitation}).
+
+Schwerelosigkeit bedeutet also nicht, dass keine Schwerkraft wirkt. In
+\SI{400}{km} Höhe ist die Fallbeschleunigung nach dem Gravitationsgesetz noch
+$g\,(r_E/(r_E+\SI{400}{km}))^2 \approx 0.89\,g$. Messbar (etwa mit einer
+Waage) ist nicht die Gravitation selbst, sondern die Kontaktkraft, die einen
+Körper an der Beschleunigung $\vec g$ hindert. Ist $\vec a = \vec g$, so ist
+diese Kraft null.
+
+\subsection{Rotierende Bezugssysteme}
+\label{sec:rotierende-bs}
+
+Die Erde dreht sich, und viele Messungen finden in rotierenden Systemen statt:
+auf einem Karussell, in einer Zentrifuge, im Labor. In solchen Systemen ist
+nicht nur der Ursprung beschleunigt, auch die Achsen drehen sich. Welche
+Scheinkräfte treten dann auf? Ein Beispiel zeigt, dass es mehr als eine ist.
+
+\begin{beispiel}[Ball in einer rotierenden Raumstation]
+In einer rotierenden Raumstation wird ein Ball losgelassen.
+\begin{itemize}
+  \item \emph{Im Inertialsystem}: Durch das Mitdrehen hat der Ball eine
+        Anfangsgeschwindigkeit in tangentialer Richtung. Nach dem Loslassen
+        wirkt keine Kraft mehr, und der Ball bewegt sich geradlinig
+        gleichförmig.
+  \item \emph{Im rotierenden System}: Der losgelassene Körper wird nach
+        aussen beschleunigt (\emph{Zentrifugalkraft}\index{Zentrifugalkraft}, «flieht vom Zentrum»).
+        Seine Bahn ist zudem gekrümmt; der Körper wird seitlich abgelenkt
+        (\emph{Corioliskraft}\index{Corioliskraft}).
+\end{itemize}
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/raumstation}
+\caption{Losgelassener Ball in einer rotierenden Raumstation. (a) Im Inertialsystem fliegt er geradlinig mit der Bahngeschwindigkeit $\vec v_0$ weiter. (b) Im mitrotierenden System wird er von der Zentrifugalkraft nach aussen getrieben und von der Corioliskraft entgegen der Drehrichtung abgelenkt.}
+\label{fig:raumstation}
+\end{figure}
+
+\experiment{Gras auf dem Drehtisch; Schuss vom Drehstuhl; Kugel rollt vom
+Drehtisch.}
+
+\paragraph{Allgemeine Koordinatentransformation $\IS\to\BS$.}
+Die Beziehung $\vec r = \vec R + \vec r\,'$ aus \cref{eq:trafo} ist geometrisch
+immer korrekt. Komponentenweise gilt sie aber nur, wenn die Achsen beider
+Systeme parallel sind ($\uv e_i' = \uv e_i$). Ist $\BS$ (noch ohne Rotation)
+gegenüber $\IS$ verdreht, so beschreibt eine konstante $3\times3$-Drehmatrix
+$Q$ den Übergang:
+\begin{equation}
+  \vec r = \vec R_0 + \vec V_0\,t + Q\,\vec r\,',\qquad t' = t .
+\end{equation}
+Translationen, gleichförmige Bewegungen und Drehungen bilden die erlaubten
+Transformationen zwischen Inertialsystemen (\emph{Galilei-Gruppe}\index{Galilei-Gruppe}).
+
+\begin{beispiel}[Verdrehtes Inertialsystem]
+Ist $\BS$ um den festen Winkel $\varphi_0$ um die $z$-Achse verdreht, so sind
+$\uv x' = (\cos\varphi_0,\sin\varphi_0,0)^\top$ und
+$\uv y' = (-\sin\varphi_0,\cos\varphi_0,0)^\top$ in der Basis von $\IS$, also
+\begin{equation*}
+  Q\,\vec r\,' = x'\uv x' + y'\uv y' + z'\uv z'
+  = \spv{x'\cos\varphi_0 - y'\sin\varphi_0}{x'\sin\varphi_0 + y'\cos\varphi_0}{z'},
+  \qquad
+  Q = \begin{pmatrix}\cos\varphi_0 & -\sin\varphi_0 & 0\\
+      \sin\varphi_0 & \cos\varphi_0 & 0\\ 0&0&1\end{pmatrix} .
+\end{equation*}
+Da $Q$, $\vec R_0$ und $\vec V_0$ konstant sind, folgt
+$\ddot{\vec r}\,' = Q^{-1}\ddot{\vec r}$: Es treten keine zusätzlichen
+kinematischen Terme und damit \emph{keine Scheinkräfte} auf.
+\end{beispiel}
+
+\begin{bemerkung}
+Die Vektoren $\vec r$ und $\vec r\,'$ sind nicht an eine bestimmte Basis
+gebunden; beide lassen sich in der Basis von $\IS$ wie in jener von $\BS$
+darstellen. «Derselbe Vektor, zwei Basen» ist der Kern des folgenden
+Zeitableitungsgesetzes.
+\end{bemerkung}
+
+Nun bewege sich der Ursprung $O'$ beschleunigt gegenüber $O$, und die
+Basisvektoren $\uv x',\uv y',\uv z'$ von $\BS$ seien zeitabhängig, weil $\BS$
+mit $\vec\omega$ rotiert. Dann ist
+\begin{equation}
+  \vec r(t) = \vec R(t) + \underbrace{x'(t)\,\uv x'(t) + y'(t)\,\uv y'(t)
+  + z'(t)\,\uv z'(t)}_{=\,\vec r\,'(t)\ \text{in der rotierenden Basis}} .
+\end{equation}
+
+\begin{satz}[Zeitableitung in rotierenden Systemen]\index{Zeitableitung in rotierenden Systemen}
+\label{satz:zeitableitung-rot}
+Für einen beliebigen Vektor $\vec A$ gilt
+\begin{equation}
+  \left[\dv{\vec A}{t}\right]_{\IS}
+  = \left[\dv{\vec A}{t}\right]_{\BS} + \vec\omega\times\vec A ,
+\end{equation}
+wobei $[\,\cdot\,]_{\BS}$ die Ableitung der Komponenten bei festgehaltener
+Basis $\uv x',\uv y',\uv z'$ bezeichnet.
+\end{satz}
+
+\begin{herleitung}
+\emph{Idee:} $\vec A$ in der rotierenden Basis schreiben; dann ändern sich beim
+Ableiten sowohl die Komponenten als auch die Basisvektoren.
+Mit der Produktregel und \cref{satz:rotierende-basis}
+($\dot{\uv e}_i' = \vec\omega\times\uv e_i'$) folgt für
+$\vec A = \sum_i A_i'\,\uv e_i'$; im letzten Schritt ziehen wir $\vec\omega$
+wegen der Linearität des Kreuzprodukts aus der Summe,
+$\sum_i A_i'\,\vec\omega\times\uv e_i' = \vec\omega\times\sum_i A_i'\,\uv e_i'$:
+\begin{equation*}
+  \dv{\vec A}{t} = \sum_i \dot A_i'\,\uv e_i' + \sum_i A_i'\,\dot{\uv e}_i'
+  = \left[\dv{\vec A}{t}\right]_{\BS}
+    + \sum_i A_i'\,\vec\omega\times\uv e_i'
+  = \left[\dv{\vec A}{t}\right]_{\BS} + \vec\omega\times\vec A . \qedhere
+\end{equation*}
+\end{herleitung}
+
+Angewandt auf den Ortsvektor erhält man mit der Produktregel und
+$\dot{\uv e}_i' = \vec\omega\times\uv e_i'$
+\begin{align*}
+  \vec v(t) = \dot{\vec r}(t)
+  &= \vec V + \bigl(\dot x'\uv x' + \dot y'\uv y' + \dot z'\uv z'\bigr)
+   + \bigl(x'\dot{\uv x}' + y'\dot{\uv y}' + z'\dot{\uv z}'\bigr) \\
+  &= \vec V + \vec v\,' + \bigl(x'\,\vec\omega\times\uv x'
+   + y'\,\vec\omega\times\uv y' + z'\,\vec\omega\times\uv z'\bigr),
+\end{align*}
+und weil das Kreuzprodukt linear ist, lässt sich $\vec\omega$ ausklammern:
+$x'\,\vec\omega\times\uv x' + y'\,\vec\omega\times\uv y' + z'\,\vec\omega\times\uv z'
+= \vec\omega\times(x'\uv x' + y'\uv y' + z'\uv z') = \vec\omega\times\vec r\,'$,
+also
+\begin{equation}
+  \vec v(t) = \vec V(t) + \vec v\,'(t) + \vec\omega\times\vec r\,'(t),
+\end{equation}
+mit $\vec V = \dot{\vec R}$ und der in $\BS$ gemessenen Geschwindigkeit
+$\vec v\,' = \dot x'\uv x' + \dot y'\uv y' + \dot z'\uv z'$.
+
+\begin{satz}[Beschleunigung im rotierenden Bezugssystem]\index{Beschleunigung im rotierenden Bezugssystem}
+\label{satz:beschl-rot}
+Rotiert $\BS$ mit konstantem $\vec\omega$ (Drehachse und Winkelgeschwindigkeit
+konstant) und wird sein Ursprung mit $\vec A_0$ beschleunigt, so gilt
+\begin{equation}
+  \vec a\,' = \vec a - \vec A_0 - 2\,\vec\omega\times\vec v\,'
+  - \vec\omega\times\bigl(\vec\omega\times\vec r\,'\bigr) .
+\end{equation}
+\end{satz}
+
+\begin{herleitung}
+\emph{Idee:} Die Geschwindigkeitsbeziehung noch einmal nach der Zeit ableiten
+und jeden Term mit \cref{satz:zeitableitung-rot} in $\BS$-Grössen ausdrücken.
+\schritt{Ableiten}Nochmaliges Ableiten von $\vec v = \vec V + \vec v\,' + \vec\omega\times\vec r\,'$
+ergibt mit $\dot{\vec V} = \vec A_0$
+\begin{equation*}
+  \vec a = \vec A_0
+  + \underbrace{\dv{}{t}\vec v\,'}_{\mathrm{I}}
+  + \underbrace{\dv{}{t}\bigl(\vec\omega\times\vec r\,'\bigr)}_{\mathrm{II}} .
+\end{equation*}
+\schritt{Term I}Die Geschwindigkeit $\vec v\,'$ ist in der rotierenden Basis
+geschrieben. Mit der Produktregel werden Komponenten und Basisvektoren
+abgeleitet, und mit $\dot{\uv e}_i' = \vec\omega\times\uv e_i'$ wird die zweite
+Klammer wie in \cref{satz:zeitableitung-rot} zu $\vec\omega\times\vec v\,'$:
+\begin{equation*}
+  \dv{}{t}\vec v\,'
+  = \bigl(\ddot x'\uv x' + \ddot y'\uv y' + \ddot z'\uv z'\bigr)
+  + \bigl(\dot x'\dot{\uv x}' + \dot y'\dot{\uv y}' + \dot z'\dot{\uv z}'\bigr)
+  = \vec a\,' + \vec\omega\times\vec v\,' ,
+\end{equation*}
+mit der in $\BS$ gemessenen Beschleunigung
+$\vec a\,' = \ddot x'\uv x' + \ddot y'\uv y' + \ddot z'\uv z'$.
+
+\schritt{Term II}Die Produktregel für das Kreuzprodukt ergibt
+$\dot{\vec\omega}\times\vec r\,' + \vec\omega\times\dot{\vec r}\,'$. Der
+erste Term verschwindet für konstantes $\vec\omega$ (Drehachse und
+Winkelgeschwindigkeit). Im zweiten Term ist $\dot{\vec r}\,'$ die Ableitung im
+Inertialsystem, die wir mit \cref{satz:zeitableitung-rot} durch
+$\vec v\,' + \vec\omega\times\vec r\,'$ ersetzen:
+\begin{equation*}
+  \dv{}{t}\bigl(\vec\omega\times\vec r\,'\bigr) = \vec\omega\times\dot{\vec r}\,'
+  = \vec\omega\times\bigl(\vec v\,' + \vec\omega\times\vec r\,'\bigr)
+  = \vec\omega\times\vec v\,' + \vec\omega\times\bigl(\vec\omega\times\vec r\,'\bigr) .
+\end{equation*}
+\schritt{Zusammensetzen}Beim Einsetzen von (I) und (II) tritt der Term
+$\vec\omega\times\vec v\,'$ zweimal auf, einmal aus (I) und einmal aus (II);
+daher der Faktor~2 der Corioliskraft:
+\begin{equation*}
+  \vec a = \vec A_0 + \vec a\,' + 2\,\vec\omega\times\vec v\,'
+  + \vec\omega\times\bigl(\vec\omega\times\vec r\,'\bigr) ,
+\end{equation*}
+und Auflösen nach $\vec a\,'$ liefert die Behauptung.
+\end{herleitung}
+
+Multipliziert man mit $m$, so erhält man die Bewegungsgleichung im
+beschleunigten, rotierenden Bezugssystem:
+\zentral{$\displaystyle
+  m\,\vec a\,' = \underbrace{m\,\vec a}_{\text{echte Kräfte}}
+  + \vec F_\tx{T} + \vec F_\tx{ZF} + \vec F_\tx{Cor}$}
+mit den Scheinkräften
+\begin{align}
+  \vec F_\tx{T}   &= -m\,\vec A_0
+    && \text{(Trägheitskraft)},\\
+  \vec F_\tx{ZF}  &= -m\,\vec\omega\times\bigl(\vec\omega\times\vec r\,'\bigr)
+    && \text{(Zentrifugalkraft)},\\
+  \vec F_\tx{Cor} &= -2m\,\vec\omega\times\vec v\,'
+    && \text{(Corioliskraft)}.
+\end{align}
+Der Term $m\vec a$ enthält die echten Kräfte, die auch im Inertialsystem
+wirken.
+
+\begin{bemerkung}
+Ist $\vec\omega$ zeitabhängig, so tritt zusätzlich die
+\emph{Euler-Kraft}\index{Euler-Kraft} $-m\,\dot{\vec\omega}\times\vec r\,'$ auf. Sie wird in
+dieser Vorlesung nicht weiter betrachtet.
+\end{bemerkung}
+
+\paragraph{Bewegung in der Drehebene.}
+Es sei $\uv z' = \uv z = \uv\omega$, und der Körper bewege sich beliebig in
+der $x$-$y$-Ebene. Mit $\vec r\,' = r'\,\uv r'$ (im Allgemeinen ist
+$\uv v' \ne \uv\varphi'$) gilt
+\begin{equation*}
+  \vec\omega\times\bigl(\vec\omega\times\vec r\,'\bigr)
+  = \vec\omega\times\bigl(\omega r'\,\uv\varphi'\bigr) = -\omega^2 r'\,\uv r',
+  \qquad
+  \vec\omega\times\vec v\,' = \omega\, v'\,(\uv z\times\uv v') .
+\end{equation*}
+Im ersten Ausdruck wurde zweimal $\uv z\times\uv r' = \uv\varphi'$ und
+$\uv z\times\uv\varphi' = -\uv r'$ verwendet (Drehung um $\ang{90}$ in der
+Ebene, \cref{sec:omega-vektor}). Dasselbe liefert die Entwicklungsformel,
+weil $\vec\omega\perp\vec r\,'$:
+\begin{equation*}
+  \vec\omega\times(\vec\omega\times\vec r\,')
+  = \vec\omega\,\underbrace{(\vec\omega\cdot\vec r\,')}_{=\,0} - \vec r\,'\,\omega^2
+  = -\omega^2\vec r\,' .
+\end{equation*}
+Der Vektor $\uv z\times\uv v'$ liegt in der Drehebene und steht senkrecht auf
+der Bahnkurve. Damit:
+\begin{equation}
+  \vec F_\tx{ZF} = m\,\omega^2 r'\,\uv r',
+  \qquad
+  \vec F_\tx{Cor} = -2m\,\omega\,v'\,(\uv z\times\uv v') .
+\end{equation}
+\begin{itemize}
+  \item Die \emph{Zentrifugalkraft} zeigt nach aussen, wirkt auch auf in
+        $\BS$ ruhende Körper, wächst linear mit dem Abstand zur Drehachse und
+        verschwindet auf der Drehachse (am Pol).
+  \item Die \emph{Corioliskraft} liegt in der Drehebene, steht senkrecht zur
+        Bewegungsrichtung (bei Drehung im Gegenuhrzeigersinn:
+        Rechtsablenkung), verschwindet für $\vec v\,'\parallel\vec\omega$,
+        wirkt nur auf in $\BS$ bewegte Körper, und ihr Betrag ist unabhängig
+        vom Abstand $r'$ zur Drehachse.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/drehebene}
+\caption{Scheinkräfte auf einen in der Drehebene bewegten Körper ($\vec\omega$ aus der Zeichenebene heraus, Drehung im Gegenuhrzeigersinn): Die Zentrifugalkraft zeigt radial nach aussen, die Corioliskraft senkrecht zu $\vec v\,'$ nach rechts.}
+\label{fig:drehebene}
+\end{figure}
+
+\experiment{Drehscheibe; Sternenhimmel; Corioliskraft auf der Erde.}
+
+Auf einem Kettenkarussell (Chilbi) spürt man im mitrotierenden System die
+Zentrifugalbeschleunigung $\omega^2 r'$, die mit dem Abstand von der Drehachse
+und dem Quadrat der Drehgeschwindigkeit wächst. Bewegt man sich auf einer
+rotierenden Plattform, so kommt die Corioliskraft hinzu: Fallende Gegenstände
+fallen im rotierenden System «um die Kurve».
+
+\paragraph{Deutung im Inertialsystem.}
+Beide Scheinkräfte lassen sich aus Sicht des Inertialsystems verstehen.
+
+\schritt{Zentrifugalkraft}Sie ist das, was man im rotierenden System «spürt», weil eine
+echte Kraft (Sitz, Kette, Reibung) einen auf die Kreisbahn zwingt; ohne sie
+würde man tangential davonfliegen, wie der Ball in \cref{fig:raumstation}.
+
+\schritt{Corioliskraft}Man betrachtet einen Körper, der auf einer rotierenden
+Scheibe radial nach aussen gleitet. Die Punkte der Scheibe bewegen sich
+umso schneller, je weiter aussen sie liegen ($v = \omega r$). Der Körper
+behält aber seine kleinere Tangentialgeschwindigkeit von innen und bleibt
+deshalb hinter der Drehung zurück: Er wird entgegen der Drehrichtung
+abgelenkt. Das ist der Term $2\dot r\dot\varphi$ aus
+\cref{sec:polar-allgemein}, nun vom rotierenden System aus gesehen.
+
+Auf der
+Nordhalbkugel der Erde werden so Winde nach rechts abgelenkt, was die
+Drehrichtung der Tiefdruckgebiete bestimmt.
+
+Bei jeder Aufgabe muss man sich deshalb zuerst für ein Bezugssystem
+entscheiden. Im Inertialsystem gibt es nur echte Kräfte, und die
+Beschleunigung ist im Allgemeinen nicht null. Im mitbewegten System ruht der
+Körper oft, dafür kommen Scheinkräfte hinzu. Beides führt zum selben
+Ergebnis, aber die Zentripetalkraft des einen und die Zentrifugalkraft des
+anderen Systems dürfen nie gleichzeitig auftreten.
+
+\pagebreak
+\begin{beispiel}[Federkarussell]
+\label{bsp:federkarussell}
+Eine Masse $m$ hängt an einer Feder der ungedehnten Länge $l_0$, die im Punkt
+$A$ auf der Drehachse eines Karussells aufgehängt ist (\cref{fig:federkarussell}).
+Steht das Karussell still, so ist die Feder auf $l_1$ gedehnt. Dreht es sich mit
+konstanter Winkelgeschwindigkeit $\omega$, so ist sie auf $l_2$ gedehnt, bildet
+den Winkel $\alpha$ mit der Achse, und die Masse läuft auf einem horizontalen
+Kreis vom Radius $R$.
+
+
+\schritt{Gegeben}$m$, $g$, $l_0$, $l_1$ und die gemessene Länge $l_2$.
+
+\schritt{Gesucht}$\alpha$, $R$ und $\omega$.
+
+\schritt{Modell}Wir rechnen im \emph{ruhenden Inertialsystem}. Dort gibt es keine Scheinkräfte;
+auf die Masse wirken nur die Federkraft und die Gewichtskraft. Weil die Masse
+eine gleichförmige Kreisbewegung ausführt, ist ihre Beschleunigung die
+Zentripetalbeschleunigung $\vec a = -\omega^2R\,\uv r$ (\cref{sec:kreis-gleichfoermig}).
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Federkonstante aus der Ruhelage:}
+        \begin{equation*}
+          D\,(l_1-l_0) = mg
+          \quad\Longrightarrow\quad
+          D = \frac{mg}{l_1-l_0} .
+        \end{equation*}
+  \item \emph{Bewegungsgleichung:} Mit $F_\tx{Feder} = D\,(l_2-l_0)$ gilt
+        \begin{equation*}
+          \vec F_\tx{Feder} + \vec F_G = m\vec a = -m\omega^2R\,\uv r .
+        \end{equation*}
+        Die Resultierende der beiden Kräfte ist also horizontal und zeigt zur
+        Achse; sie ist die Zentripetalkraft $\vec F_\tx{ZP}$.
+  \item \emph{Vertikale Komponente:} Vertikal wird nicht beschleunigt. Mit
+        $F_\tx{Feder} = D\,(l_2-l_0)$ und $D$ aus (1) folgt
+        \begin{equation*}
+          F_\tx{Feder}\cos\alpha - mg = 0
+          \;\Longrightarrow\;
+          \frac{mg\,(l_2-l_0)}{l_1-l_0}\cos\alpha = mg
+          \;\Longrightarrow\;
+          \cos\alpha = \frac{l_1-l_0}{l_2-l_0} .
+        \end{equation*}
+  \item \emph{Geometrie:} Da $A$ auf der Drehachse liegt, ist der Bahnradius
+        der horizontale Abstand der Masse von der Achse,
+        \begin{equation*}
+          R = l_2\sin\alpha = l_2\sqrt{1-\cos^2\alpha}
+            = l_2\sqrt{1-\frac{(l_1-l_0)^2}{(l_2-l_0)^2}} .
+        \end{equation*}
+  \item \emph{Horizontale Komponente:} Die horizontale Komponente der
+        Federkraft ist die Zentripetalkraft,
+        \begin{equation*}
+          F_\tx{Feder}\sin\alpha = m\omega^2R .
+        \end{equation*}
+        Einsetzen von $F_\tx{Feder} = D\,(l_2-l_0)$ und $R = l_2\sin\alpha$
+        und Kürzen von $\sin\alpha$ ergibt
+        \begin{equation*}
+          D\,(l_2-l_0) = m\omega^2 l_2
+          \;\Longrightarrow\;
+          \omega^2 = \frac{D\,(l_2-l_0)}{m\,l_2}
+          = \frac{g\,(l_2-l_0)}{l_2\,(l_1-l_0)} ,
+          \qquad
+          \omega = \sqrt{\frac{g\,(l_2-l_0)}{l_2\,(l_1-l_0)}} .
+        \end{equation*}
+\end{enumerate}
+Umgekehrt lässt sich bei gegebenem $\omega$ aus der letzten Gleichung die Länge
+$l_2$ bestimmen.
+
+\schritt{Andere Beschreibung}(Im mitrotierenden System ruht die Masse; dort käme statt der
+Beschleunigung die Zentrifugalkraft $+m\omega^2R\,\uv r$ hinzu. Beide
+Beschreibungen ergeben dasselbe, man darf sie aber nicht mischen.)
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/federkarussell}
+\caption{Federkarussell im ruhenden Inertialsystem: Geometrie mit Aufhängepunkt $A$ auf der Drehachse (links) und Kräfte an der Masse (rechts). Federkraft und Gewichtskraft ergeben als Vektorsumme die Zentripetalkraft $\vec F_\tx{ZP} = m\vec a$, die horizontal zur Achse zeigt.}
+\label{fig:federkarussell}
+\end{figure}
+
+% ----------------------------------------------------------------------
+\section{Gravitation}
+\label{sec:gravitation}
+% ----------------------------------------------------------------------
+
+Die Gewichtskraft $mg$ ist ein Näherungsgesetz für die Erdoberfläche. Warum
+fällt ein Apfel, aber der Mond nicht auf die Erde? Und woher kommt $g$?
+Newtons Antwort ist, dass beides dieselbe Kraft ist.
+
+An der Erdoberfläche haben wir die Gewichtskraft $\vec F_G = -mg\,\uv y$
+verwendet; eigentlich zeigt sie in Richtung $-\uv r$ zum Erdmittelpunkt.
+Die Fallbeschleunigung $g$ hängt von der Masse des Himmelskörpers und vom
+Abstand zu seinem Mittelpunkt ab.
+
+\begin{satz}[Newtonsches Gravitationsgesetz]\index{Newtonsches Gravitationsgesetz}
+\label{satz:gravitation}
+Zwei Massenpunkte $m_1$ und $m_2$ im Abstand $r_{12}$ ziehen sich an. Die Kraft
+von $m_1$ auf $m_2$ ist
+\begin{kernformel}
+\begin{equation}
+  \vec F_{1\to2} = -G\,\frac{m_1 m_2}{r_{12}^2}\,\uv r_{12},
+  \qquad G = \SI{6.67e-11}{N.m^2/kg^2},
+\end{equation}
+\end{kernformel}
+wobei $\uv r_{12}$ der Einheitsvektor von $m_1$ nach $m_2$ und $G$ die
+\emph{Gravitationskonstante}\index{Gravitationskonstante} ist. Mit $m_1 = M$ im Ursprung und $m_2 = m$ bei
+$\vec r$ lautet es
+\begin{equation*}
+  \vec F = -G\,\frac{mM}{r^2}\,\uv r = -G\,\frac{mM}{r^3}\,\vec r .
+\end{equation*}
+\end{satz}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/gravitation}
+\caption{Gravitationskraft zwischen zwei Massen: Die Kräfte sind entgegengesetzt gleich und wirken entlang der Verbindungslinie.}
+\label{fig:gravitation}
+\end{figure}
+
+Die Konstante $G$ ist klein: Zwei Massen von je \SI{70}{kg} im Abstand
+\SI{1}{m} ziehen sich mit $G\cdot(\SI{70}{kg})^2/(\SI{1}{m})^2
+\approx\SI{3e-7}{N}$ an. Zum Vergleich: Die Coulombkraft zwischen zwei Protonen
+ist rund $10^{36}$-mal grösser als ihre Gravitationsanziehung. Dass die
+Gravitation dennoch die Dynamik auf astronomischen Skalen bestimmt, liegt daran,
+dass schwere Masse nur ein Vorzeichen hat: Sie summiert sich, während sich
+positive und negative Ladungen in neutraler Materie kompensieren.
+
+Die Gravitationskraft erfüllt das Reaktionsprinzip,
+$\vec F_{2\to1} = -\vec F_{1\to2}$, und ist eine Zentralkraft.
+
+Die Abhängigkeit $1/r^2$ hat eine geometrische Bedeutung: Für das Feld
+$\vec g = -GM\,\uv r/r^2$ ist der Fluss durch eine Kugelschale vom Radius $r$
+um die Masse, $\abs{\vec g}\cdot4\pi r^2 = 4\pi GM$, unabhängig von $r$. Die
+Quellenstärke des Feldes ist also allein durch die eingeschlossene Masse
+bestimmt, und das Feld ist ausserhalb der Masse quellenfrei. Dieselbe
+Struktur hat das elektrische Feld einer Punktladung. Die Proportionalität zu $m_1$ \emph{und} $m_2$ garantiert das
+Reaktionsprinzip, denn die Formel ist in den beiden Massen symmetrisch.
+
+\begin{beispiel}[Fallbeschleunigung]
+Wir vergleichen das Gravitationsgesetz an der Erdoberfläche mit
+$F_G = mg$. Für $m_1 = m_E$ (Erdmasse) und $r_{12} = r_E$ (Erdradius) ist
+$F_G = G\,m_E m/r_E^2 = mg$, also
+\begin{equation*}
+  g = \frac{G\,m_E}{r_E^2}
+  = \frac{\SI{6.67e-11}{N.m^2/kg^2}\cdot\SI{5.97e24}{kg}}{(\SI{6.37e6}{m})^2}
+  \approx \SI{9.81}{N/kg} = \SI{9.81}{m/s^2} .
+\end{equation*}
+$g$ ist also keine Naturkonstante, sondern folgt aus Masse und Radius der Erde.
+Umgekehrt lässt sich daraus die Erdmasse bestimmen, sobald man $G$ im Labor
+gemessen hat («die Erde wägen»). Mit zunehmender Höhe nimmt $g$ ab, in
+\SI{10}{km} Flughöhe aber erst um etwa \SI{0.3}{\percent}; für alle
+alltäglichen Höhen ist $g$ daher praktisch konstant.
+\end{beispiel}
+
+\begin{beispiel}[Kreisbahnen um die Erde]
+\emph{Gesucht:} die Bahngeschwindigkeit eines Satelliten auf einer Kreisbahn
+vom Radius $r$. 
+\schritt{Idee}Im Inertialsystem der Erde ist die Gravitation die
+einzige Kraft; sie muss die Zentripetalkraft $mv^2/r$ der gleichförmigen
+Kreisbewegung liefern. Gleichsetzen und nach $v$ auflösen:
+\begin{equation*}
+  \frac{m\,v_\tx{Orbit}^2}{r} = G\,\frac{m_E\,m}{r^2}
+  \quad\Big|\;\cdot\frac rm
+  \quad\Longrightarrow\quad
+  v_\tx{Orbit}^2 = \frac{G\,m_E}{r}
+  \quad\Longrightarrow\quad
+  v_\tx{Orbit} = \sqrt{\frac{G\,m_E}{r}} .
+\end{equation*}
+Die Masse $m$ des Satelliten kürzt sich heraus. Für einen erdnahen Orbit
+($r \approx r_E$) ist $G m_E/r_E = g\,r_E$ (vorheriges Beispiel), also
+$v_\tx{Orbit} = \sqrt{g\,r_E} = \sqrt{\SI{9.81}{m/s^2}\cdot\SI{6.37e6}{m}} \approx \SI{7.9}{km/s}
+\approx \SI{28000}{km/h}$ (\emph{erste kosmische Geschwindigkeit}\index{Kosmische Geschwindigkeiten}).
+\end{beispiel}
+
+\subsection{Das Gravitationsfeld}
+
+Das Gravitationsgesetz beschreibt die Kraft zwischen zwei bestimmten Massen.
+Oft interessiert aber die Wirkung einer Masse auf beliebige Probekörper an
+jedem Ort im Raum. Dafür trennt man die Eigenschaft der Quelle von der des
+Probekörpers.
+
+Im \emph{Kraftkonzept} spricht man über einen Körper, auf den eine Kraft wirkt.
+Im \emph{Feldkonzept}\index{Feld} dagegen beschreibt man die Wirkung unabhängig vom
+Probekörper: Das Feld vermittelt die Wirkung, und es gilt
+\begin{equation*}
+  \text{Kraft} = (\text{relevante Eigenschaft des Probekörpers})
+  \times (\text{Feld}),
+\end{equation*}
+z.\,B.\ in der Elektrostatik $\vec F = q\,\vec E$.
+
+\begin{definition}[Gravitationsfeld]\index{Gravitationsfeld}
+Das \emph{Gravitationsfeld} der Erde ist
+\begin{equation}
+  \vec g(\vec r) = \frac{\vec F_G}{m} = -G\,\frac{m_E}{r^2}\,\uv r ,
+\end{equation}
+wobei $r$ der Abstand zum Erdmittelpunkt ist. An der Erdoberfläche ist
+$\abs{\vec g} = g$.\footnote{In der Vorlesung wird das Gravitationsfeld mit
+$\vec\Phi_G$ bezeichnet. Da $\Phi$ üblicherweise für das (skalare)
+Gravitationspotential reserviert ist, verwendet dieses Skript $\vec g$.}
+\end{definition}
+
+Das Gravitationsfeld ist \emph{inhomogen}, d.\,h.\ nicht überall gleich
+stark; es fällt mit dem Quadrat des Abstands ab, $\abs{\vec g}\propto 1/r^2$.
+
+\subsection{Gezeitenkräfte}
+\label{sec:gezeiten}
+
+Bisher wurde ein Körper im Gravitationsfeld als Punkt behandelt. Bei einem
+ausgedehnten Körper wie der Erde ist das Feld aber an verschiedenen Stellen
+verschieden stark. Was bewirkt dieser Unterschied?
+
+Ein ausgedehnter Körper bewegt sich gemäss der Gravitationskraft, die an
+seinem Schwerpunkt angreift. Weil das Feld inhomogen ist, wirkt auf die ihm
+zugewandten bzw.\ abgewandten Teile eine etwas grössere bzw.\ kleinere Kraft. Die
+Differenz nennt man \emph{Gezeitenkraft}.
+
+\begin{satz}[Gezeitenkraft]\index{Gezeitenkraft}
+\label{satz:gezeiten}
+Ein Körper mit Schwerpunkt $S$ befinde sich im Abstand $r_S$ von einer Masse
+$m_2$; $\uv r$ sei der Einheitsvektor von $m_2$ zu $S$, also von $m_2$ weg.
+Ein Massenelement $m_1$ des Körpers liege auf der Verbindungslinie im Abstand
+$r_S + \Delta r$ von $m_2$, mit vorzeichenbehaftetem $\Delta r$
+($\Delta r>0$ auf der von $m_2$ abgewandten, $\Delta r<0$ auf der zugewandten
+Seite) und $\abs{\Delta r}\ll r_S$. Die \emph{Gezeitenkraft} ist die Differenz
+zwischen der Gravitationskraft auf $m_1$ und jener, die $m_1$ am Ort des
+Schwerpunkts erfahren würde:
+\begin{equation}
+  \vec F_\tx{Gez} = \vec F_G(r_S+\Delta r) - \vec F_G(r_S)
+  \approx 2G\,\frac{m_1m_2}{r_S^3}\,\Delta r\;\uv r .
+  \label{eq:gezeiten}
+\end{equation}
+Sie zeigt auf beiden Seiten vom Schwerpunkt des Körpers weg und fällt mit
+$1/r_S^3$ ab.
+\end{satz}
+
+Hier zeigt sich, warum es nur auf \emph{Differenzen} ankommt: Die Erde als
+Ganzes ist im freien Fall auf den Mond zu (beide umkreisen ihren
+gemeinsamen Schwerpunkt), so wie die Raumstation im freien Fall um die Erde
+ist. Wie in \cref{sec:schwerelosigkeit} hebt die Trägheitskraft des
+fallenden Systems die Gravitation genau im Schwerpunkt auf; übrig bleibt nur,
+was an anderen Orten davon abweicht.
+
+Die Gezeitenkraft ist die Kraft, die man \emph{relativ zum frei fallenden
+Schwerpunkt} beobachtet. Der ganze Körper wird mit der Beschleunigung seines
+Schwerpunkts,
+\begin{equation*}
+  \frac{\vec F_G(r_S)}{m_1} = -\frac{Gm_2}{r_S^2}\,\uv r ,
+\end{equation*}
+beschleunigt; nur der Überschuss oder Fehlbetrag am jeweiligen Ort verformt
+ihn.
+
+\begin{herleitung}
+\emph{Idee:} Die Gravitationskraft an zwei nahe beieinander liegenden Orten
+vergleichen und die Differenz für $\abs{\Delta r}\ll r_S$ in erster Ordnung
+entwickeln.
+
+\schritt{Differenz}Die Gravitationskraft von $m_2$ auf $m_1$ im Abstand $r$ zeigt zu $m_2$ hin,
+also gegen $\uv r$:
+\begin{equation*}
+  \vec F_G(r) = -G\,\frac{m_1m_2}{r^2}\,\uv r .
+\end{equation*}
+Für die Differenz klammern wir $1/r_S^2$ aus, indem wir
+$(r_S+\Delta r)^2 = r_S^2(1+\Delta r/r_S)^2$ schreiben, und setzen
+$\varepsilon = \Delta r/r_S$:
+\begin{align*}
+  \vec F_G(r_S+\Delta r) - \vec F_G(r_S)
+  &= -Gm_1m_2\left[\frac{1}{(r_S+\Delta r)^2} - \frac{1}{r_S^2}\right]\uv r \\
+  &= -G\,\frac{m_1m_2}{r_S^2}\left[\frac{1}{(1+\varepsilon)^2} - 1\right]\uv r .
+\end{align*}
+\schritt{Entwicklung}Für $\abs\varepsilon\ll1$ liefert die Taylorentwicklung
+(\cref{sec:taylor}) von $f(\varepsilon) = (1+\varepsilon)^{-2}$ mit $f(0) = 1$
+und $f'(\varepsilon) = -2(1+\varepsilon)^{-3}$, also $f'(0) = -2$,
+\begin{equation*}
+  \frac{1}{(1+\varepsilon)^2} \approx 1 - 2\varepsilon .
+\end{equation*}
+\schritt{Ergebnis}Eingesetzt wird die eckige Klammer zu $-2\varepsilon$, und es folgt
+\begin{equation*}
+  \vec F_\tx{Gez}
+  \approx -G\,\frac{m_1m_2}{r_S^2}\,(-2\varepsilon)\,\uv r
+  = 2G\,\frac{m_1m_2}{r_S^2}\,\frac{\Delta r}{r_S}\,\uv r
+  = 2G\,\frac{m_1m_2}{r_S^3}\,\Delta r\;\uv r . \qedhere
+\end{equation*}
+\end{herleitung}
+
+Die Richtung hängt also über das Vorzeichen von $\Delta r$ von der Seite ab:
+\begin{itemize}
+  \item \emph{Abgewandte Seite} ($\Delta r>0$): $\vec F_\tx{Gez}$ zeigt in
+        Richtung $+\uv r$, von $m_2$ weg. Das Massenelement wird schwächer
+        angezogen als der Schwerpunkt und bleibt relativ zu ihm zurück.
+  \item \emph{Zugewandte Seite} ($\Delta r<0$): $\vec F_\tx{Gez}$ zeigt in
+        Richtung $-\uv r$, zu $m_2$ hin. Das Massenelement wird stärker
+        angezogen als der Schwerpunkt und eilt ihm voraus.
+\end{itemize}
+In beiden Fällen zeigt die Gezeitenkraft vom Schwerpunkt des Körpers weg: Der
+Körper wird längs der Verbindungslinie gestreckt, und es entstehen zwei
+Flutberge (\cref{fig:gezeiten}).
+
+Senkrecht zur Verbindungslinie zeigen die Gravitationskräfte leicht schräg zu
+$m_2$ hin; ihre Differenz zur Kraft am Schwerpunkt zeigt dort zum Schwerpunkt
+hin, der Körper wird quer dazu gestaucht.
+
+Gegenüber der Gravitationskraft selbst tritt der zusätzliche Faktor
+$\Delta r/r_S$ auf; deshalb fallen Gezeitenkräfte mit $1/r^3$ statt mit
+$1/r^2$ ab.
+
+\begin{beispiel}
+Ein Mensch, der sich mit den Füssen voran einem kompakten, massereichen Objekt
+wie einem Schwarzen Loch nähert, würde von den Gezeitenkräften zwischen Kopf
+und Füssen zerrissen. Auf der Erde bewirken die Gezeitenkräfte des Mondes
+(schwächer auch der Sonne) Ebbe und Flut; da sie auf der dem Mond
+zugewandten und der abgewandten Seite wirken, folgt etwa alle zwölf Stunden
+eine Flut.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/schwarzes-loch}
+\caption{Gezeitenkräfte nahe einem Schwarzen Loch: Die Füsse werden stärker angezogen als der Kopf. Relativ zum Schwerpunkt wird der Körper gestreckt.}
+\label{fig:schwarzes-loch}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/gezeiten}
+\caption{Gezeitenkräfte des Mondes auf die Erde (Differenz zwischen der Gravitationskraft am jeweiligen Ort und jener am Erdschwerpunkt). Auf der zugewandten Seite zeigen sie zum Mond hin, auf der abgewandten vom Mond weg, auf beiden also vom Erdschwerpunkt weg; es entstehen zwei Flutberge. Quer zur Verbindungslinie zeigen sie zum Schwerpunkt hin.}
+\label{fig:gezeiten}
+\end{figure}
+
+\experiment{Flutzyklus; künstliche Gravitation.}
+
+% ----------------------------------------------------------------------
+\rueckblick
+
+Die Dynamik beruht auf drei Axiomen. Das erste definiert über den kräftefreien
+Körper die Inertialsysteme und ordnet der Kraft die \emph{Änderung} der
+Geschwindigkeit zu. Das zweite macht dies quantitativ,
+$\vec F = \dot{\vec p}$, für konstante Masse $\vec F = m\vec a$; die Masse
+tritt dabei als Mass der Trägheit auf. Das dritte verknüpft die Kräfte
+zwischen zwei Körpern und ist die Grundlage der Impulserhaltung. Kräfte
+addieren sich vektoriell; Gleichgewicht ist eine Aussage über die Kräfte an
+\emph{einem} Körper, das Reaktionsprinzip eine über Kräfte an \emph{zwei}
+Körpern.
+
+Die Axiome allein legen keine Bewegung fest. Erst mit Kraftgesetzen
+(Gewicht, Feder, Gravitation, Reibung) wird $m\ddot{\vec r} = \vec F$ zu
+einer Differentialgleichung, deren Lösung mit zwei Anfangsbedingungen die
+Bahn bestimmt. Zwangskräfte sind dagegen nicht durch ein Gesetz gegeben,
+sondern durch die Bedingung, die sie aufrechterhalten; sie bleiben
+Unbekannte, die man aus der Bewegungsgleichung mitbestimmt. Die Reibung
+führt je nach Geschwindigkeitsabhängigkeit auf eine Grenzgeschwindigkeit,
+bei der sich Antrieb und Widerstand aufheben.
+
+In beschleunigten Bezugssystemen gelten die Axiome nur, wenn man
+Scheinkräfte hinzunimmt. Sie sind alle proportional zur Masse, weil sie aus
+der Transformation von $m\vec a$ entstehen und nicht aus einer
+Wechselwirkung. Dieselbe Proportionalität zur Masse hat die Gravitation:
+Deshalb kann eine Trägheitskraft die Schwerkraft im frei fallenden System
+exakt aufheben, und deshalb fallen alle Körper gleich schnell. Die
+Gravitation selbst ist nach Newton eine Zentralkraft mit $1/r^2$-Abhängigkeit;
+die Inhomogenität dieses Feldes erzeugt die Gezeiten.
+
+Wer eine Bahn aus $m\ddot{\vec r} = \vec F$ bestimmen will, muss im
+Allgemeinen eine Differentialgleichung lösen. Häufig interessiert aber nur
+ein Zusammenhang zwischen Anfangs- und Endzustand, etwa die Geschwindigkeit
+am Ende einer Bahn. Dafür gibt es Grössen, die sich während der Bewegung
+nicht ändern; sie sind Gegenstand des nächsten Kapitels.
+
+\begin{formeluebersicht}
+\fu{Erstes Axiom}{$\sum\vec F = \vec0\ \Rightarrow\ \vec v = \text{const}$}
+  {definiert die Inertialsysteme}{ax:newton1}
+\fu{Zweites Axiom}{$\vec F = \dot{\vec p}$; \ $\vec F = m\vec a$}
+  {Inertialsystem; $m\vec a$ nur für konstante Masse}{ax:newton2}
+\fu{Drittes Axiom}{$\vec F_{1\to2} = -\vec F_{2\to1}$}
+  {Kraft und Gegenkraft greifen an verschiedenen Körpern an}{ax:newton3}
+\fu{Galilei-Transformation}{$\vec r\,' = \vec r - \vec R_0 - \vec V_0t$, \ $t' = t$, \ $\vec a\,' = \vec a$}
+  {$\vec V_0$ konstant, $v\ll c$}{def:galilei}
+\fu{Gewicht, Federkraft}{$\vec F_G = m\vec g$; \ $F = -Dx$}
+  {$\vec g$ konstant nahe der Erdoberfläche; Hooke im elastischen Bereich}{def:hooke}
+\fu{Festkörperreibung}{$F_\tx H\le\mu_\tx HF_N$, \ $F_\tx G = \mu_\tx GF_N$, \ $\mu_\tx G<\mu_\tx H$}
+  {trockene Flächen; empirisch, nahezu unabhängig von Fläche und $v$}{sec:reibung}
+\fu{Fluidreibung, laminar}{$\vec F_\tx R = -b\,\vec v$, Kugel $b = 6\pi\eta R$}
+  {langsame Bewegung in zähem Fluid}{eq:reibung-laminar}
+\fu{Fluidreibung, turbulent}{$\vec F_\tx R = -\tfrac12c_w\rho Av^2\,\uv v$}
+  {schnelle Bewegung, Wirbelbildung}{eq:reibung-turbulent}
+\fu{Auftrieb}{$F_\tx{Auftrieb} = \rho_\tx{Fluid}V_\tx Kg$, nach oben}
+  {ruhendes Fluid im homogenen Schwerefeld}{sec:auftrieb}
+\fu{Trägheitskraft}{$\vec F_\tx T = -m\vec A_0$}
+  {nur im translatorisch beschleunigten Bezugssystem}{sec:traegheitskraft}
+\fu{Rotierendes Bezugssystem}{$\vec a\,' = \vec a - \vec A_0 - 2\vec\omega\times\vec v\,' - \vec\omega\times(\vec\omega\times\vec r\,')$}
+  {$\vec\omega$ konstant}{satz:beschl-rot}
+\fu{Coriolis-, Zentrifugalkraft}{$-2m\,\vec\omega\times\vec v\,'$; \ $-m\,\vec\omega\times(\vec\omega\times\vec r\,')$, Betrag $m\omega^2r_\perp$}
+  {Scheinkräfte, nur im rotierenden System}{sec:rotierende-bs}
+\fu{Gravitationsgesetz}{$\vec F_{1\to2} = -G\,\dfrac{m_1m_2}{r_{12}^2}\,\uv r_{12}$}
+  {Punktmassen; kugelsymmetrische Körper ausserhalb}{satz:gravitation}
+\fu{Fallbeschleunigung, Kreisbahn}{$g = Gm_E/r_E^2$; \ $v_\tx{Orbit} = \sqrt{Gm_E/r}$}
+  {$m\ll m_E$; Kreisbahn ohne Luftwiderstand}{sec:gravitation}
+\fu{Gezeitenkraft}{$\vec F_\tx{Gez}\approx2G\,\dfrac{m_1m_2}{r_S^3}\,\Delta r\,\uv r$}
+  {$\abs{\Delta r}\ll r_S$, auf der Verbindungslinie}{satz:gezeiten}
+\end{formeluebersicht}
+
+% ----------------------------------------------------------------------
+\verstaendnisfragen
+\begin{fragen}
+\frage{k3-1}{Ein Buch liegt ruhend auf einem Tisch. Welche Kraft ist im Sinne des
+  dritten Newtonschen Axioms die Gegenkraft zur Gewichtskraft des Buches?
+  Warum ist es nicht die Normalkraft des Tisches, obwohl sie gleich gross und
+  entgegengesetzt ist?}
+\frage{k3-2}{Eine Person steht in einem Aufzug auf einer Waage. Was zeigt die
+  Waage an, wenn der Aufzug mit $a$ nach unten beschleunigt? Was geschieht
+  formal für $a>g$, und warum ist das Ergebnis dann nicht mehr anwendbar?}
+\frage{k3-3}{Ein Klotz liegt auf einer schiefen Ebene, deren Neigungswinkel
+  langsam vergrössert wird. Bei welchem Winkel beginnt er zu rutschen? Warum
+  hängt das Ergebnis nicht von der Masse ab?}
+\frage{k3-4}{Ein Körper fällt aus der Ruhe mit laminarer Reibung
+  $F = -bv$. Warum erreicht er die Grenzgeschwindigkeit nie exakt? Welche
+  Zeitskala bestimmt die Annäherung, und ist ihre Einheit richtig?}
+\frage{k3-5}{In einem Zug, der mit konstantem $A$ beschleunigt, hängt ein Pendel
+  in Ruhe relativ zum Zug. Bestimmen Sie den Winkel gegen die Vertikale, einmal
+  im Inertialsystem und einmal im Bezugssystem des Zuges.}
+\frage{k3-6}{In der Höhe der Raumstation ISS ist die Fallbeschleunigung noch etwa
+  $0.9\,g$. Warum sind die Astronauten trotzdem schwerelos?}
+\frage{k3-7}{Die Gravitationskraft der Sonne auf die Erde ist rund 180-mal
+  grösser als die des Mondes. Warum ist trotzdem der Mond für die Gezeiten
+  wichtiger? Schätzen Sie das Verhältnis der Gezeitenkräfte ab
+  ($M_\odot/M_\tx{Mond}\approx2.7\cdot10^7$,
+  $r_\tx{Mond} = \SI{3.84e8}{m}$, $r_\odot = \SI{1.5e11}{m}$).}
+\end{fragen}

@@ -1,0 +1,1548 @@
+% ======================================================================
+\chapter{Starre Körper}
+\label{kap:starr}
+% ======================================================================
+\kapiteluebersicht
+
+Die Mechanik baut ihre Modelle schrittweise auf: vom Massenpunkt über Systeme
+von Massenpunkten (\cref{sec:schwerpunkt}) zu \emph{starren Körpern} und
+schliesslich zu deformierbaren Körpern und Fluiden.
+
+\begin{definition}[Starrer Körper]\index{Starrer Körper}
+\label{def:starr}
+Ein \emph{starrer Körper}\index{starrer Körper} ist ein ausgedehnter Körper, dessen Form sich nicht
+ändert: Die Abstände zwischen je zwei seiner Punkte sind konstant. Man denkt
+ihn sich aus Volumenelementen $\dd V$ (Voxeln) mit den Massen
+\begin{equation}
+  \dd m = \rho(\vec r)\,\dd V,\qquad M = \int\dd m = \int\rho\,\dd V
+\end{equation}
+zusammengesetzt. Häufig ist der Körper \emph{homogen}, $\rho = \mathrm{const}$,
+und dann $M = \rho V$.
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/voxel}
+\caption{Ein starrer Körper ist aus Volumenelementen $\dd V$ mit der Masse $\dd m = \rho(\vec r)\,\dd V$ zusammengesetzt.}
+\label{fig:voxel}
+\end{figure}
+
+Alle Ergebnisse für Systeme von Massenpunkten übertragen sich, indem man
+Summen $\sum_i m_i(\dots)$ durch Integrale $\int(\dots)\,\dd m$ ersetzt.
+
+% ----------------------------------------------------------------------
+\section{Schwerpunkt}
+\label{sec:starr-schwerpunkt}
+% ----------------------------------------------------------------------
+
+Für Systeme von Massenpunkten bewegt sich der Schwerpunkt so, als sei die
+ganze Masse in ihm vereinigt (\cref{sec:schwerpunkt}). Ein starrer Körper
+besteht aus kontinuierlich verteilter Masse; die Summe über die Massenpunkte
+wird zum Integral über die Massenelemente $\dd m = \rho\,\dd V$.
+
+\begin{definition}[Schwerpunkt eines starren Körpers]\index{Schwerpunkt eines starren Körpers}
+\begin{equation}
+  \vec r_S = \frac1M\int\vec r\,\dd m
+  \;\overset{\rho\,=\,\mathrm{const}}{\vphantom{\big|}=}\; \frac1V\int\vec r\,\dd V .
+\end{equation}
+\end{definition}
+
+Bezüglich des Schwerpunkts gilt $\int\vec r\,'\,\dd m = 0$ mit
+$\vec r\,' = \vec r - \vec r_S$. Für homogene Körper liefern oft
+\emph{Symmetrieargumente}\index{Symmetrie} den Schwerpunkt ohne Rechnung: Bei Kugel, Quader,
+Platte und Zylinder liegt er im geometrischen Mittelpunkt, allgemein auf jeder
+Symmetrieachse und in jeder Symmetrieebene.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/symmetrie}
+\caption{Bei homogenen symmetrischen Körpern liegt der Schwerpunkt (Kreuz) im geometrischen Mittelpunkt.}
+\label{fig:symmetrie}
+\end{figure}
+
+\begin{beispiel}[Kreiskegel]
+\label{bsp:kegel-schwerpunkt}
+Ein homogener Kreiskegel der Höhe $h$ mit Grundkreisradius $R_0$ stehe mit der
+Basis bei $z=0$. 
+\schritt{Gesucht}Die Höhe $z_S$ des Schwerpunkts.
+
+\schritt{Idee}Aus Symmetrie liegt $\vec r_S$ auf der $z$-Achse,
+$\vec r_S = (0,0,z_S)^\top$; es bleibt ein eindimensionales Integral, wenn wir den
+Kegel in dünne Kreisscheiben der Dicke $\dd z$ zerlegen. Wir brauchen zuerst
+$V$ (für den Vorfaktor $1/V$), dann $\int z\,\dd V$. Eine Scheibe in der Höhe $z$ hat nach dem
+Strahlensatz, $R(z)/(h-z) = R_0/h$, den Radius
+\begin{equation*}
+  R(z) = \frac{h-z}{h}\,R_0
+\end{equation*}
+und das Volumen $\dd V = \pi R(z)^2\,\dd z$. Das Volumen des Kegels ist
+\begin{align*}
+  V = \int_\tx{Körper}\dd V = \int_0^h\pi R(z)^2\,\dd z
+  &= \frac{\pi R_0^2}{h^2}\int_0^h(h-z)^2\,\dd z \\
+  &= \frac{\pi R_0^2}{h^2}\int_0^h(h^2 - 2hz + z^2)\,\dd z \\
+  &= \frac{\pi R_0^2}{h^2}\Bigl[h^2z - hz^2 + \tfrac13z^3\Bigr]_0^h
+   = \frac{\pi R_0^2}{h^2}\Bigl(h^3 - h^3 + \tfrac13h^3\Bigr) \\
+  &= \tfrac13\pi R_0^2h .
+\end{align*}
+Damit wird
+\begin{align*}
+  z_S = \frac1V\int_\tx{Körper} z\,\dd V
+  &= \frac{3}{\pi R_0^2h}\int_0^h\pi R(z)^2\,z\,\dd z
+   = \frac{3}{h^3}\int_0^h(h-z)^2\,z\,\dd z \\
+  &= \frac{3}{h^3}\int_0^h(h^2z - 2hz^2 + z^3)\,\dd z \\
+  &= \frac{3}{h^3}\Bigl[\tfrac12h^2z^2 - \tfrac23hz^3 + \tfrac14z^4\Bigr]_0^h
+   = \frac{3}{h^3}\cdot\frac{6h^4 - 8h^4 + 3h^4}{12}
+   = \frac h4 .
+\end{align*}
+
+\schritt{Kontrolle}$z_S$ hat die Einheit einer Länge und liegt unterhalb der
+halben Höhe, weil die breiten Scheiben unten mehr Masse tragen. Der Radius
+$R_0$ fällt heraus: Ein schlanker und ein breiter Kegel derselben Höhe haben
+denselben Schwerpunkt.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/kegel-schwerpunkt}
+\caption{Schwerpunkt des homogenen Kreiskegels: Zerlegung in dünne Scheiben der Dicke $\dd z$ mit Radius $R(z)$. Weil unten mehr Masse liegt, ist $z_S = h/4$.}
+\label{fig:kegel-schwerpunkt}
+\end{figure}
+
+% ----------------------------------------------------------------------
+\section{Statisches Gleichgewicht}
+\label{sec:statik}
+% ----------------------------------------------------------------------
+
+Wann bleibt ein Körper in Ruhe, an dem mehrere Kräfte angreifen? Beim
+Massenpunkt genügt es, dass die Kräfte sich aufheben. Beim ausgedehnten
+Körper kommt es zusätzlich darauf an, \emph{wo} die Kräfte angreifen: Zwei
+entgegengesetzt gleiche Kräfte auf verschiedenen Wirkungslinien drehen ihn
+(\cref{fig:statik}).
+
+\begin{satz}[Gleichgewichtsbedingungen]\index{Gleichgewichtsbedingungen}
+\label{satz:statik}
+Ein starrer Körper ist genau dann im \emph{statischen Gleichgewicht}\index{Gleichgewicht!statisches}, wenn
+\begin{equation}
+  \sum_i\vec F_i = 0 \qquad\text{und}\qquad \sum_i\vec M_i = 0 .
+\end{equation}
+\end{satz}
+
+Die erste Bedingung bedeutet nach dem Schwerpunktsatz (\cref{satz:impulssatz}),
+dass $\vec r_S$ ruht oder sich gleichförmig bewegt, die zweite nach dem
+Drallsatz für Systeme (\cref{satz:L-system}), dass keine Drehung um den
+Schwerpunkt einsetzt.
+
+Beim Massenpunkt genügte die erste Bedingung, weil ein Punkt sich nicht drehen
+kann. Beim ausgedehnten Körper kommt es zusätzlich darauf an, \emph{wo} die
+Kräfte angreifen: Ein Kräftepaar (\cref{def:kraeftepaar}) hat die
+Kraftsumme null, aber ein nichtverschwindendes Drehmoment. Die Drehmomentbedingung ist also keine
+zusätzliche Physik, sondern die Folge davon, dass die Massenpunkte des
+Körpers an verschiedenen Orten sitzen.
+
+Die beiden Vektorgleichungen sind sechs skalare Gleichungen, in der Ebene drei
+(zwei Kraftkomponenten, ein Drehmoment senkrecht zur Ebene). Sie reichen, um
+höchstens ebenso viele unbekannte Zwangskräfte zu bestimmen.
+\begin{itemize}
+  \item Ist die Zahl der Unbekannten nicht grösser als die Zahl der
+        Gleichungen, so heisst das System \emph{statisch
+        bestimmt}\index{statisch bestimmt}.
+  \item Gibt es mehr Unbekannte, so ist es \emph{statisch unbestimmt}\index{statisch unbestimmt}.
+        Beispiel: die vier vertikalen Beinkräfte eines Tischs, für die nur
+        drei Gleichungen zur Verfügung stehen (die vertikale Kraftsumme und
+        die Drehmomente um zwei horizontale Achsen).
+\end{itemize}
+Im statisch unbestimmten Fall gilt: Die
+Verteilung der Kräfte hängt dann von der Verformung der Körper ab, und das
+Modell des starren Körpers reicht zu ihrer Berechnung nicht aus.
+
+\subsection{Kräfte und Drehmomente}
+\label{sec:kraefte-drehmomente}
+
+Die zweite Gleichgewichtsbedingung verlangt, dass man das Drehmoment einer
+Kraft geometrisch beurteilen kann. Dazu ist zu klären, welcher Teil des
+Ortsvektors zum Drehmoment beiträgt und wann man eine Kraft verschieben darf,
+ohne ihre Wirkung zu ändern.
+
+Eine Kraft $\vec F$ greift in einem \emph{Angriffspunkt}\index{Angriffspunkt} $P$ an. Die Gerade
+durch $P$ in Richtung $\uv F$ heisst \emph{Wirkungslinie}\index{Wirkungslinie}. Bezüglich eines
+Drehpunkts $O$ mit Ortsvektor $\vec r$ von $O$ nach $P$ zerlegt man
+$\vec r = \vec r_\perp + \vec r_\parallel$ in die Anteile senkrecht und
+parallel zu $\vec F$:
+\begin{equation}
+  \vec M = \vec r\times\vec F = (\vec r_\perp + \vec r_\parallel)\times\vec F
+  = \vec r_\perp\times\vec F,\qquad
+  \abs{\vec M} = r_\perp F .
+\end{equation}
+Der \emph{Hebelarm}\index{Hebelarm} $r_\perp$ ist der Abstand der Wirkungslinie vom Drehpunkt.
+Insbesondere darf eine Kraft entlang ihrer Wirkungslinie verschoben werden,
+ohne dass sich ihr Drehmoment ändert.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/hebelarm}
+\caption{Drehmoment einer Kraft bezüglich $O$: Massgebend ist der Hebelarm $r_\perp$, der senkrechte Abstand der Wirkungslinie von $O$.}
+\label{fig:hebelarm}
+\end{figure}
+
+\Needspace{6\baselineskip}
+\paragraph{Zusammenfassen von Kräften.}
+\begin{itemize}
+  \item \emph{Gleicher Angriffspunkt}: $\vec F = \vec F_1 + \vec F_2$.
+  \item \emph{Sich schneidende Wirkungslinien}: Man verschiebt beide Kräfte in
+        den Schnittpunkt $\vec r_\tx{WS}$ der Wirkungslinien. Dann ist
+        \begin{equation*}
+          \vec M_1 = \vec r_1\times\vec F_1 = \vec r_\tx{WS}\times\vec F_1,
+          \qquad
+          \vec M_2 = \vec r_2\times\vec F_2 = \vec r_\tx{WS}\times\vec F_2,
+        \end{equation*}
+        \begin{equation*}
+          \vec M = \vec M_1 + \vec M_2 = \vec r_\tx{WS}\times(\vec F_1+\vec F_2) :
+        \end{equation*}
+        Die Summe der Drehmomente ist das Drehmoment der Kräftesumme im
+        Schnittpunkt der Wirkungslinien.
+  \item \emph{Gleiche Wirkungslinie}: $\vec M = \vec r\times(\vec F_1+\vec F_2)$;
+        für $\vec F_1 = -\vec F_2$ verschwinden Kraft und Drehmoment.
+  \item \emph{Parallele Wirkungslinien, $\vec F_1 \ne -\vec F_2$}: Man fügt
+        ein Paar $\vec F_3 = -\vec F_4$ entlang der Verbindungslinie
+        $\overline{P_1P_2}$ hinzu, das weder Kraft noch Drehmoment beiträgt.
+        Die Wirkungslinien von
+        \begin{equation*}
+          \vec F_1^{\,*} = \vec F_1+\vec F_3
+          \qquad\text{und}\qquad
+          \vec F_2^{\,*} = \vec F_2+\vec F_4
+        \end{equation*}
+        schneiden sich, und man verfährt wie oben:
+        $\vec M = \vec r_\tx{WS}\times(\vec F_1 + \vec F_2)$, da
+        $\vec F_1^{\,*} + \vec F_2^{\,*} = \vec F_1 + \vec F_2$.
+        Die Resultierende greift auf der Verbindungslinie im Abstand $d_1$
+        von $P_1$ und $d_2$ von $P_2$ an, mit $F_1d_1 = F_2d_2$ (Hebelgesetz):
+        Bezüglich dieses Punkts heben sich die Drehmomente von $\vec F_1$ und
+        $\vec F_2$ gerade auf.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/wirkungslinien}
+\caption{Zwei Kräfte mit sich schneidenden Wirkungslinien: Man verschiebt beide Kräfte entlang ihrer Wirkungslinien in den Schnittpunkt $Q$ und addiert sie dort. Die Summe $\vec F$ hat bezüglich jedes Punkts dasselbe Drehmoment wie $\vec F_1$ und $\vec F_2$ zusammen.}
+\label{fig:wirkungslinien}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/parallele-kraefte}
+\caption{Parallele Kräfte $\vec F_1$, $\vec F_2$: Mit dem Hilfspaar $\vec F_3 = -\vec F_4$ entlang $\overline{P_1P_2}$ entstehen $\vec F_1^{\,*}$ und $\vec F_2^{\,*}$, deren Wirkungslinien sich in $Q$ schneiden. Dort greift die Resultierende $\vec F = \vec F_1 + \vec F_2$ an.}
+\label{fig:parallele-kraefte}
+\end{figure}
+
+\begin{definition}[Kräftepaar]\index{Kräftepaar}
+\label{def:kraeftepaar}
+Zwei entgegengesetzt gleiche Kräfte $\vec F_1 = -\vec F_2$ mit parallelen,
+verschiedenen Wirkungslinien heissen \emph{Kräftepaar}. Ihre Kraftsumme
+verschwindet, ihr Drehmoment
+\begin{equation}
+  \vec M = \underbrace{\vec r_1\times\vec F_1}_{\vec M_1}
+  + \underbrace{\vec r_2\times\vec F_2}_{\vec M_2 = -\vec r_2\times\vec F_1}
+  = \vec r_1\times\vec F_1 - \vec r_2\times\vec F_1
+  = -(\vec r_2-\vec r_1)\times\vec F_1 = -\vec r_{12}\times\vec F_1
+\end{equation}
+(Distributivgesetz, $\vec F_1$ ausgeklammert)
+hängt nur vom Verbindungsvektor $\vec r_{12}$ ab und ist daher vom Bezugspunkt
+unabhängig.
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/kraeftepaar}
+\caption{Kräftepaar: Die Kraftsumme verschwindet, das Drehmoment nicht. Der Körper beginnt sich zu drehen, ohne dass sein Schwerpunkt beschleunigt wird.}
+\label{fig:kraeftepaar}
+\end{figure}
+
+\experiment{Kräftepaare.}
+
+\paragraph{Wahl des Bezugspunkts.}
+Dass der Bezugspunkt frei ist, sieht man so: Verschiebt man ihn von $O$ nach
+$O'$ (Verbindungsvektor $\vec d$ von $O$ nach $O'$), so ist jeder Ortsvektor
+um $\vec d$ kürzer, und
+$\sum_i(\vec r_i - \vec d)\times\vec F_i = \sum_i\vec r_i\times\vec F_i
+- \vec d\times\sum_i\vec F_i$. Ist die Kraftsumme null, so fällt der zweite
+Term weg, und das Gesamtdrehmoment ist für alle Bezugspunkte gleich.
+Da im Gleichgewicht $\sum\vec M_i = 0$ also bezüglich \emph{jedes} Punkts gilt, wählt
+man ihn so, dass möglichst viele Drehmomente verschwinden: bei gelagerten
+Körpern den Lagerpunkt, bei freien Körpern den Schwerpunkt, allgemein den
+Schnittpunkt möglichst vieler Wirkungslinien. Im homogenen Schwerefeld greift
+die Gewichtskraft im Schwerpunkt an.
+
+\begin{beispiel}[Angelehnte Leiter]
+\label{bsp:leiter}
+Eine Leiter lehnt an einer glatten Wand.
+
+\schritt{Gesucht}Der kleinste Anstellwinkel, bei dem sie nicht wegrutscht.
+
+\schritt{Idee}Die Leiter ist ein starrer Körper in Ruhe, also gelten beide
+Bedingungen aus \cref{satz:statik}. Die Kräftebilanz allein reicht nicht,
+weil $F_\tx{W}$ und $F_\tx{H}$ nur als Paar auftreten; erst die
+Drehmomentbilanz legt sie fest.
+
+\schritt{Kräfte}Am Boden wirken die Normalkraft
+$\vec F_N$ und die Haftreibung $\vec F_\tx{H}$, an der Wand nur die horizontale
+Kraft $\vec F_\tx{W}$, dazu die Gewichtskräfte von Leiter und Person.
+
+\schritt{Kräftegleichgewicht}
+\begin{equation*}
+  \vec F_{G,\tx{Person}} + \vec F_{G,\tx{Leiter}} + \vec F_N = 0
+  \quad\text{(vertikal)},\qquad
+  \vec F_\tx{W} + \vec F_\tx{H} = 0 \quad\text{(horizontal)} .
+\end{equation*}
+\schritt{Rutschbedingung}Die Grösse von $F_\tx{W}$ folgt erst aus dem Drehmomentgleichgewicht, am
+einfachsten bezüglich des Fusspunkts, durch den $\vec F_N$ und $\vec F_\tx{H}$
+gehen. Die Leiter rutscht weg, sobald
+\begin{equation*}
+  F_\tx{W} > F_{\tx{H},\max} = \mu_\tx{H}F_N .
+\end{equation*}
+\schritt{Drehmomente}Für eine Leiter allein (Masse $m$, Länge $l$, Winkel
+$\alpha$ zum Boden) ist $F_N = mg$. Bezüglich des Fusspunkts brauchen wir die
+Hebelarme (\cref{sec:kraefte-drehmomente}):
+\begin{itemize}
+  \item Die horizontale Wandkraft greift in der Höhe $l\sin\alpha$ an, ihr
+        Hebelarm ist also $l\sin\alpha$.
+  \item Die vertikale Gewichtskraft greift in der Mitte an, horizontal
+        $\tfrac l2\cos\alpha$ vom Fuss entfernt.
+\end{itemize}
+Die beiden Drehmomente drehen
+entgegengesetzt und müssen gleich gross sein:
+\begin{equation*}
+  F_\tx{W}\,l\sin\alpha = mg\,\tfrac l2\cos\alpha
+  \quad\Longrightarrow\quad
+  F_\tx{W} = \frac{mg}{2\tan\alpha} .
+\end{equation*}
+Sie rutscht also für
+\begin{equation*}
+  \frac{mg}{2\tan\alpha} > \mu_\tx{H}\,mg
+  \quad\Longleftrightarrow\quad
+  \tan\alpha < \frac{1}{2\mu_\tx{H}} .
+\end{equation*}
+
+\schritt{Kontrolle}Masse und Länge fallen heraus. Je steiler die Leiter
+($\alpha\to\ang{90}$, $\tan\alpha\to\infty$), desto kleiner $F_\tx{W}$ und
+desto sicherer steht sie; ohne Reibung ($\mu_\tx{H} = 0$) rutscht sie bei jedem
+Winkel. Steigt eine Person nach oben, wächst das Drehmoment um den Fuss und
+damit $F_\tx{W}$; deshalb rutschen Leitern meist erst, wenn man oben ist.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/leiter}
+\caption{Kräfte an einer Leiter, die an einer glatten Wand lehnt. Die Person steht bei 80\,\% der Leiterlänge ($\vec F_{G,\tx{P}}$: Person, $\vec F_{G,\tx{L}}$: Leiter). Die Haftreibung $\vec F_\tx{H}$ am Boden hält der Wandkraft $\vec F_\tx{W}$ das Gleichgewicht, die Normalkraft trägt beide Gewichtskräfte; die Pfeillängen erfüllen Kräfte- und Drehmomentgleichgewicht.}
+\label{fig:leiter}
+\end{figure}
+
+\subsection{Stabilität}
+\label{sec:stabilitaet}
+
+Die Gleichgewichtsbedingungen sagen nur, ob ein Körper in einer Lage ruhen
+\emph{kann}. Ob er nach einer kleinen Störung in diese Lage zurückkehrt oder
+sich weiter von ihr entfernt, ist eine zweite Frage, die sich am Verlauf der
+potentiellen Energie in der Umgebung der Lage entscheidet.
+
+\begin{definition}[Stabilität einer Gleichgewichtslage]\index{Stabilität einer Gleichgewichtslage}
+\label{def:stabilitaet}
+Eine Gleichgewichtslage heisst
+\begin{itemize}
+  \item \emph{stabil}\index{Gleichgewicht!stabiles}, wenn eine kleine Auslenkung zu einer Kraft oder einem
+        Drehmoment zurück in die Gleichgewichtslage führt,
+  \item \emph{labil}\index{Gleichgewicht!labiles}, wenn eine kleine Auslenkung weiter von ihr wegführt,
+  \item \emph{indifferent}\index{Gleichgewicht!indifferentes}, wenn der Körper nach einer kleinen Auslenkung in
+        einer neuen Gleichgewichtslage ist.
+\end{itemize}
+\end{definition}
+
+Ein Kegel, der auf seiner Basis steht, ist stabil, auf seiner Spitze labil und
+auf seinem Mantel liegend indifferent. In einer Dimension mit potentieller
+Energie $U(x)$ ist $x_0$ eine Gleichgewichtslage, wenn $U'(x_0) = 0$; sie ist
+stabil für $U''(x_0) > 0$ (Minimum) und labil für $U''(x_0) < 0$ (Maximum).
+Um ein stabiles Minimum treten Schwingungen auf (\cref{kap:schwingungen}).
+
+Für Körper im Schwerefeld ist $U = mgz_S$: Eine Lage ist stabil, wenn jede
+kleine Auslenkung den Schwerpunkt \emph{anhebt}. Beschreibt man die Auslenkung
+durch einen Kippwinkel $\vartheta$, so ist das rücktreibende Drehmoment
+\begin{equation*}
+  M = -\dv{U}{\vartheta} = -mg\,\dv{z_S}{\vartheta} .
+\end{equation*}
+Steigt $z_S$ beidseits der Gleichgewichtslage an, so zeigt $M$ stets zurück;
+zudem müsste die kinetische Energie bei weiterer Auslenkung in potentielle
+Energie umgewandelt werden, und eine kleine Anfangsenergie reicht dafür nur
+bis zu einer kleinen Auslenkung. Am Kegel lassen sich alle drei Fälle zeigen:
+\begin{itemize}
+  \item \emph{Auf der Grundfläche} (stabil): Jede Neigung hebt $z_S$ an.
+  \item \emph{Auf der Spitze} (labil): $z_S$ sinkt bei jeder Neigung, $M$
+        zeigt von der Gleichgewichtslage weg, und jede noch so kleine
+        Störung wächst an.
+  \item \emph{Auf dem Mantel} (indifferent): $z_S$ ist beim Rollen konstant,
+        $M = 0$ in jeder Lage, und jede Lage ist ein Gleichgewicht.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/gleichgewicht-kegel}
+\caption{Kegel in stabiler, labiler und indifferenter Gleichgewichtslage; der Kreis markiert den Schwerpunkt.}
+\label{fig:gleichgewicht-kegel}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/stabilitaet}
+\caption{Stabile, labile und indifferente Gleichgewichtslage einer Kugel; die Bahnkurve entspricht dem Verlauf der potentiellen Energie $U(x)$.}
+\label{fig:stabilitaet}
+\end{figure}
+
+\subsection{Verlust der Gleichgewichtslage}
+\label{sec:gg-verlust}
+
+Das Gleichgewicht geht auf zwei Arten verloren:
+\begin{itemize}
+  \item \emph{Rutschen oder Reissen}: Eine Zwangskraft
+        (\cref{def:zwangskraft}) erreicht ihre Grenze, etwa die Haftreibung der
+        Leiter oder die Reissfestigkeit eines Fadens. Dann ist
+        $\sum\vec F_i \ne 0$.
+  \item \emph{Kippen}\index{Kippen}: Die Zwangskräfte, die für $\sum\vec M_i = 0$ nötig wären,
+        können nicht mehr aufgebracht werden.
+\end{itemize}
+In konkreten Situationen ist stets zu prüfen, was zuerst eintritt.
+
+\paragraph{Stehende und liegende Körper.}
+Ein aufliegender Körper ist genau dann im Gleichgewicht, wenn die
+Wirkungslinie der resultierenden Kraft (ohne die Auflagekräfte) durch die
+Auflagefläche geht; andernfalls kippt er. Im Schwerefeld heisst das: Der
+Schwerpunkt muss über der Auflagefläche liegen. Ein im Schwerpunkt unterstützter
+Körper ist immer im Gleichgewicht.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/kippen}
+\caption{Ein Körper auf einer geneigten Unterlage (ohne zu rutschen): (a) Die Wirkungslinie der Gewichtskraft geht durch die Auflagefläche, der Körper bleibt stehen. (b) Sie verfehlt die Auflagefläche, der Körper kippt um die untere Kante.}
+\label{fig:kippen}
+\end{figure}
+
+\experiment{Ballerina; balancierter Schinken.}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/ballerina}
+\caption{Ballerina auf der Fussspitze: Sie ist im Gleichgewicht, solange ihr Schwerpunkt $S$ senkrecht über dem Auflagepunkt liegt. Dann liegen $\vec F_G$ und die Normalkraft $\vec F_N = -\vec F_G$ an der Fussspitze auf derselben Wirkungslinie (zur Deutlichkeit leicht versetzt gezeichnet), und es entsteht kein Drehmoment.}
+\label{fig:ballerina}
+\end{figure}
+
+\paragraph{Gelagerte Körper.}
+Ein um einen festen Punkt $D$ drehbar gelagerter Körper erfährt das
+Drehmoment $\vec M = (\vec r_S - \vec r_D)\times\vec F_G$. Er ist im
+Gleichgewicht, wenn der Schwerpunkt senkrecht unter $D$ (stabil), senkrecht
+über $D$ (labil) oder in $D$ (indifferent) liegt.
+
+\experiment{Physikkartoffel.}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/gelagert}
+\caption{Ein im Punkt $D$ drehbar gelagerter Körper ist im Gleichgewicht, wenn sein Schwerpunkt $S$ senkrecht unter $D$ (stabil), senkrecht über $D$ (labil) oder in $D$ (indifferent) liegt.}
+\label{fig:gelagert}
+\end{figure}
+
+\paragraph{Schwimmende Körper.}
+\label{sec:schwimmend}
+Die Gewichtskraft greift im Schwerpunkt $\vec r_S$ des ganzen Körpers an, die
+Auftriebskraft $\vec F_\tx{A} = -\vec F_{G,\tx{verdrängt}}$ im Schwerpunkt
+$\vec r_{S,\tx{ein}}$ des verdrängten Fluids
+(\emph{Verdrängungsschwerpunkt}\index{Verdrängungsschwerpunkt}). Dreht man den Körper um einen kleinen Winkel,
+so taucht eine Seite tiefer ein, und $\vec r_{S,\tx{ein}}$ wandert zu dieser
+Seite. Wandert er weiter als die Projektion von $\vec r_S$, so entsteht ein
+rückstellendes Kräftepaar (stabil), sonst ein kippendes, das den Körper
+weiter dreht (labil). So schwimmt ein flacher Zylinder aufrecht stabil, ein
+hoher nicht.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/schwimmend}
+\caption{Gekippter schwimmender Körper: Der Verdrängungsschwerpunkt $S_\tx{ein}$ ist zur tieferen Seite gewandert. Gewichtskraft und Auftrieb bilden ein Kräftepaar, das den Körper hier zurückdreht (stabil).}
+\label{fig:schwimmend}
+\end{figure}
+
+\begin{beispiel}[Schwimmender Zylinder]
+\label{bsp:schwimmzylinder}
+Ein homogener Zylinder (Radius $R$, Länge $l$, Dichte $\rho_\tx{Z}$) schwimmt in
+Wasser; $f = \rho_\tx{Z}/\rho_\tx{W} < 1$. Gesucht sind die Eintauchtiefen
+$d_a$ (aufrecht) und $d_l$ (liegend).
+
+\schritt{Idee}Im Schwimmgleichgewicht bestimmt das Archimedische Prinzip das
+eingetauchte Volumen; aus der Geometrie folgt dann die Tiefe.
+
+\schritt{Eingetauchtes Volumen}Die Auftriebskraft ist gleich der
+Gewichtskraft des verdrängten Wassers,
+$\vec F_\tx{A} = -\vec F_{G,\tx{verdrängt}}$, und im Gleichgewicht gleich der
+Gewichtskraft des Zylinders. Nach Archimedes ist daher
+\begin{equation*}
+  \rho_\tx{W}V_\tx{ein}\,g = \rho_\tx{Z}V_\tx{Z}\,g
+  \quad\Longrightarrow\quad
+  \frac{V_\tx{ein}}{V_\tx{Z}} = \frac{\rho_\tx{Z}}{\rho_\tx{W}} = f ,
+  \qquad V_\tx{Z} = \pi R^2 l .
+\end{equation*}
+\begin{itemize}
+  \item \emph{Aufrecht}: Mit $V_\tx{ein} = \pi R^2d_a$ ist
+        \begin{equation*}
+          d_a = \frac{1}{\pi R^2}\,f\,\pi R^2 l = f\,l .
+        \end{equation*}
+        Kontrolle: Für $f\to1$ taucht der Zylinder ganz ein.
+  \item \emph{Liegend}: Man zerlegt das eingetauchte Volumen in Scheiben
+        parallel zur Wasseroberfläche, $\dd V = A(z)\,\dd z$. Ein Schnitt in
+        der Höhe $z$ (gemessen von der Achse) hat die halbe Breite $b(z)$ mit
+        $b(z)^2 + z^2 = R^2$, also
+        \begin{equation*}
+          b(z) = \sqrt{R^2-z^2},\qquad
+          A(z) = 2\,b(z)\,l = 2l\sqrt{R^2-z^2},\qquad
+          \dd V = 2l\sqrt{R^2-z^2}\,\dd z .
+        \end{equation*}
+        Damit ist
+        \begin{equation*}
+          V_\tx{ein} = \int_{-R}^{-R+d_l}\dd V
+          = 2l\int_{-R}^{-R+d_l}\sqrt{R^2-z^2}\,\dd z
+          = f\,\pi R^2 l .
+        \end{equation*}
+        Das Integral ist (bis auf den Faktor $l$) die Fläche eines
+        Kreisabschnitts der Höhe $d_l$.
+
+        \emph{Stammfunktion:} Substitution $z = R\sin\theta$,
+        $\dd z = R\cos\theta\,\dd\theta$ (\cref{sec:integrationsregeln}).
+        Es gilt
+        \begin{equation*}
+          \sqrt{R^2 - R^2\sin^2\theta} = R\cos\theta
+          \quad(\cos\theta\ge0 \text{ für } \abs\theta\le\pi/2),
+          \qquad
+          \cos^2\theta = \tfrac12(1+\cos2\theta) ,
+        \end{equation*}
+        also
+        \begin{equation*}
+          \int\sqrt{R^2-z^2}\,\dd z = R^2\int\cos^2\theta\,\dd\theta
+          = \frac{R^2}2\Bigl(\theta + \sin\theta\cos\theta\Bigr)
+          = \frac12\Bigl(R^2\arcsin\frac zR + z\sqrt{R^2-z^2}\Bigr) ,
+        \end{equation*}
+        wobei im letzten Schritt $\sin\theta = z/R$ und
+        $R\cos\theta = \sqrt{R^2-z^2}$ zurückgesetzt wurden.
+
+        \emph{Grenzen einsetzen:}
+        \begin{itemize}
+          \item untere Grenze $z = -R$: Wert $\frac12R^2\arcsin(-1) = -\frac\pi4R^2$;
+          \item obere Grenze $z = -(R-d_l)$: $\sqrt{R^2-(R-d_l)^2} = \sqrt{2Rd_l - d_l^2}$.
+        \end{itemize}
+        Mit $\arcsin(-x) = -\arcsin x$ und $\frac\pi2 - \arcsin x = \arccos x$
+        ergibt sich
+        \begin{equation*}
+          2l\int_{-R}^{-R+d_l}\sqrt{R^2-z^2}\,\dd z
+          = l\Bigl[R^2\arccos\frac{R-d_l}{R} - (R-d_l)\sqrt{2Rd_l-d_l^2}\Bigr] .
+        \end{equation*}
+        Gleichsetzen mit $f\pi R^2l$ und Kürzen von $l$ ergibt die implizite
+        Gleichung
+        \begin{equation*}
+          R^2\arccos\frac{R-d_l}{R} - (R-d_l)\sqrt{2Rd_l-d_l^2} = f\pi R^2
+        \end{equation*}
+        für die Eintauchtiefe $d_l$, die man numerisch löst.
+
+        \emph{Kontrolle:} Für
+        $f = \tfrac12$ ist $d_l = R$ eine Lösung (linke Seite
+        $R^2\arccos 0 = \tfrac\pi2R^2$), wie aus Symmetrie zu erwarten.
+\end{itemize}
+\schritt{Welche Lage?}Welche Lage energetisch günstiger ist, entscheidet $\Delta U$: Die
+Gewichtskraft greift im Schwerpunkt $z_S$ des Zylinders an, die Auftriebskraft
+im Schwerpunkt des eingetauchten Volumens,
+\begin{equation*}
+  z_{S,\tx{ein}} = \frac1{V_\tx{ein}}\int_{-R}^{-R+d_l} z\,\dd V ,
+\end{equation*}
+und $\Delta U$ ist proportional zu $z_S - z_{S,\tx{ein}}$. Die Stabilität prüft
+man wie oben über das Drehmoment bei kleiner Drehung.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/schwimmzylinder}
+\caption{Schwimmender Zylinder, aufrecht (a) und liegend im Querschnitt (b); schraffiert ist der eingetauchte Teil.}
+\label{fig:schwimmzylinder}
+\end{figure}
+
+\experiment{Schwimmende Körper.}
+
+\paragraph{Inhomogenes Schwerefeld.}
+Der Schwerpunktsatz $M\ddot{\vec r}_S = \sum\vec F_{\text{äussere}}$ gilt
+weiterhin, aber die Kraftsumme
+\begin{equation*}
+  \sum_i\vec F_{G,i} = -\sum_i m_i\,\frac{\Gkonst M_\tx{E}}{r_i^2}\,\uv r_i
+\end{equation*}
+ist im Allgemeinen nicht gleich $M\vec g(\vec r_S)$, und die Gewichtskraft greift nicht
+mehr im Schwerpunkt an. Ein langgestreckter Körper auf einer Umlaufbahn
+(«Monsterhantel») erfährt deshalb ein Drehmoment, das ihn radial ausrichtet
+(\emph{Gezeitentorsion}\index{Gezeitentorsion}, vgl.\ \cref{sec:gezeiten}).
+
+% ----------------------------------------------------------------------
+\section{Bewegung starrer Körper}
+\label{sec:starr-bewegung}
+% ----------------------------------------------------------------------
+
+Verschwinden Kraft oder Drehmoment nicht, so bewegt sich der Körper. Der
+Schwerpunktsatz beschreibt bereits die Translation; neu ist die Frage, wie
+schnell sich ein Körper unter einem gegebenen Drehmoment zu drehen beginnt
+und welche Energie in der Drehung steckt. Beides hängt von der
+Massenverteilung ab.
+
+Die Bewegung eines starren Körpers setzt sich zusammen aus der
+\emph{Translation des Schwerpunkts} und einer \emph{Rotation um den
+Schwerpunkt}:
+\begin{equation}
+  \vec v = \vec v_S + \vec\omega\times\vec r\,' .
+\end{equation}
+Die Schwerpunktsbewegung folgt aus $M\ddot{\vec r}_S = \vec F_\tx{ext}$,
+unabhängig davon, wo die Kraft angreift. Geht die Wirkungslinie nicht durch
+den Schwerpunkt, so setzt zusätzlich eine Rotation ein. Ein geworfener Körper
+etwa dreht sich um seinen Schwerpunkt, während dieser die Wurfparabel
+durchläuft (\cref{fig:wurf-starr}).
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/wurf-starr}
+\caption{Geworfener starrer Körper: Der Schwerpunkt (Kreuz) beschreibt die Wurfparabel eines Massenpunkts, der Körper dreht sich dabei gleichförmig um den Schwerpunkt.}
+\label{fig:wurf-starr}
+\end{figure}
+
+\subsection{Energie der Drehbewegung}
+\label{sec:rot-energie}
+
+Lässt man einen Vollzylinder und einen Hohlzylinder gleicher Masse und
+gleichen Radius eine schiefe Ebene hinabrollen, so kommt der Vollzylinder
+zuerst an. Beide haben dieselbe potentielle Energie verloren; verschieden ist,
+welcher Anteil davon in die Drehung geht.
+
+Bei reiner Translation bewegen sich alle Massenelemente mit $\vec v_S$, und
+$T = \frac12\int v_S^2\,\dd m = \frac12Mv_S^2$.
+
+Rollen Körper gleicher Masse eine schiefe Ebene hinab, so teilt sich die
+frei werdende Energie $U_\tx{oben} - U_\tx{unten} = \tfrac12 Mv_S^2 + T_\tx{rot}$
+je nach Massenverteilung verschieden auf Translation und Rotation auf
+(\cref{sec:rollen}).
+
+Bei reiner Rotation um eine Achse $A$ ist der zentrale Gedanke: Alle
+Massenpunkte $m_i$ drehen sich mit demselben $\omega$ mit. Ein Massenpunkt im
+Abstand $r_{i\perp}$ von der Achse hat die Geschwindigkeit
+$v_i = \omega r_{i\perp}$, und es folgt
+\begin{equation*}
+  T_\tx{rot} = \sum_i\tfrac12 m_iv_i^2
+  = \frac{\omega^2}{2}\,\underbrace{\sum_i m_ir_{i\perp}^2}_{=\,I}
+  = \tfrac12 I\omega^2 ,
+\end{equation*}
+kontinuierlich
+\begin{equation*}
+  T_\tx{rot} = \frac{\omega^2}{2}\int r_\perp^2\,\dd m
+  \overset{\rho\,=\,\mathrm{const}}{\vphantom{\big|}=} \frac{\omega^2}{2}\,\rho\int r_\perp^2\,\dd V .
+\end{equation*}
+
+\begin{definition}[Trägheitsmoment]\index{Trägheitsmoment}
+\label{def:traegheitsmoment}
+Das \emph{Trägheitsmoment} eines Körpers bezüglich der Achse $A$ ist
+\begin{equation}
+  I_A = \sum_i m_i\,r_{i\perp}^2 = \int r_\perp^2\,\dd m
+  = \int\rho\,r_\perp^2\,\dd V ,
+\end{equation}
+wobei $r_\perp$ der Abstand von der Drehachse ist. Es hängt von der Wahl der
+Achse ab.
+\end{definition}
+
+Warum geht der Abstand \emph{quadratisch} ein? Ein Massenelement im doppelten
+Abstand von der Achse bewegt sich bei gleichem $\omega$ doppelt so schnell und
+hat deshalb die vierfache kinetische Energie. Ebenso aus Sicht der Dynamik: Um
+es mit der Winkelbeschleunigung $\alpha$ mitzunehmen, braucht es die doppelte
+Tangentialbeschleunigung $\alpha r_\perp$, also die doppelte Kraft, und diese
+wirkt mit dem doppelten Hebelarm, also mit vierfachem Drehmoment. Das
+Trägheitsmoment misst daher nicht nur, \emph{wie viel} Masse ein Körper hat,
+sondern vor allem, \emph{wie weit aussen} sie sitzt: Massenelemente nahe der
+Achse tragen fast nichts bei.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/traegheitsmoment}
+\caption{Zum Trägheitsmoment bezüglich der Achse $A$ trägt jedes Massenelement $\dd m$ mit dem Quadrat seines Abstands $r_\perp$ von der Achse bei; es bewegt sich mit $v = \omega r_\perp$ senkrecht zur Zeichenebene.}
+\label{fig:traegheitsmoment}
+\end{figure}
+
+\begin{satz}[Kinetische Energie des starren Körpers]\index{Kinetische Energie des starren Körpers}
+\label{satz:T-starr}
+Bei reiner Rotation um die Achse $A$ ist
+\begin{equation}
+  T_\tx{rot} = \tfrac12\int\omega^2r_\perp^2\,\dd m = \tfrac12 I_A\,\omega^2 .
+\end{equation}
+Allgemein gilt
+\begin{equation}
+  T = \tfrac12 M v_S^2 + \tfrac12 I_S\,\omega^2
+\end{equation}
+mit dem Trägheitsmoment $I_S$ bezüglich der Achse durch den Schwerpunkt.
+\end{satz}
+
+Die zweite Form folgt aus \cref{satz:T-sps}: Die kinetische Energie ist die
+Energie der Schwerpunktsbewegung plus die Energie $T'$ der Bewegung relativ
+zum Schwerpunkt,
+\begin{equation*}
+  T = \tfrac12Mv_S^2 + T' .
+\end{equation*}
+Relativ zum Schwerpunkt bewegt sich jedes Massenelement nach
+$\vec v_i\,' = \vec\omega\times\vec r_i\,'$ nur auf einem Kreis um die Achse
+durch $S$; das ist eine reine Rotation, für die nach der ersten Form
+$T' = \tfrac12I_S\omega^2$ gilt.
+
+\subsection{Drehimpuls und Drehmoment}
+\label{sec:starr-drehimpuls}
+
+Die Energie beschreibt den Zusammenhang zwischen Anfangs- und Endzustand. Für
+den zeitlichen Verlauf der Drehung braucht man eine Bewegungsgleichung, das
+Analogon zu $M\dot{\vec v}_S = \vec F$. Nach \cref{satz:L-system} ist $\vec L = M\,\vec r_S\times\vec v_S + \vec L'$.
+Im Schwerpunktsystem gibt es nur Rotation: Jedes Massenelement $m_i$ führt
+eine Kreisbewegung mit $\vec\omega = \dot\varphi\,\uv z$ um die
+Drehachse aus. Seine Geschwindigkeit $v_i' = \omega r_{i\perp}'$ steht senkrecht
+auf dem Radius $r_{i\perp}'$, daher ist nach \cref{sec:drehimpuls} die
+Komponente seines Drehimpulses längs der Achse
+$L_{i,z}' = r_{i\perp}'\,m_iv_i' = m_ir_{i\perp}'^2\,\omega$. Summiert man über
+alle Massenelemente, so folgt (für eine Drehung um eine Symmetrieachse, siehe
+die folgende Bemerkung)
+\begin{equation}
+  \vec L' = \sum_i\vec L_i'
+  = \underbrace{\sum_i m_i\,r_{i\perp}'^2}_{I_z}\;\vec\omega
+  = I_z\,\dot\varphi\,\uv z .
+\end{equation}
+Der Drallsatz wird damit zu
+\zentral{$\displaystyle M_z = \dot L_z = I_z\,\ddot\varphi = I_z\,\alpha$}
+in Analogie zu $F_x = m\ddot x$ (\cref{sec:analogie}).
+
+\begin{bemerkung}
+$\vec L$ ist im Allgemeinen \emph{nicht} parallel zu $\vec\omega$; dies gilt
+nur bei Drehung um eine Symmetrie- bzw.\ Hauptträgheitsachse
+(\cref{sec:hauptachsen}).
+\end{bemerkung}
+
+Mit $L = I\omega$ wird die Drehimpulserhaltung zur Aussage
+$I\omega = \mathrm{const}$, auch wenn sich $I$ durch innere Kräfte ändert
+(Drehstuhl mit Hanteln: Werden die Massen zur Achse gezogen, so sinkt $I$ und
+$\omega$ steigt). Die kinetische Energie $T = L^2/(2I)$ ist dabei \emph{nicht}
+erhalten, sondern wächst um die Arbeit, die die inneren Kräfte beim
+Heranziehen gegen die Zentripetalkraft verrichten: Für eine Masse $m$ auf dem
+Radius $r$ ist $\dd W = m\omega^2r\,(-\dd r)$, und mit $\omega = L/(mr^2)$ ergibt
+das Integral genau $\Delta(L^2/2I)$.
+
+\paragraph{Rotation um eine raumfeste Achse.}
+Ist die Drehachse $A$ in einem Lager fest, so sind nur die Komponenten von
+$\vec L$ und $\vec M$ parallel zu $\vec\omega$ massgebend:
+$L_A = I_A\omega$, $M_A = I_A\alpha$. Die Komponenten senkrecht dazu werden vom
+Achslager aufgenommen.
+
+\experiment{Drehstuhl: Eine Person hält ein rotierendes Rad und dreht es; wegen
+$\vec M = \dot{\vec L}$ beginnt sie sich selbst zu drehen.}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/drehstuhl}
+\caption{Drehstuhl: (a) Die Person hält ein rotierendes Rad mit horizontaler Achse. (b) Dreht sie die Radachse nach oben, so beginnt sie sich wegen der Drehimpulserhaltung entgegengesetzt zu drehen.}
+\label{fig:drehstuhl}
+\end{figure}
+
+\subsection{Trägheitsmomente einfacher Körper}
+\label{sec:traegheitsmomente}
+
+Das Trägheitsmoment $I = \int r_\perp^2\,\dd m$ ist ein Volumenintegral, das
+für jede Körperform und Achse neu zu berechnen ist. Die Kunst besteht darin, das Volumenelement passend zur Symmetrie zu wählen
+(kartesisch $\dd V = \dd x\,\dd y\,\dd z$ oder in Zylinderkoordinaten
+$\dd V = r\,\dd r\,\dd\varphi\,\dd z$, \cref{sec:zylinderkoordinaten};
+Volumenintegrale allgemein in \cref{sec:mehrdim-integration}).
+Das Ergebnis hat stets die Form $I = k\,mr^2$ mit einer Zahl $k$ und einer
+charakteristischen Länge $r$.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/zylinder-dv}
+\caption{Volumenelement in Zylinderkoordinaten: $\dd V = \dd r\cdot r\,\dd\varphi\cdot\dd z$.}
+\label{fig:zylinder-dv}
+\end{figure}
+
+\begin{beispiel}[Ring und dünnwandiger Hohlzylinder]
+Alle Massenelemente haben den Abstand $r = R$ von der Symmetrieachse:
+$I = \int r^2\,\dd m = R^2\int\dd m = mR^2$, wie für eine Punktmasse auf einer
+gleichförmigen Kreisbewegung; beim Hohlzylinder ist die
+Länge unerheblich (\cref{fig:ring-zylinder}).
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/ring-zylinder}
+\caption{Ring (a) und dünnwandiger Hohlzylinder (b) mit Radius $R$ und Masse $m$: Alle Massenelemente haben den Abstand $R$ von der Drehachse, also $I = mR^2$, unabhängig von der Länge $l$.}
+\label{fig:ring-zylinder}
+\end{figure}
+
+\begin{beispiel}[Dünner Stab]
+\label{bsp:stab}
+Ein Stab der Länge $l$, Masse $m$ und Querschnittsfläche $A$ wird als dünn
+angenommen: Alle Punkte eines Querschnitts haben praktisch denselben Abstand
+$r$ von der Achse. 
+\schritt{Idee}Wir zerlegen ihn in Scheibchen der Dicke
+$\dd r$ mit $\dd m = \rho A\,\dd r$; das Volumenintegral wird eindimensional. Für eine Achse senkrecht zum Stab
+\begin{itemize}
+  \item durch ein Ende:
+        \begin{equation*}
+          I = \int r^2\,\dd m = \rho A\int_0^l r^2\,\dd r
+          = \rho A\Bigl[\tfrac13r^3\Bigr]_0^l = \tfrac13\rho Al^3
+          = \tfrac13ml^2 \qquad (m = \rho V = \rho Al),
+        \end{equation*}
+  \item durch den Schwerpunkt (die beiden Hälften tragen gleich viel bei):
+        \begin{align*}
+          I &= \int r^2\,\dd m = 2\rho A\int_0^{l/2}r^2\,\dd r
+          = 2\rho A\Bigl[\tfrac13r^3\Bigr]_0^{l/2}
+          = 2\rho A\cdot\frac13\,\frac{l^3}{8} \\
+          &= \tfrac{2}{24}\rho Al^3 = \tfrac1{12}\underbrace{\rho Al}_{=\,m}\,l^2
+          = \tfrac1{12}ml^2 .
+        \end{align*}
+\end{itemize}
+Das Trägheitsmoment gehört also immer zu einer bestimmten Achse. Um die Mitte
+ist es viermal kleiner, weil die Masse im Mittel näher an der Achse liegt.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/stab}
+\caption{Dünner Stab: Trägheitsmoment bezüglich einer Achse durch das Ende und durch die Mitte.}
+\label{fig:stab}
+\end{figure}
+
+\begin{beispiel}[Kreiskegel um die Symmetrieachse]
+\emph{Idee:} Der Kegel ist rotationssymmetrisch um die $z$-Achse, daher
+rechnen wir in Zylinderkoordinaten. Dort ist $\dd V = r\,\dd r\,\dd\varphi\,\dd z$
+und der Abstand zur Achse $r_\perp = r$. Die Grenzen sind $r$ von $0$ bis
+$R(z) = \frac{h-z}{h}R_0$ (Strahlensatz, \cref{bsp:kegel-schwerpunkt}),
+$\varphi$ von $0$ bis $2\pi$ und $z$ von $0$ bis $h$:
+\begin{align*}
+  I = \int_\tx{Kegel} r_\perp^2\,\dd m
+  &= \rho\int_0^h\!\!\int_0^{2\pi}\!\!\int_0^{R(z)} r^3\,\dd r\,\dd\varphi\,\dd z
+   = \rho\cdot2\pi\int_0^h\Bigl[\tfrac14r^4\Bigr]_0^{R(z)}\dd z \\
+  &= 2\pi\rho\int_0^h\frac14\Bigl(\frac{h-z}{h}\,R_0\Bigr)^4\dd z
+   = 2\pi\rho\int_0^h\frac{R_0^4}{4h^4}\,(h-z)^4\,\dd z \\
+  &= \frac{\pi\rho R_0^4}{2h^4}\int_0^h
+     \bigl(h^4 - 4h^3z + 6h^2z^2 - 4hz^3 + z^4\bigr)\,\dd z \\
+  &= \frac{\pi\rho R_0^4}{2h^4}
+     \Bigl[h^4z - 2h^3z^2 + 2h^2z^3 - hz^4 + \tfrac15z^5\Bigr]_0^h \\
+  &= \frac{\pi\rho R_0^4}{2h^4}\,\Bigl(h^5 - 2h^5 + 2h^5 - h^5 + \tfrac15h^5\Bigr)
+   = \frac{\pi\rho R_0^4}{2h^4}\cdot\frac{h^5}{5}
+   = \frac1{10}\pi\rho R_0^4h .
+\end{align*}
+(Die Klammer $(h-z)^4$ wurde mit dem binomischen Lehrsatz ausmultipliziert;
+schneller geht die Substitution $u = h-z$, $\int_0^h(h-z)^4\,\dd z =
+\int_0^hu^4\,\dd u = h^5/5$.) Mit $m = \rho V = \frac13\pi\rho R_0^2h$
+(\cref{bsp:kegel-schwerpunkt}), also $\rho = 3m/(\pi R_0^2h)$, wird
+\begin{equation*}
+  I = \frac1{10}\pi R_0^4h\cdot\frac{3m}{\pi R_0^2h} = \frac3{10}mR_0^2 .
+\end{equation*} 
+\schritt{Kontrolle}$\frac3{10} < \frac12$, der
+Kegel hat ein kleineres Trägheitsmoment als ein Vollzylinder mit gleichem
+Radius und gleicher Masse, weil seine Masse nach oben zur Achse hin
+zusammenläuft.
+\end{beispiel}
+
+\begin{beispiel}[Quader]
+\label{bsp:quader}
+Ein Quader mit den Kantenlängen $a,b,c$ in $x$-, $y$-, $z$-Richtung dreht sich
+um die $z$-Achse durch seinen Mittelpunkt. Mit $r_\perp^2 = x^2+y^2$ und
+$\dd V = \dd x\,\dd y\,\dd z$ (die $z$-Integration liefert den Faktor $c$):
+\begin{align*}
+  I_z &= \rho\int_V(x^2+y^2)\,\dd x\,\dd y\,\dd z
+       = \rho\int_{-c/2}^{c/2}\!\int_{-b/2}^{b/2}\!\int_{-a/2}^{a/2}
+         (x^2+y^2)\,\dd x\,\dd y\,\dd z \\
+      &= \rho c\int_{-b/2}^{b/2}\Bigl[\tfrac13x^3 + xy^2\Bigr]_{-a/2}^{a/2}\dd y
+       = \rho c\int_{-b/2}^{b/2}\Bigl(\tfrac1{24}a^3 + \tfrac12ay^2
+         + \tfrac1{24}a^3 + \tfrac12ay^2\Bigr)\dd y \\
+      &= \rho ca\int_{-b/2}^{b/2}\Bigl(\tfrac1{12}a^2 + y^2\Bigr)\dd y
+       = \rho ca\Bigl[\tfrac1{12}a^2y + \tfrac13y^3\Bigr]_{-b/2}^{b/2}
+       = \rho ca\Bigl(\tfrac1{12}a^2b + \tfrac1{12}b^3\Bigr) \\
+      &= \frac1{12}\,\underbrace{\rho abc}_{=\,m}\,(a^2+b^2)
+       = \frac1{12}m(a^2+b^2) .
+\end{align*}
+
+\schritt{Kontrolle}Für $b\to0$ (dünne Platte, Achse in der Platte senkrecht
+zur Kante $a$) ergibt sich $\frac1{12}ma^2$, das Ergebnis des dünnen Stabs um
+seine Mitte (\cref{bsp:stab}); die Kante $c$ parallel zur Achse spielt keine Rolle.
+\end{beispiel}
+
+\begin{table}[ht]
+\centering
+\caption{Trägheitsmomente homogener Körper der Masse $m$ bezüglich einer
+Achse durch den Schwerpunkt.}
+\label{tab:traegheitsmomente}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Körper & Achse & $I$ \\
+\midrule
+Ring, dünnwandiger Hohlzylinder (Radius $R$) & Symmetrieachse & $mR^2$ \\
+Vollzylinder, Scheibe (Radius $R$) & Symmetrieachse & $\frac12mR^2$ \\
+dicker Hohlzylinder (Radien $R_1,R_2$) & Symmetrieachse & $\frac12m(R_1^2+R_2^2)$ \\
+Vollkugel (Radius $R$) & durch Mittelpunkt & $\frac25mR^2$ \\
+Kugelschale (Radius $R$) & durch Mittelpunkt & $\frac23mR^2$ \\
+Torus (Radien $R$, $r$; Bsp.~\ref{bsp:torus}) & Symmetrieachse & $m\bigl(R^2+\frac34r^2\bigr)$ \\
+Kreiskegel (Grundradius $R_0$) & Symmetrieachse & $\frac3{10}mR_0^2$ \\
+dünner Stab (Länge $l$) & senkrecht, durch $S$ & $\frac1{12}ml^2$ \\
+Quader (Kanten $a,b,c$) & parallel zu $c$, durch $S$ & $\frac1{12}m(a^2+b^2)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Trägheitsmomente bezüglich \emph{derselben} Achse addieren sich:
+$I = I_1 + I_2 + \dots$ für einen aus Teilen zusammengesetzten Körper.
+
+\begin{beispiel}[Trägheitsmoment und Winkelbeschleunigung]
+\label{bsp:i-omega}
+Ein drehbarer Stab trägt zwei Massen $m_1$ im Abstand $r$ von der Achse. Auf
+einer Spule vom Durchmesser $d$ ist ein Faden aufgewickelt, an dem ein
+Gewicht $m_2$ hängt und um $\Delta h$ fällt.
+
+\schritt{Gesucht}Die Fallzeit $\Delta t$ in Abhängigkeit von $r$.
+
+\schritt{Idee}Drallsatz um die feste Achse
+liefert die Winkelbeschleunigung; diese ist konstant, also gilt das
+Winkel-Zeit-Gesetz mit konstanter Winkelbeschleunigung
+(\cref{sec:kreis-beschleunigt}).
+
+\schritt{Näherung}Das Gewicht fällt langsam,
+die Fadenkraft ist dann praktisch $m_2g$. Sie greift am Spulenrand mit dem
+Hebelarm $d/2$ an, das Drehmoment ist konstant, und der Drallsatz
+$M = I\alpha$ (Bewegungsgleichung der Rotation) liefert
+\begin{equation*}
+  M = I\alpha = \frac d2\,m_2g = \mathrm{const}
+  \quad\Longrightarrow\quad
+  \alpha = \ddot\varphi = \frac{d\,m_2g}{2I} .
+\end{equation*}
+\schritt{Winkel-Zeit-Gesetz}Zweimaliges Integrieren mit den Anfangsbedingungen $\dot\varphi(0) = 0$,
+$\varphi(0) = 0$ ergibt
+\begin{equation*}
+  \dot\varphi = \alpha t, \qquad \varphi = \tfrac12\alpha t^2
+  = \frac{d\,m_2g}{4I}\,t^2 .
+\end{equation*}
+\schritt{Geometrie}Fällt das Gewicht um $\Delta h$, so wickelt sich die Fadenlänge $\Delta h$ ab;
+das ist die Bogenlänge am Spulenrand, $\Delta h = \frac d2\,\Delta\varphi$
+(\cref{def:bogenmass}), also
+\begin{equation*}
+  \Delta\varphi = \frac{2\Delta h}{d} .
+\end{equation*}
+\schritt{Fallzeit}Aus $\Delta\varphi = \frac{d\,m_2g}{4I}\,\Delta t^2$ folgt
+$\Delta t^2 = 4I\Delta\varphi/(d\,m_2g)$. Wir setzen
+$\Delta\varphi = 2\Delta h/d$ ein (daher $d^2$ im Nenner) und verwenden
+\begin{equation*}
+  I = 2m_1r^2 + \tfrac12m_\tx{Spule}\bigl(\tfrac d2\bigr)^2
+  + \tfrac1{12}m_\tx{Stab}l^2 \approx 2m_1r^2 .
+\end{equation*}
+Damit folgt
+\begin{equation*}
+  \Delta t = \sqrt{\frac{4I\,\Delta\varphi}{d\,m_2\,g}}
+  \approx \sqrt{\frac{4\cdot2m_1r^2\cdot2\Delta h}{d^2\,m_2\,g}}
+  = \sqrt{\frac{16\,r^2}{d^2}\cdot\frac{m_1\Delta h}{m_2g}}
+  = r\cdot\frac4d\sqrt{\frac{m_1\Delta h}{m_2g}} :
+\end{equation*}
+\schritt{Kontrolle}Die Fallzeit wächst linear mit dem Abstand $r$ der Massen,
+weil $I\propto r^2$ und $\Delta t\propto\sqrt I$. Die Einheit stimmt:
+$\sqrt{\si{kg.m}/(\si{kg.m/s^2})} = \si{s}$.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/i-omega}
+\caption{Versuch zur Abhängigkeit der Winkelbeschleunigung vom Trägheitsmoment: Das fallende Gewicht $m_2$ treibt über einen Faden die Spule (Durchmesser $d$) an; die Massen $m_1$ sitzen im Abstand $r$ von der Achse.}
+\label{fig:i-omega}
+\end{figure}
+
+\subsection{Satz von Steiner}
+\label{sec:steiner}
+
+Die Trägheitsmomente von \cref{sec:traegheitsmomente} gelten für Achsen
+durch den Schwerpunkt. Ein Pendel oder eine Tür dreht sich aber um eine Achse
+am Rand. Muss man das Integral für jede Achse neu berechnen?
+
+\begin{satz}[Steiner]\index{Steiner, Satz von}
+\label{satz:steiner}
+Ist $I_S$ das Trägheitsmoment bezüglich einer Achse durch den Schwerpunkt und
+$A$ eine dazu parallele Achse im Abstand $a$, so gilt
+\begin{kernformel}
+\begin{equation}
+  I_A = I_S + m\,a^2 .
+\end{equation}
+\end{kernformel}
+\end{satz}
+
+\begin{herleitung}
+\emph{Idee:} Den Abstand jedes Massenelements zur Achse $A$ als Summe aus dem
+Abstand zur Schwerpunktsachse und dem festen Achsabstand schreiben und
+ausquadrieren; der gemischte Term verschwindet nach der Definition des
+Schwerpunkts. Es seien $\vec r_\perp'$ der zur Achse senkrechte Abstandsvektor eines
+Massenelements von der Schwerpunktsachse und $\vec a$ der senkrechte
+Verbindungsvektor der Achsen. Dann ist $\vec r_{\perp,A} = \vec r_\perp' + \vec a$
+und mit
+$(\vec r_\perp'+\vec a)^2 = r_\perp'^2 + 2\,\vec a\cdot\vec r_\perp' + a^2$
+($\vec a$ ist für alle Massenelemente gleich und darf vor das Integral)
+\begin{align*}
+  I_A = \int_\tx{Körper} r_{\perp,A}^2\,\dd m
+  &= \int(\vec r_\perp'+\vec a)^2\,\dd m \\
+  &= a^2\underbrace{\int\dd m}_{=\,m}
+   + 2\vec a\cdot\underbrace{\int\vec r_\perp'\,\dd m}_{=\,0}
+   + \underbrace{\int r_\perp'^2\,\dd m}_{=\,I_S}
+   = ma^2 + I_S ,
+\end{align*}
+denn $\int\vec r\,'\,\dd m = m\vec r_S\,' = 0$ im Schwerpunktsystem.
+\end{herleitung}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/steiner}
+\caption{Satz von Steiner: Trägheitsmoment bezüglich einer zur Schwerpunktsachse parallelen Achse im Abstand $a$.}
+\label{fig:steiner}
+\end{figure}
+
+Beispiel: Für den Stab um ein Ende ist $I_S = \frac1{12}ml^2$ und $a = l/2$,
+also
+\begin{equation*}
+  I_\tx{Ende} = \tfrac1{12}ml^2 + m\Bigl(\frac l2\Bigr)^2 = \tfrac13ml^2 ,
+\end{equation*}
+in Übereinstimmung mit \cref{bsp:stab}.
+
+Der Satz hat eine einfache Deutung: Dreht sich ein Körper um eine Achse $A$
+ausserhalb des Schwerpunkts, so bewegt sich der Schwerpunkt auf einem Kreis
+vom Radius $a$, und gleichzeitig dreht sich der Körper einmal um sich selbst.
+Der Term $ma^2$ ist das Trägheitsmoment des Schwerpunkts als Punktmasse, $I_S$
+jenes der Drehung um den Schwerpunkt. Da $ma^2\ge0$ ist, hat von allen
+parallelen Achsen jene durch den Schwerpunkt das kleinste Trägheitsmoment.
+
+% ----------------------------------------------------------------------
+\section{Kreisel}
+\label{sec:kreisel}
+% ----------------------------------------------------------------------
+
+Bisher lag die Drehachse fest, und $\vec L$ und $\vec\omega$ waren parallel.
+Kann sich die Achse frei einstellen, so ist das im Allgemeinen nicht mehr der
+Fall, und $\dot{\vec L} = \vec M$ ändert auch die Richtung der Drehachse.
+Daraus entstehen Bewegungen, die ohne den Vektorcharakter des Drehimpulses
+unverständlich wären.
+
+Kreisel sind mathematisch anspruchsvoll; hier werden nur die Grundbegriffe und
+die wichtigsten Phänomene behandelt. Sie sind keineswegs nur Spielzeug: Die
+Magnetresonanztomographie beruht auf atomaren Kreiseln, und das
+Hubble-Weltraumteleskop wird mit Kreiseln ausgerichtet und stabilisiert.
+
+\begin{definition}[Kreisel]\index{Kreisel}
+Ein \emph{Kreisel} ist ein starrer Körper, der sich um eine
+Hauptträgheitsachse dreht und dabei in einem Punkt der Achse unterstützt wird,
+frei schwebt oder kardanisch aufgehängt ist.
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/kardanisch}
+\caption{Kardanische Aufhängung: Zwei senkrecht zueinander gelagerte Ringe lassen den Rotor in jede Richtung frei drehen. Da im Schwerpunkt gelagert, wirkt kein Drehmoment, und $\vec L$ bleibt erhalten.}
+\label{fig:kardanisch}
+\end{figure}
+
+\subsection{Hauptträgheitsachsen und Unwucht}
+\label{sec:hauptachsen}
+
+Für eine feste Achse genügte eine Zahl $I$. Für beliebige Drehachsen hängt
+das Trägheitsmoment von der Richtung ab, und $\vec L = I\vec\omega$ gilt nur
+noch für ausgezeichnete Richtungen. Welche sind das, und was geschieht bei
+anderen?
+
+\begin{satz}[Hauptträgheitsachsen]\index{Hauptträgheitsachsen}
+Jeder starre Körper besitzt (mindestens) drei aufeinander senkrechte
+\emph{Hauptträgheitsachsen} durch den Schwerpunkt. Die zugehörigen
+Trägheitsmomente $I_1, I_2, I_3$ heissen \emph{Hauptträgheitsmomente}\index{Hauptträgheitsmomente}. Bei
+Drehung um eine Hauptträgheitsachse ist $\vec L\parallel\vec\omega$, und eine
+freie Drehung um sie ist möglich.
+\end{satz}
+
+Häufig sind die Hauptträgheitsachsen Symmetrieachsen. Für einen Quader mit
+$a<b<c$ sind sie die Achsen parallel zu den Kanten, mit (\cref{bsp:quader})
+\begin{equation*}
+  I_1 = \tfrac1{12}m(b^2+c^2) > I_2 = \tfrac1{12}m(a^2+c^2)
+  > I_3 = \tfrac1{12}m(a^2+b^2) .
+\end{equation*}
+Die freie Drehung um die Achsen mit dem grössten und dem
+kleinsten Trägheitsmoment ist stabil, jene um die Achse mit dem
+\emph{mittleren} Trägheitsmoment dagegen instabil: Der Körper beginnt zu
+taumeln.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/hauptachsen}
+\caption{Hauptträgheitsachsen eines Quaders mit $a<b<c$: $I_1 > I_2 > I_3$. Die Drehung um die Achse mit dem mittleren Trägheitsmoment $I_2$ ist instabil.}
+\label{fig:hauptachsen}
+\end{figure}
+
+\experiment{Geworfener Ziegelstein; Video eines Tests auf der ISS.}
+
+\begin{definition}[Unwucht]\index{Unwucht}
+Eine in Lagern gehaltene Drehung hat eine
+\begin{itemize}
+  \item \emph{statische Unwucht}\index{Unwucht!statische}, wenn die Drehachse nicht durch den
+        Schwerpunkt geht,
+  \item \emph{dynamische Unwucht}\index{Unwucht!dynamische}, wenn die Drehachse keine
+        Hauptträgheitsachse ist.
+\end{itemize}
+\end{definition}
+
+Bei dynamischer Unwucht ist $\vec L\nparallel\vec\omega$. Da die Achse
+$\uv\omega$ festgehalten wird, läuft $\vec L$ mit dem Körper um und ist nicht
+konstant; die Lager müssen das Drehmoment $\vec M = \dot{\vec L}$ aufbringen.
+Allgemein hängen $\vec L$ und $\vec\omega$ über den \emph{Trägheitstensor}\index{Trägheitstensor}
+zusammen, eine symmetrische $3\times3$-Matrix:
+\begin{equation}
+  \vec L = \mathsf I\,\vec\omega,\qquad
+  \mathsf I \;\xrightarrow{\text{Hauptachsen}}\;
+  \begin{pmatrix} I_1&0&0\\0&I_2&0\\0&0&I_3\end{pmatrix} .
+\end{equation}
+Die Hauptträgheitsachsen sind die Eigenvektoren von $\mathsf I$. Dass es stets
+drei aufeinander senkrechte gibt, ist der Spektralsatz für symmetrische
+Matrizen (\cref{sec:matrizen}). Im Hauptachsensystem ist
+\begin{equation*}
+  \vec L = (I_1\omega_1,\ I_2\omega_2,\ I_3\omega_3)^\top ,
+\end{equation*}
+und $\vec L\parallel\vec\omega$
+gilt genau dann, wenn $\vec\omega$ längs einer Hauptachse liegt (oder zwei
+Hauptträgheitsmomente gleich sind und $\vec\omega$ in deren Ebene liegt).
+
+\paragraph{Stabilität der freien Drehung.}
+Die Stabilitätsaussage für die freie Drehung lässt sich aus den
+Erhaltungssätzen begründen. Ohne äusseres Drehmoment sind im
+körperfesten Hauptachsensystem
+\begin{equation*}
+  L^2 = L_1^2 + L_2^2 + L_3^2
+  \qquad\text{und}\qquad
+  2T = \frac{L_1^2}{I_1} + \frac{L_2^2}{I_2} + \frac{L_3^2}{I_3}
+\end{equation*}
+konstant. Der Vektor $(L_1,L_2,L_3)$ liegt also zugleich auf einer Kugel und
+auf einem Ellipsoid, und er kann nur längs ihrer Schnittkurve wandern.
+\begin{itemize}
+  \item \emph{Grösstes oder kleinstes Trägheitsmoment (stabil).} Für eine
+        Drehung nahe dieser Achse sind die Schnittkurven kleine geschlossene
+        Kurven um die Achse: $\vec L$ bleibt in ihrer Nähe.
+  \item \emph{Mittleres Trägheitsmoment (instabil).} Kugel und Ellipsoid
+        schneiden sich in zwei sich kreuzenden Kurven, und benachbarte
+        Schnittkurven führen weit von der Achse weg. Eine kleine Störung
+        genügt dann, um die Drehachse im Körper umzuklappen.
+\end{itemize}
+
+\experiment{Unwucht.}
+
+\subsection{Kräftefreier und schwerer Kreisel}
+\label{sec:kreisel-bewegung}
+
+Ein rasch rotierender Kreisel hat einen grossen Drehimpuls in Richtung seiner
+Figurenachse. Was bewirkt ein Drehmoment, etwa durch die Gewichtskraft, wenn
+der Kreisel nicht im Schwerpunkt unterstützt ist?
+
+\experiment{Kreisel-Gyroskop.}
+
+Man beobachtet:
+\begin{enumerate}[label=(\Roman*)]
+  \item Ohne Belastung ist die Lage der Kreiselachse ungewöhnlich stabil.
+  \item Unter Belastung dreht sich die Kreiselachse langsam um die Vertikale
+        (\emph{Präzession}\index{Präzession}).
+  \item Nach einem Stoss führt die Achse zusätzlich eine Nickbewegung aus
+        (\emph{Nutation}\index{Nutation}).
+\end{enumerate}
+
+\paragraph{(I) Kräftefreier Kreisel.}
+Wirkt kein äusseres Drehmoment (schwerelos, kardanisch aufgehängt oder im
+Schwerpunkt unterstützt), so ist $\vec L$ nach dem Drallsatz konstant, und
+bei Drehung um eine Hauptachse gilt $\vec L\parallel\vec\omega$: Die Achse
+behält ihre Richtung im Raum. Darauf beruhen Kreisel zur Navigation.
+
+\paragraph{(II) Schwerer Kreisel.}
+Ist der Kreisel nicht im Schwerpunkt unterstützt, so erzeugt die im
+Schwerpunkt angreifende Gewichtskraft bezüglich des Auflagepunkts das
+Drehmoment
+\begin{equation*}
+  \vec M_G = \vec r_S\times\vec F_G .
+\end{equation*}
+Es steht senkrecht auf $\vec F_G$ und auf der Kreiselachse, also senkrecht
+auf $\vec L$.
+
+\schritt{Folge}Wegen $\dot{\vec L} = \vec M_G \perp\vec L$ ändert sich nur die
+Richtung, nicht der Betrag von $\vec L$: Die dauernd wirkende Kraft zieht
+$\vec L$ auf einem Kreis herum.
+
+\schritt{Präzessionsfrequenz}Für eine horizontale Kreiselachse mit Schwerpunktsabstand $d$ ändert
+sich $\vec L$ in der Zeit $\dd t$ um $\dd\vec L = \vec M\,\dd t$ senkrecht zu
+$\vec L$. Die Spitze von $\vec L$ bewegt sich also auf einem Kreis vom Radius
+$L$, und mit der Definition des Bogenmasses dreht sich $\vec L$ um den Winkel
+\begin{equation*}
+  \dd\varphi = \frac{\abs{\dd\vec L}}{L} = \frac{M\,\dd t}{L} ;
+\end{equation*}
+mit $M = mgd$ und $L = I\omega$ ist die Präzessionsfrequenz
+\begin{equation}
+  \omega_\tx{P} = \frac{M}{L} = \frac{mgd}{I\omega} .
+\end{equation}
+Je schneller der Kreisel rotiert, desto langsamer präzediert er; ohne
+Eigendrehung ($L\to0$) würde er einfach umkippen.
+
+\schritt{Kontrolle}Einheit
+$\si{N.m}/(\si{kg.m^2/s}) = \si{1/s}$.
+
+Die Rechnung setzt voraus, dass $\vec L$ längs der Kreiselachse liegt und den
+Betrag $I\omega$ hat. Tatsächlich trägt auch die Präzession selbst zum
+Drehimpuls bei, mit einem Anteil der Grössenordnung $I'\omega_\tx P$ (mit dem
+Trägheitsmoment $I'$ bezüglich der vertikalen Achse). Dieser ist gegenüber
+$I\omega$ vernachlässigbar, solange $\omega_\tx P\ll\omega$ gilt, also
+$\omega^2\gg mgd/I$. Die Formel beschreibt somit den \emph{schnellen}
+Kreisel; für langsame Eigendrehung braucht es die vollständigen
+Bewegungsgleichungen, und die Bewegung geht in Kippen über.
+
+Dass der Kreisel nicht umfällt, ist dieselbe Situation wie bei der gleichförmigen Kreisbewegung (\cref{sec:kreis-gleichfoermig}).
+Dort steht die Kraft senkrecht auf dem Impuls und ändert nur seine Richtung;
+der Körper fällt nicht ins Zentrum, sondern läuft im Kreis. Hier steht das
+Drehmoment senkrecht auf dem Drehimpuls und ändert nur dessen Richtung; die
+Achse kippt nicht, sondern läuft im Kreis. In beiden Fällen bewirkt eine
+Ursache eine Änderung in \emph{ihrer} Richtung, und diese steht senkrecht zum
+bereits vorhandenen Vektor.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/kreisel}
+\caption{Schwerer Kreisel: Die Gewichtskraft erzeugt bezüglich des Auflagepunkts das Drehmoment $\vec M\perp\vec L$. Es ändert nur die Richtung von $\vec L$, und die Kreiselachse präzediert.}
+\label{fig:kreisel}
+\end{figure}
+
+\paragraph{(III) Nutation.}
+Vor einem Stoss ist $\vec L$ erhalten und parallel zu $\vec\omega$. Nach dem
+Stoss ist $\vec L$ wieder erhalten (mit neuem Wert), aber im Allgemeinen nicht
+mehr parallel zu $\vec\omega$. Die momentane Drehachse läuft dann um die
+Richtung des Drehimpulses um.
+
+% ----------------------------------------------------------------------
+\section{Rollende Körper}
+\label{sec:rollen}
+% ----------------------------------------------------------------------
+
+Rollen verbindet Translation und Rotation durch eine Zwangsbedingung: Rutscht
+der Körper nicht, so ist die Geschwindigkeit des Schwerpunkts an die
+Winkelgeschwindigkeit gekoppelt. Damit lässt sich die Bewegung mit einer
+einzigen Koordinate beschreiben.
+
+Für einen Körper mit kreisförmigem Querschnitt (Radius $R$), etwa ein Rad, ist
+$\vec r = \vec r_S + \vec r\,'$ und
+$\vec v = \vec v_S + \vec\omega\times\vec r\,'$.
+
+\begin{satz}[Rollbedingung]\index{Rollbedingung}
+\label{satz:rollbedingung}
+Ein Rad \emph{rollt ohne zu gleiten}, wenn der Weg der Nabe gleich der
+abgerollten Bogenlänge ist:
+\begin{equation*}
+  \abs{\Delta\vec r_S} = \Delta x_S = \Delta s = R\,\Delta\varphi .
+\end{equation*}
+Daraus folgt
+\begin{equation}
+  v_S = \dv{s}{t} = R\,\dv{\varphi}{t} = \omega R ,
+  \qquad a_S = \dot v_S = \alpha R .
+\end{equation}
+Der Kontaktpunkt ist dann momentan in Ruhe, der oberste Punkt bewegt sich mit
+$2v_S$.
+\end{satz}
+
+Die letzte Aussage folgt aus $\vec v = \vec v_S + \vec\omega\times\vec r\,'$:
+Für den Kontaktpunkt ($\vec r\,' = -R\,\uv y$) zeigt
+$\vec\omega\times\vec r\,'$ entgegen $\vec v_S$ und hat den Betrag
+$\omega R = v_S$; für den obersten Punkt ($\vec r\,' = +R\,\uv y$) zeigt er in
+Richtung $\vec v_S$:
+\begin{equation*}
+  v_\tx{Kontakt} = v_S - \omega R = 0 ,\qquad
+  v_\tx{oben} = v_S + \omega R = 2v_S .
+\end{equation*}
+
+Weil der Kontaktpunkt ruht, kann man das Rollen auch als \emph{reine Drehung}\index{Drehung, reine}
+um den momentanen Kontaktpunkt $K$ auffassen: Jeder Punkt des Rades bewegt sich
+im Augenblick senkrecht zu seiner Verbindungslinie mit $K$, mit einer
+Geschwindigkeit proportional zum Abstand von $K$ (\cref{fig:rollen}). Beide
+Bilder müssen dieselbe kinetische Energie liefern, und der Satz von Steiner
+bestätigt das: Mit $I_K = I_S + mR^2$ und $v_S = \omega R$ ist
+$\frac12I_K\omega^2 = \frac12I_S\omega^2 + \frac12mv_S^2$.
+
+Dasselbe Ergebnis folgt aus einem vollen Umlauf: In einer Umlaufzeit $T$ rückt die Nabe um den Umfang
+$\Delta s_T = 2\pi R$ vor, von einem Kontakt des markierten Punkts mit dem
+Boden zum nächsten. Also ist
+\begin{equation*}
+  v_S = \frac{\abs{\Delta\vec r_S}}{T} = \frac{\Delta s_T}{T}
+  = \frac{2\pi}{T}\,R = \omega R .
+\end{equation*}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/rollbedingung}
+\caption{Rollbedingung: Zwischen $t_1$ und $t_2$ dreht sich das Rad um
+$\Delta\varphi$. Die Nabe rückt um $\Delta x_S$ vor, und die dabei abgerollte
+Bogenlänge $\Delta s = R\,\Delta\varphi$ (grün) liegt Stück für Stück auf dem
+Boden. Der rot markierte Punkt war zur Zeit $t_1$ der Kontaktpunkt.}
+\label{fig:rollbedingung}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/rollen}
+\caption{Rollen ohne Gleiten als Überlagerung von Translation mit $\vec v_S$ und Rotation mit $\omega R = v_S$: Der Kontaktpunkt ruht, der oberste Punkt bewegt sich mit $2v_S$. Die Geschwindigkeiten wachsen linear mit dem Abstand vom Kontaktpunkt.}
+\label{fig:rollen}
+\end{figure}
+
+Wann kommt Rollen zustande und wann nicht? Man unterscheidet die folgenden
+Fälle (\cref{fig:rollfaelle}):
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Gleiten ohne Rotation}, etwa mit angezogener Handbremse auf Eis:
+        $\omega = 0$, alle Punkte bewegen sich mit $v_S$, also
+        $\vec v_\tx{unten} = \vec v_\tx{oben} = \vec v_S$.
+  \item \emph{Rotation ohne Fortbewegung}, etwa beim Anfahren auf Eis mit
+        durchdrehenden Rädern: $v_S = 0$, aber $\omega$ wächst an; oben und
+        unten ist $\abs v = \omega R$, in entgegengesetzter Richtung.
+  \item \emph{Rollen ohne Gleiten}\index{Rollen}: Translation des Schwerpunkts und Rotation
+        um ihn, $\vec v = \vec v_S + \vec\omega\times\vec r\,'$ mit
+        $\abs{\vec\omega\times\vec r\,'} = \omega R = v_S$ am Umfang. Unten
+        heben sich beide Anteile auf, $v = 0$; oben addieren sie sich,
+        $v = 2v_S$; seitlich steht die Geschwindigkeit schräg
+        (\cref{fig:rollen}). Dieselbe Geschwindigkeitsverteilung zeigt eine
+        Raupenkette (\cref{fig:raupe}): Das untere Kettenstück ruht auf dem
+        Boden, das obere bewegt sich mit $2v_S$, das Fahrzeug selbst mit
+        $v_S$.
+  \item \emph{Rollen mit Rutschen}, etwa beim Beschleunigen auf nasser
+        Strasse mit schlechtem Kontakt zum Boden: $\omega \ne 0$, aber
+        $v_S \ne \omega R$, und der Kontaktpunkt bewegt sich,
+        $v_\tx{unten} \ne 0$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/rollfaelle}
+\caption{Geschwindigkeiten am Rad in den vier Fällen. Rot markiert ist der
+Kontaktpunkt: Nur beim Rollen ohne Gleiten (iii) ruht er. Bei (iv) dreht das
+Rad schneller, als es der Fortbewegung entspricht, und der Kontaktpunkt
+rutscht nach hinten.}
+\label{fig:rollfaelle}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/raupe}
+\caption{Raupenkette: Das Kettenstück am Boden (orange)
+ruht, das obere Kettenstück (blau) bewegt sich doppelt so schnell wie das
+Fahrzeug. In der Zeit, in der die Raupe um $\Delta x$ vorrückt, wandert ein
+Punkt der oberen Kette um $2\Delta x$.}
+\label{fig:raupe}
+\end{figure}
+
+\begin{beispiel}[Wettrollen]
+\label{bsp:wettrollen}
+Ein Körper (Masse $m$, Radius $R$, Trägheitsmoment $I_S$) rollt aus der Ruhe
+ohne Gleiten eine schiefe Ebene um die Höhe $h$ hinunter.
+
+\schritt{Gesucht}Geschwindigkeit und Beschleunigung des Schwerpunkts.
+
+\schritt{Idee}Die Haftreibung am Kontaktpunkt verrichtet keine Arbeit, weil dieser ruht
+(\cref{satz:rollbedingung}); die Normalkraft steht senkrecht auf dem Weg.
+Deshalb bleibt die mechanische Energie erhalten, und mit
+\cref{satz:T-starr} lautet die Energiebilanz
+\begin{equation*}
+  mgh = \tfrac12mv_S^2 + \tfrac12I_S\omega^2 .
+\end{equation*}
+\schritt{Geschwindigkeit}Mit der Rollbedingung $\omega = v_S/R$ wird
+$\tfrac12I_S\omega^2 = \tfrac12\frac{I_S}{R^2}v_S^2$, und Ausklammern von
+$\tfrac12mv_S^2$ ergibt
+\begin{equation*}
+  mgh = \tfrac12mv_S^2\Bigl(1 + \frac{I_S}{mR^2}\Bigr)
+  \quad\Longrightarrow\quad
+  v_S^2 = \frac{2gh}{1 + I_S/(mR^2)} .
+\end{equation*}
+\schritt{Beschleunigung}Längs der Ebene (Neigungswinkel $\theta$) ist der Weg $s = h/\sin\theta$.
+Die Beschleunigung ist konstant (alle Kräfte sind konstant); dann folgt aus
+$v_S = a_St$ und $s = \tfrac12a_St^2$ durch Elimination von $t$ die Beziehung
+$v_S^2 = 2a_Ss$, also
+\begin{equation*}
+  a_S = \frac{v_S^2}{2s} = \frac{g\sin\theta}{1 + I_S/(mR^2)} ,
+\end{equation*}
+also kleiner als beim reibungsfreien Gleiten ($a = g\sin\theta$).
+
+\schritt{Deutung}Der Anteil der Rotationsenergie hängt nur von $I_S/(mR^2)$ ab, nicht von Masse
+oder Radius. Die Vollkugel ($\frac25$) ist daher schneller als der Vollzylinder
+($\frac12$), dieser schneller als der Hohlzylinder ($1$).
+
+Der Grund liegt in der Aufteilung der Energie: Alle Körper gewinnen dieselbe
+Energie $mgh$, müssen aber einen Teil davon in die Drehung stecken. Beim
+Hohlzylinder sitzt alle Masse aussen; bei ihm geht genau die Hälfte in die
+Rotation. Der Grenzfall $I_S\to0$ ist das reibungsfreie Gleiten mit
+$a_S = g\sin\theta$.
+
+Dasselbe Ergebnis liefern die Bewegungsgleichungen, und diese zeigen
+zusätzlich, welche Haftreibung nötig ist. Mit $k = I_S/(mR^2)$ lauten
+Schwerpunktsatz längs der Ebene und Drallsatz um die Achse durch $S$
+\begin{equation*}
+  m a_S = mg\sin\theta - F_\tx H ,
+  \qquad
+  I_S\,\alpha = F_\tx H R ,
+\end{equation*}
+denn nur die Haftreibung $F_\tx H$ hat bezüglich $S$ einen Hebelarm. Mit
+$\alpha = a_S/R$ folgt $F_\tx H = k\,m a_S$ und daraus wieder
+$a_S = g\sin\theta/(1+k)$. Die erforderliche Haftreibung ist
+\begin{equation*}
+  F_\tx H = \frac{k}{1+k}\,mg\sin\theta
+  \;\le\; \mu_\tx H\,mg\cos\theta
+  \quad\Longleftrightarrow\quad
+  \tan\theta \le \frac{1+k}{k}\,\mu_\tx H .
+\end{equation*}
+Auf einer steileren Ebene rutscht der Körper, und die Rollbedingung gilt nicht
+mehr. Ohne Haftreibung ($\mu_\tx H = 0$) gibt es kein Drehmoment um $S$, und der
+Körper gleitet ohne zu rotieren.
+\end{beispiel}
+
+\experiment{Rollende Körper.}
+
+\subsection{Rollreibung}
+\label{sec:rollreibung}
+
+Nach der Rollbedingung ruht der Kontaktpunkt; die Haftreibung verrichtet
+deshalb keine Arbeit. Ein rollendes Rad kommt trotzdem zur Ruhe. Woher stammt
+der Energieverlust?
+
+\paragraph{Haftreibung ist nicht Rollreibung.}
+Damit ein Fahrzeug beschleunigen oder bremsen kann, braucht es Haftreibung
+zwischen Reifen und Strasse; das Antiblockiersystem (ABS) stellt beim Bremsen
+auf rutschiger Strasse immer wieder die Rollbedingung her, weil
+$\mu_\tx{H} > \mu_\tx{G}$.
+
+Die Haftreibung ist aber \emph{nicht} die
+Rollreibung: Ihr Grenzwert $\mu_\tx{H}F_N$ mit $\mu_\tx{H}\approx0.8$--$1.0$
+entspricht etwa der Gewichtskraft. Ein stehendes Auto mit blockierten Reifen
+lässt sich deshalb von Hand nicht schieben, im Leerlauf rollt es dagegen bei
+\SI{5}{km/h} noch etwa \SI{10}{m} weit.
+
+\begin{definition}[Rollreibung]\index{Rollreibung}
+Die \emph{Rollreibungskraft}\index{Reibung!Roll-} hat dieselbe Form wie die Gleitreibung,
+\begin{equation}
+  \vec F_\tx{Roll} = -\mu_\tx{Roll}\,F_N\,\uv v,
+\end{equation}
+mit einem viel kleineren Koeffizienten, für Autoreifen auf Asphalt
+$\mu_\tx{Roll}\approx0.01$, also etwa hundertmal kleiner als $\mu_\tx{H}$.
+\end{definition}
+
+Das passt zum rollenden Auto: Bremst allein die Rollreibung auf ebener
+Strasse ($F_N = mg$), so ist nach $F = ma$ die Verzögerung konstant,
+\begin{equation*}
+  a = \frac{\mu_\tx{Roll}F_N}{m} = \mu_\tx{Roll}\,g .
+\end{equation*}
+Wie beim Wettrollen gilt
+dann $v^2 = 2as$, und der Bremsweg aus $v = \SI{5}{km/h} \approx \SI{1.4}{m/s}$
+beträgt
+\begin{equation*}
+  s = \frac{v^2}{2\mu_\tx{Roll}\,g}
+  = \frac{(\SI{1.4}{m/s})^2}{2\cdot0.01\cdot\SI{9.81}{m/s^2}} \approx \SI{10}{m} .
+\end{equation*}
+
+\begin{bemerkung}[Ursprung der Rollreibung]
+Die Haftreibung am Kontaktpunkt verrichtet keine Arbeit («zero-work
+force»), denn nach der Rollbedingung ruht der Fusspunkt des Rades.
+
+Die Dissipation entsteht vor allem im Reifen: Beim stehenden Rad ist die Verteilung der Normalkraft symmetrisch
+unter dem Schwerpunkt. Beim rollenden Rad verformt sich die Auflagefläche, und
+die Normalkraftverteilung verschiebt sich nach vorn; das erzeugt ein bremsendes
+Drehmoment, und die Verformungsarbeit am Gummi wird in Wärme umgewandelt.
+Metallräder auf Schienen verformen sich weniger; sie haben eine deutlich
+kleinere Rollreibung, aber auch eine kleinere Haftreibung.
+\end{bemerkung}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/reifen}
+\caption{Normalkraftverteilung unter einem Reifen: (a) symmetrisch beim stehenden Rad, (b) nach vorne verschoben beim rollenden Rad. Das entstehende Drehmoment bremst die Rotation.}
+\label{fig:reifen}
+\end{figure}
+
+% ----------------------------------------------------------------------
+\rueckblick
+
+Der starre Körper ist ein System von Massenpunkten mit festen Abständen. Er
+hat sechs Freiheitsgrade: drei für die Lage des Schwerpunkts und drei für die
+Orientierung. Entsprechend genügen zwei Vektorgleichungen, der
+Schwerpunktsatz $M\dot{\vec v}_S = \vec F$ und der Drallsatz
+$\dot{\vec L} = \vec M$, zur Beschreibung seiner Bewegung. Statisches
+Gleichgewicht verlangt deshalb das Verschwinden von Kraft \emph{und}
+Drehmoment, und über die Stabilität entscheidet die Krümmung der potentiellen
+Energie in der Gleichgewichtslage.
+
+Wie ein Körper auf ein Drehmoment reagiert, bestimmt das Trägheitsmoment
+$I = \int r_\perp^2\,\dd m$. Es hängt nicht nur von der Masse ab, sondern
+von ihrer Verteilung relativ zur Achse, und zwar quadratisch im Abstand. Die
+Rotationsenergie $\frac12I\omega^2$ und der Drehimpuls $I\omega$ entsprechen
+$\frac12Mv^2$ und $Mv$; der Satz von Steiner verschiebt die Achse, indem er
+die Schwerpunktsbewegung abspaltet.
+
+Die Analogie zur Translation gilt aber nur für eine feste Achse. Im
+Allgemeinen sind $\vec L$ und $\vec\omega$ nicht parallel, und nur für die
+Hauptträgheitsachsen gilt $\vec L = I\vec\omega$. Beim Kreisel ändert ein
+Drehmoment senkrecht zu $\vec L$ nur die Richtung des Drehimpulses; das ist
+die Präzession. Rollen ist schliesslich eine Kopplung von Translation und
+Rotation durch die Bedingung $v_S = \omega R$; die Haftreibung leistet
+dabei keine Arbeit, die Energieverluste entstehen durch Verformung.
+
+Alle bisherigen Bewegungen waren entweder gleichförmig, beschleunigt oder
+liefen auf eine Ruhelage zu. Wird ein Körper aus einer stabilen
+Gleichgewichtslage ausgelenkt, so entsteht eine rücktreibende Kraft, und er
+bewegt sich periodisch um diese Lage. Diese Schwingungen sind Gegenstand des
+letzten Kapitels der Mechanik.
+
+\begin{formeluebersicht}
+\fu{Schwerpunkt}{$\vec r_S = \frac1M\int\vec r\,\dd m$}
+  {Gewichtskraft greift im Schwerpunkt an (homogenes Feld)}{sec:starr-schwerpunkt}
+\fu{Statisches Gleichgewicht}{$\sum\vec F_i = \vec0$ \ und \ $\sum\vec M_i = \vec0$}
+  {starrer Körper in Ruhe; Bezugspunkt beliebig}{satz:statik}
+\fu{Kräftepaar}{$\vec M = -\vec r_{12}\times\vec F_1$, Betrag $Fd$}
+  {vom Bezugspunkt unabhängig}{def:kraeftepaar}
+\fu{Stabilität}{stabil bei Minimum, labil bei Maximum von $U$}
+  {konservative Kräfte; Schwerefeld: Höhe von $S$}{def:stabilitaet}
+\fu{Trägheitsmoment}{$I_A = \int r_\perp^2\,\dd m$}
+  {bezüglich einer festen Achse $A$}{def:traegheitsmoment}
+\fu{Satz von Steiner}{$I_A = I_S + ma^2$}
+  {parallele Achsen, eine durch den Schwerpunkt}{satz:steiner}
+\fu{Einige Trägheitsmomente}{Vollzylinder $\tfrac12mR^2$, Vollkugel $\tfrac25mR^2$, Stab $\tfrac1{12}ml^2$}
+  {homogen, Achse durch $S$ (Tabelle)}{tab:traegheitsmomente}
+\fu{Kinetische Energie}{$T = \tfrac12Mv_S^2 + \tfrac12I_S\omega^2$}
+  {Drehachse durch $S$ mit fester Richtung}{satz:T-starr}
+\fu{Drehung um feste Achse}{$L_z = I\omega$, \ $M_z = I\alpha$}
+  {Achse fest; $\vec L\parallel\vec\omega$ nur um Hauptachsen}{sec:starr-drehimpuls}
+\fu{Hauptträgheitsachsen}{$\vec L = I_i\vec\omega$ für $\vec\omega$ längs Achse $i$}
+  {freie Drehung stabil nur um $I_\tx{max}$ und $I_\tx{min}$}{sec:hauptachsen}
+\fu{Präzession}{$\omega_\tx P = \dfrac{mgd}{I\omega}$}
+  {schneller Kreisel, $L$ gross gegen Präzessionsanteil}{sec:kreisel-bewegung}
+\fu{Rollbedingung}{$v_S = \omega R$, \ $a_S = \alpha R$}
+  {Rollen ohne Gleiten; Kontaktpunkt ruht}{satz:rollbedingung}
+\fu{Rollen auf der schiefen Ebene}{$a = \dfrac{g\sin\alpha}{1 + I_S/(mR^2)}$}
+  {ohne Gleiten, Rollreibung vernachlässigt}{bsp:wettrollen}
+\end{formeluebersicht}
+
+% ----------------------------------------------------------------------
+\verstaendnisfragen
+\begin{fragen}
+\frage{k5-1}{Eine Vollkugel, ein Vollzylinder und ein dünnwandiger Hohlzylinder
+  rollen aus der Ruhe dieselbe schiefe Ebene hinab. In welcher Reihenfolge
+  kommen sie unten an? Hängt das Ergebnis von Masse oder Radius ab?}
+\frage{k5-2}{Berechnen Sie das Trägheitsmoment eines dünnen Stabs (Masse $m$,
+  Länge $l$) um eine Achse durch ein Ende mit dem Satz von Steiner. Warum ist
+  das Trägheitsmoment um die Schwerpunktsachse das kleinste aller
+  Trägheitsmomente um parallele Achsen?}
+\frage{k5-3}{Ein Stab (Masse $m$, Länge $l$) ist an einem Ende reibungsfrei
+  drehbar gelagert und wird aus der horizontalen Lage losgelassen. Wie gross
+  sind seine Winkelgeschwindigkeit und die Geschwindigkeit des freien Endes
+  beim Durchgang durch die Vertikale? Vergleichen Sie mit einem frei
+  fallenden Körper.}
+\frage{k5-4}{Formulieren Sie die Stabilitätsbedingung für einen Körper, der an
+  einem Punkt drehbar aufgehängt ist, mit der potentiellen Energie. Wann ist
+  ein stehender Körper auf einer Unterlage stabil?}
+\frage{k5-5}{Ein Kreisel mit horizontaler Achse ist an einem Ende unterstützt.
+  Wie ändert sich die Präzessionsfrequenz, wenn die Eigendrehung verdoppelt
+  wird? Warum kippt der Kreisel nicht?}
+\frage{k5-6}{Beim Rollen ohne Gleiten kann die Haftreibung einen Körper
+  beschleunigen oder abbremsen. Warum verrichtet sie trotzdem keine Arbeit, und
+  was bewirkt sie energetisch?}
+\end{fragen}
