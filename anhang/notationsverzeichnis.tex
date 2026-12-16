@@ -1,12 +1,14 @@
-\chapter*{Notation}
-\addcontentsline{toc}{chapter}{Notation}
-\markboth{Notation}{Notation}
+\chapter*{Notation und Symbolverzeichnis}
+\addcontentsline{toc}{chapter}{Notation und Symbolverzeichnis}
+\markboth{Notation und Symbolverzeichnis}{Notation und Symbolverzeichnis}
+
+\section*{Schreibweisen}
 
 {\small\singlespacing
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{@{}>{$}l<{$}p{0.62\linewidth}@{}}
+\begin{longtable}{@{}>{$}l<{$}p{0.66\linewidth}@{}}
 \toprule
-\text{Symbol} & Bedeutung \\
+\text{Zeichen} & Bedeutung \\
 \midrule
 \endhead
 \vec{a},\ a=\abs{\vec a} & Vektor und sein Betrag \\
@@ -15,53 +17,138 @@
 \er,\ \ephi & Einheitsvektoren in Polarkoordinaten (radial, tangential); auch $\uv r,\uv\varphi$ \\
 \dot{f},\ \ddot f & erste und zweite Ableitung nach der Zeit $t$ \\
 \dd s,\ \dd\vec r & skalares und vektorielles Wegelement \\
+\delta Q,\ \delta W & kleine Wärme- bzw.\ Arbeitsmenge (keine Änderung einer Zustandsgrösse) \\
 \Delta X & Differenz zwischen zwei Zuständen, $\Delta X = X_2 - X_1$ \\
 \mittel{X} & zeitlicher Mittelwert von $X$ \\
 \einh{X} & Einheit der Grösse $X$ \\
-\midrule
-\vec r(t) & Ortsvektor eines Massenpunkts \\
-\vec v,\ \vec a & Geschwindigkeit, Beschleunigung \\
-s & Bogenlänge (zurückgelegter Weg) \\
-\varphi,\ \omega,\ \alpha & Winkel, Winkelgeschwindigkeit, Winkelbeschleunigung \\
-\vec\omega & Winkelgeschwindigkeitsvektor, zeigt längs der Drehachse (Rechte-Hand-Regel) \\
-T & Umlaufdauer, Periode (Kap.~2, 6); kinetische Energie (Kap.~4--6) \\
-\midrule
-m,\ M & Masse eines Körpers, Gesamtmasse eines Systems \\
-\vec F,\ \vec F_\tx{res} & Kraft, resultierende Kraft \\
-\vec F_{1\to2} & Kraft, die Körper~1 auf Körper~2 ausübt \\
-\vec p = m\vec v & Impuls \\
-\vec r_S & Ortsvektor des Schwerpunkts \\
-\IS,\ \BS & Inertialsystem, (beschleunigtes) Bezugssystem; gestrichene Grössen beziehen sich auf $\BS$ \\
-\vec R,\ \vec V,\ \vec A & Ort, Geschwindigkeit, Beschleunigung des Ursprungs von $\BS$ in $\IS$ \\
-g & Fallbeschleunigung an der Erdoberfläche, $g \approx \SI{9.81}{m/s^2}$ \\
-\vec g(\vec r) & Gravitationsfeld \\
-D & Federkonstante (Federhärte) \\
-\mu_\tx{H},\ \mu_\tx{G} & Haft- und Gleitreibungskoeffizient \\
-\eta,\ \rho & Viskosität, Dichte \\
-\midrule
-E,\ W,\ P & Energie, Arbeit, Leistung \\
-T,\ U & kinetische Energie, potentielle Energie \\
-\grad & Nabla-Operator \\
-\midrule
-\vec L,\ \vec M & Drehimpuls, Drehmoment \\
-I,\ I_S,\ I_A & Trägheitsmoment (bezüglich Schwerpunktsachse, Achse $A$) \\
-\mu & reduzierte Masse, $1/\mu = 1/m_1 + 1/m_2$ \\
-\varepsilon,\ p,\ a,\ b & numerische Exzentrizität, Halbparameter, Halbachsen einer Ellipse \\
-V_\tx{eff} & effektives Potential \\
-\mu_\tx{Roll} & Rollreibungskoeffizient \\
-\midrule
-\omega_0,\ \omega & Eigenkreisfrequenz, Kreisfrequenz der gedämpften Schwingung \\
-\delta,\ b & Abklingkonstante $\delta = b/2m$, Reibungskoeffizient \\
-Q & Gütefaktor \\
-\midrule
-p,\ V,\ T & Druck, Volumen, absolute Temperatur (Kap.~7) \\
-N,\ \nu & Teilchenzahl, Stoffmenge \\
-k_\tx B,\ R,\ N_\tx A & Boltzmann-Konstante, Gaskonstante $R = N_\tx Ak_\tx B$, Avogadro-Konstante \\
-U,\ Q,\ W & innere Energie, zugeführte Wärme, am System verrichtete Arbeit (Kap.~7) \\
-C,\ C_{V,\tx{mol}},\ C_{p,\tx{mol}} & Wärmekapazität, molare Wärmekapazitäten bei konstantem Volumen bzw.\ Druck \\
-f,\ \kappa & Zahl der Freiheitsgrade, Adiabatenkoeffizient $\kappa = C_p/C_V$ \\
-T_\tx h,\ T_\tx k & Temperaturen des heissen und des kalten Reservoirs \\
-\eta,\ \varepsilon & Wirkungsgrad, Leistungszahl (Kap.~7) \\
-S,\ \Omega & Entropie, Multiplizität \\
+X' & Grösse im (beschleunigten) Bezugssystem $\BS$ oder im Schwerpunktsystem \\
+X_A,\ X_E & Wert vor (Anfang) und nach (Ende) einem Vorgang, z.\,B.\ $v_{1,A}$ \\
 \bottomrule
+\end{longtable}}
+
+\section*{Symbole}
+
+Die Tabelle nennt zu jedem Symbol seine Bedeutung, die SI-Einheit und den
+Abschnitt, in dem es eingeführt wird. Einige Buchstaben stehen in
+verschiedenen Kapiteln für verschiedene Grössen (etwa $T$, $U$, $Q$, $p$,
+$\kappa$, $\eta$, $\varepsilon$); welche gemeint ist, geht aus dem
+Zusammenhang hervor. Abweichende Bezeichnungen der offiziellen Formelsammlung
+stehen in \cref{anh:formelsammlung}.
+
+{\small\singlespacing
+\renewcommand{\arraystretch}{1.05}
+\newcommand{\sym}[4]{$#1$ & #2 & #3 & \ref{#4} \\}
+\newcommand{\symgruppe}[1]{\midrule\multicolumn{4}{@{}l}{\textbf{#1}} \\*[2pt]}
+\begin{longtable}{@{}p{0.2\linewidth}p{0.47\linewidth}p{0.16\linewidth}r@{}}
+\toprule
+Symbol & Bedeutung & SI-Einheit & Abschn. \\
+\endfirsthead
+\toprule
+Symbol & Bedeutung & SI-Einheit & Abschn. \\
+\endhead
+\bottomrule
+\endlastfoot
+\symgruppe{Kinematik}
+\sym{\vec r,\ x,\ y,\ z}{Ortsvektor, kartesische Koordinaten}{\si{m}}{sec:ort}
+\sym{\Delta\vec r,\ s}{Verschiebung, Bogenlänge (zurückgelegter Weg)}{\si{m}}{sec:ort}
+\sym{t}{Zeit}{\si{s}}{sec:ort}
+\sym{\vec v,\ v}{Geschwindigkeit, Bahngeschwindigkeit}{\si{m/s}}{sec:geschwindigkeit}
+\sym{\vec a,\ a_\parallel,\ a_\perp}{Beschleunigung, Bahn- und Normalbeschleunigung}{\si{m/s^2}}{sec:beschleunigung}
+\sym{\varrho}{Krümmungsradius der Bahn}{\si{m}}{sec:kreis-beschleunigt}
+\sym{\alpha}{Abwurfwinkel, Neigungswinkel}{\si{rad}}{sec:schiefer-wurf}
+\sym{\varphi,\ R}{Drehwinkel (Bogenmass), Kreisradius}{\si{rad}, \si{m}}{sec:kreis-gleichfoermig}
+\sym{\omega,\ \vec\omega}{Winkelgeschwindigkeit, Winkelgeschwindigkeitsvektor}{\si{rad/s}}{sec:kreis-gleichfoermig}
+\sym{T,\ f}{Umlaufdauer, Frequenz}{\si{s}, \si{Hz}}{sec:kreis-gleichfoermig}
+\sym{\alpha}{Winkelbeschleunigung $\dot\omega$}{\si{rad/s^2}}{sec:kreis-beschleunigt}
+\sym{r,\ \varphi}{Polarkoordinaten}{\si{m}, \si{rad}}{sec:polar-allgemein}
+\symgruppe{Dynamik}
+\sym{m}{Masse}{\si{kg}}{sec:newton2}
+\sym{\vec F,\ \vec F_\tx{res}}{Kraft, resultierende Kraft}{\si{N}}{sec:newton2}
+\sym{\vec F_{1\to2}}{Kraft, die Körper~1 auf Körper~2 ausübt}{\si{N}}{sec:newton3}
+\sym{\vec p}{Impuls $m\vec v$}{\si{kg.m/s}}{sec:newton2-impuls}
+\sym{\vec F_G,\ \vec g,\ g}{Gewichtskraft, Fallbeschleunigung, $g\approx\SI{9.81}{m/s^2}$}{\si{N}, \si{m/s^2}}{sec:gewicht-feder}
+\sym{D}{Federkonstante (auch Richtgrösse des Torsionsdrahts)}{\si{N/m}}{sec:gewicht-feder}
+\sym{\vec F_N}{Normalkraft (Zwangskraft der Unterlage)}{\si{N}}{sec:zwangskraefte}
+\sym{\vec F_\tx H,\ \vec F_\tx{Gl}}{Haft- und Gleitreibungskraft}{\si{N}}{sec:reibung}
+\sym{\mu_\tx H,\ \mu_\tx G}{Haft- und Gleitreibungskoeffizient}{1}{sec:reibung}
+\sym{b}{Reibungskoeffizient bei laminarer Strömung, $\vec F_\tx R = -b\vec v$}{\si{kg/s}}{sec:reibung}
+\sym{\eta}{Viskosität}{\si{Pa.s}}{sec:reibung}
+\sym{c_w,\ A}{Widerstandsbeiwert, Querschnittsfläche}{1, \si{m^2}}{sec:reibung}
+\sym{\rho}{Dichte}{\si{kg/m^3}}{sec:reibung}
+\sym{V_\tx K}{eingetauchtes Volumen (Auftrieb)}{\si{m^3}}{sec:auftrieb}
+\sym{\IS,\ \BS}{Inertialsystem, (beschleunigtes) Bezugssystem}{}{sec:galilei}
+\sym{\vec R,\ \vec V,\ \vec A}{Ort, Geschwindigkeit, Beschleunigung des Ursprungs von $\BS$}{\si{m}, \si{m/s}, \si{m/s^2}}{sec:galilei}
+\sym{\vec F_\tx T}{Trägheitskraft $-m\vec A_0$}{\si{N}}{sec:traegheitskraft}
+\sym{\vec F_\tx{ZF},\ \vec F_\tx{Cor}}{Zentrifugal- und Corioliskraft}{\si{N}}{sec:rotierende-bs}
+\sym{\vec F_\tx{ZP}}{Zentripetalkraft}{\si{N}}{sec:rotierende-bs}
+\sym{G}{Gravitationskonstante, $\SI{6.674e-11}{N.m^2/kg^2}$}{\si{N.m^2/kg^2}}{sec:gravitation}
+\sym{m_E,\ r_E}{Erdmasse, Erdradius}{\si{kg}, \si{m}}{sec:gravitation}
+\sym{\vec g(\vec r)}{Gravitationsfeld}{\si{N/kg}}{sec:gravitation}
+\sym{\vec F_\tx{Gez}}{Gezeitenkraft}{\si{N}}{sec:gezeiten}
+\symgruppe{Erhaltungsgrössen}
+\sym{E}{Energie (Gesamtenergie)}{\si{J}}{sec:energie}
+\sym{W,\ W_{12}}{Arbeit (längs des Wegs von 1 nach 2)}{\si{J}}{sec:arbeit}
+\sym{P}{Leistung}{\si{W}}{sec:arbeit}
+\sym{T}{kinetische Energie (in Kap.~6: $E_\tx{kin}$)}{\si{J}}{sec:ekin}
+\sym{U}{potentielle Energie, Potentialfunktion}{\si{J}}{sec:potential}
+\sym{M,\ \vec r_S}{Gesamtmasse, Ortsvektor des Schwerpunkts}{\si{kg}, \si{m}}{sec:schwerpunkt}
+\sym{\mu}{reduzierte Masse, $1/\mu = 1/m_1 + 1/m_2$}{\si{kg}}{sec:sps}
+\sym{v_\tx{rel}}{Relativgeschwindigkeit; Ausströmgeschwindigkeit (Rakete)}{\si{m/s}}{sec:raketen}
+\sym{\vec L}{Drehimpuls $\vec r\times\vec p$}{\si{kg.m^2/s}}{sec:drehimpuls}
+\sym{\vec M}{Drehmoment $\vec r\times\vec F$}{\si{N.m}}{sec:drehimpuls}
+\sym{A}{überstrichene Fläche (Flächensatz)}{\si{m^2}}{sec:kepler}
+\sym{a,\ b,\ p}{grosse, kleine Halbachse, Halbparameter}{\si{m}}{sec:kepler}
+\sym{\varepsilon}{numerische Exzentrizität}{1}{sec:kepler}
+\sym{V_\tx{eff}}{effektives Potential}{\si{J}}{sec:veff}
+\symgruppe{Starre Körper}
+\sym{\vec M}{Drehmoment; Kräftepaar}{\si{N.m}}{sec:kraefte-drehmomente}
+\sym{I,\ I_A,\ I_S}{Trägheitsmoment (bezüglich Achse $A$, Schwerpunktsachse)}{\si{kg.m^2}}{sec:rot-energie}
+\sym{r_\perp}{Abstand von der Drehachse}{\si{m}}{sec:rot-energie}
+\sym{a}{Abstand paralleler Achsen (Steiner)}{\si{m}}{sec:steiner}
+\sym{I_1,\ I_2,\ I_3}{Hauptträgheitsmomente}{\si{kg.m^2}}{sec:hauptachsen}
+\sym{\omega_\tx P}{Präzessionskreisfrequenz}{\si{rad/s}}{sec:kreisel-bewegung}
+\sym{v_S,\ a_S}{Geschwindigkeit, Beschleunigung des Schwerpunkts}{\si{m/s}, \si{m/s^2}}{sec:rollen}
+\sym{\mu_\tx{Roll}}{Rollreibungskoeffizient}{1}{sec:rollreibung}
+\symgruppe{Schwingungen}
+\sym{\omega_0}{Eigenkreisfrequenz des ungedämpften Oszillators}{\si{rad/s}}{sec:ho}
+\sym{A_0,\ \varphi_0}{Amplitude, Nullphase}{\si{m}, \si{rad}}{sec:ho-allg-loesung}
+\sym{x_0,\ v_0}{Anfangsauslenkung, Anfangsgeschwindigkeit}{\si{m}, \si{m/s}}{sec:ho-allg-loesung}
+\sym{l,\ d}{Fadenlänge; Abstand Drehpunkt--Schwerpunkt}{\si{m}}{sec:pendel}
+\sym{E_\tx{kin}}{kinetische Energie ($T$ ist hier die Periode)}{\si{J}}{sec:ho-energie}
+\sym{\delta}{Abklingkonstante $b/(2m)$}{\si{1/s}}{sec:gedaempft}
+\sym{\omega}{Kreisfrequenz der gedämpften Schwingung}{\si{rad/s}}{sec:gedaempft}
+\sym{\kappa}{Abklingrate im Kriechfall, $\sqrt{\delta^2-\omega_0^2}$}{\si{1/s}}{sec:gedaempft}
+\sym{\tau_A,\ \tau_E}{Abklingzeit der Amplitude, der Energie}{\si{s}}{sec:energie-gedaempft}
+\sym{Q}{Gütefaktor}{1}{sec:energie-gedaempft}
+\sym{\Omega,\ F_0}{Kreisfrequenz und Amplitude der äusseren Kraft}{\si{rad/s}, \si{N}}{sec:erzwungen}
+\sym{A_\tx{os},\ \varphi_0}{Amplitude und Phase im stationären Zustand}{\si{m}, \si{rad}}{sec:erzwungen-loesung}
+\sym{\eta,\ \xi}{Frequenzverhältnis $\Omega/\omega_0$, Dämpfung $\delta/\omega_0$}{1}{sec:amplitudenresonanz}
+\sym{\Omega_\tx{res}}{Resonanzkreisfrequenz der Amplitude}{\si{rad/s}}{sec:amplitudenresonanz}
+\sym{P_\tx{ext}}{von der äusseren Kraft zugeführte Leistung}{\si{W}}{sec:erzwungen-energie}
+\sym{f_\tx S}{Schwebungsfrequenz}{\si{Hz}}{sec:schwebung}
+\sym{z_1,\ z_2}{Normalkoordinaten gekoppelter Pendel}{\si{m}}{sec:gekoppelt}
+\sym{\omega_1,\ \omega_2}{Normalkreisfrequenzen}{\si{rad/s}}{sec:gekoppelt}
+\symgruppe{Thermodynamik}
+\sym{p,\ V}{Druck, Volumen}{\si{Pa}, \si{m^3}}{sec:thermo-zustaende}
+\sym{N,\ \nu}{Teilchenzahl, Stoffmenge}{1, \si{mol}}{sec:thermo-zustaende}
+\sym{\vartheta}{Celsius-Temperatur}{\si{\celsius}}{sec:gasthermometer}
+\sym{T}{absolute Temperatur}{\si{K}}{sec:absolute-temperatur}
+\sym{Q}{(zugeführte) Wärme}{\si{J}}{sec:waermekapazitaet}
+\sym{C,\ c}{Wärmekapazität, spezifische Wärmekapazität}{\si{J/K}, \si{J/(kg.K)}}{sec:waermekapazitaet}
+\sym{C_\tx{mol}}{molare Wärmekapazität}{\si{J/(mol.K)}}{sec:waermekapazitaet}
+\sym{k_\tx B}{Boltzmann-Konstante, $\SI{1.381e-23}{J/K}$}{\si{J/K}}{sec:ideales-gas}
+\sym{N_\tx A}{Avogadro-Konstante, $\SI{6.022e23}{mol^{-1}}$}{\si{mol^{-1}}}{sec:ideales-gas}
+\sym{R}{Gaskonstante $N_\tx Ak_\tx B = \SI{8.314}{J/(mol.K)}$}{\si{J/(mol.K)}}{sec:ideales-gas}
+\sym{v_\tx{rms}}{quadratisch gemittelte Teilchengeschwindigkeit}{\si{m/s}}{sec:kinetische-gastheorie}
+\sym{f}{Zahl der Freiheitsgrade}{1}{sec:aequipartition}
+\sym{U}{innere Energie}{\si{J}}{sec:erster-hs}
+\sym{W}{am System verrichtete Arbeit}{\si{J}}{sec:erster-hs}
+\sym{C_{V,\tx{mol}},\ C_{p,\tx{mol}}}{molare Wärmekapazität bei konstantem Volumen, Druck}{\si{J/(mol.K)}}{sec:waermezufuhr}
+\sym{\kappa}{Adiabatenkoeffizient $C_p/C_V$}{1}{sec:waermezufuhr}
+\sym{T_\tx h,\ T_\tx k}{Temperatur des heissen, des kalten Reservoirs}{\si{K}}{sec:kreisprozesse}
+\sym{Q_\tx{zu},\ Q_\tx{ab}}{pro Umlauf aufgenommene, abgegebene Wärme (Beträge)}{\si{J}}{sec:kreisprozesse}
+\sym{\eta,\ \eta_\tx C}{Wirkungsgrad, Carnot-Wirkungsgrad}{1}{sec:kreisprozesse}
+\sym{\varepsilon_\tx{WP},\ \varepsilon_\tx{KS}}{Leistungszahl der Wärmepumpe, des Kühlschranks}{1}{sec:kreisprozesse}
+\sym{\Omega}{Multiplizität (Zahl der Mikrozustände)}{1}{sec:entropie}
+\sym{S}{Entropie}{\si{J/K}}{sec:entropie-statistisch}
 \end{longtable}}

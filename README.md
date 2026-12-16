@@ -54,7 +54,7 @@ Was das Skript zum Lernen bietet:
   Geschwindigkeit grün, Beschleunigung orange, Kraft rot, Drehgrössen violett).
 - **Kapitelübersicht, Rückblick und Formelübersicht (Kernformeln mit Gültigkeitsbedingungen)** in jedem Kapitel.
 - **Verständnisfragen** mit Lösungen im Anhang D.
-- **Stichwortverzeichnis**, Notationsverzeichnis und eine Gegenüberstellung
+- **Stichwortverzeichnis**, Symbolverzeichnis (mit SI-Einheiten) und eine Gegenüberstellung
   der Symbole mit der offiziellen Formelsammlung (Anhang C).
 - **Vorlesungsübersicht** (Anhang B): welche Vorlesung zu welchem Abschnitt
   gehört.
