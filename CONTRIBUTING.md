@@ -7,17 +7,17 @@ Danke für das Interesse am Skript! Es gibt zwei Arten mitzuhelfen.
 Der einfachste und wichtigste Beitrag: Fehler und Unklarheiten melden.
 
 - **Fehler** (falsche Formel, Vorzeichen, Tippfehler, Abbildung):
-  [Formular «Fehler im Skript»](https://github.com/physik1/Skript/issues/new?template=1-fehler.yml)
+  [Formular «Fehler im Skript»](https://github.com/physik1/Physik-Skript-HS26-Mitschrift/issues/new?template=1-fehler.yml)
 - **Verbesserungsvorschlag** (schwer verständlich, Zwischenschritt fehlt,
   Abbildung wäre hilfreich):
-  [Formular «Verbesserungsvorschlag»](https://github.com/physik1/Skript/issues/new?template=2-vorschlag.yml)
+  [Formular «Verbesserungsvorschlag»](https://github.com/physik1/Physik-Skript-HS26-Mitschrift/issues/new?template=2-vorschlag.yml)
 - **Fragen zum Stoff und Austausch:**
-  [Discussions](https://github.com/physik1/Skript/discussions)
+  [Discussions](https://github.com/physik1/Physik-Skript-HS26-Mitschrift/discussions)
 
 Bitte immer die Stelle angeben: gedruckte Seitenzahl (unten rechts),
 Abschnitt und Gleichungs- oder Abbildungsnummer, dazu den Stand auf der
 Titelseite («Vorlesung NN»). Vor dem Melden kurz unter
-[Issues](https://github.com/physik1/Skript/issues)
+[Issues](https://github.com/physik1/Physik-Skript-HS26-Mitschrift/issues)
 nachsehen, ob die Stelle schon gemeldet ist; dann dort ein 👍 oder einen
 Kommentar ergänzen.
 
