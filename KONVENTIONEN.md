@@ -38,8 +38,9 @@ Physik1_Skript_HS26.pdf        aktuelle Fassung (nach jeder Änderung neu kompil
    richtigen Stelle einfügen.
 3. Zeile in `anhang/b_vorlesungsuebersicht.tex` ergänzen und den Stand im
    `\date{...}` von `main.tex` nachführen.
-4. Neue Symbole im Notationsverzeichnis eintragen, neue mathematische Werkzeuge
-   im Anhang A.
+4. Neue Symbole im Symbolverzeichnis (`anhang/notationsverzeichnis.tex`) mit
+   Bedeutung, SI-Einheit und Abschnitt der Einführung eintragen, neue
+   mathematische Werkzeuge im Anhang A.
 5. Die `zusammenfassung` am Kapitelende nachführen und neue Begriffe mit
    `\index{...}` ins Stichwortverzeichnis aufnehmen.
 6. Jede neue Abbildung einzeln und im fertigen PDF auf Überlappungen prüfen.

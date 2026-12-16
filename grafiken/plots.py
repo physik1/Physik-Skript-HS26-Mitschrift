@@ -481,7 +481,8 @@ def daempfung():
     d = 0.15
     w = np.sqrt(1 - d**2)
     x1 = np.exp(-d * t) * (np.cos(w * t) + d / w * np.sin(w * t))
-    # Einhüllende des Schwingfalls: x1 = xhat e^{-dt} cos(wt - phi)
+    # Einhüllende des Schwingfalls: x1 = A0 e^{-dt} cos(wt - phi0),
+    # A0 = x0 sqrt(1 + (d/w)^2)
     xhat = np.sqrt(1 + (d / w)**2)
     # aperiodischer Grenzfall
     x2 = (1 + t) * np.exp(-t)
@@ -495,7 +496,7 @@ def daempfung():
     for s in (1, -1):
         ax.plot(t, s * xhat * np.exp(-d * t), color=HILF, lw=0.8,
                 ls=DASH_HILF, zorder=1,
-                label=r"Einhüllende $\pm\hat x\,e^{-\delta t}$"
+                label=r"Einhüllende $\pm A_0\,e^{-\delta t}$"
                 if s == 1 else None)
     ax.plot(t, x1, color=ORT, label=r"Schwingfall, $\delta = 0.15\,\omega_0$")
     ax.plot(t, x2, color=KRAFT, ls=(0, (5, 2.5)),
@@ -1047,20 +1048,22 @@ def pfeil_auf_kurve(ax, x, y, i, farbe, ms=7):
 
 def zustandsaenderungen():
     """pV-Diagramme: (a) isobar und isochor vom selben Startpunkt,
-    (b) Isotherme und Adiabate (kappa = 1.4) durch denselben Punkt."""
+    (b) Isotherme und Adiabate (kappa = 1.4) durch denselben Punkt.
+    Farben wie in der Zustandsfläche: Isotherme blau, Isochore grün;
+    Isobare orange, Adiabate rot."""
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(13.5 * CM, 4.8 * CM))
     fig.subplots_adjust(wspace=0.55)
     # (a)
     V1, p1, V2, p2 = 1.0, 1.0, 2.3, 2.0
     a1.set_xlim(0, 3.0)
     a1.set_ylim(0, 2.6)
-    a1.plot([V1, V2], [p1, p1], color=ORT, lw=1.3)
+    a1.plot([V1, V2], [p1, p1], color=BESCHL, lw=1.3)
     a1.plot([V1, V1], [p1, p2], color=GESCHW, lw=1.3)
-    pfeil_auf_kurve(a1, np.linspace(V1, V2, 50), np.full(50, p1), 30, ORT)
+    pfeil_auf_kurve(a1, np.linspace(V1, V2, 50), np.full(50, p1), 30, BESCHL)
     pfeil_auf_kurve(a1, np.full(50, V1), np.linspace(p1, p2, 50), 30,
                     GESCHW)
     a1.plot([V1], [p1], "o", color="black", ms=3)
-    a1.text(1.65, p1 + 0.1, "isobar", color=ORT, ha="center", va="bottom")
+    a1.text(1.65, p1 + 0.1, "isobar", color=BESCHL, ha="center", va="bottom")
     a1.text(V1 + 0.1, 1.55, "isochor", color=GESCHW, ha="left",
             va="center")
     a1.text(V1 + 0.08, p1 - 0.1, "Start", ha="left", va="top",
@@ -1079,11 +1082,11 @@ def zustandsaenderungen():
     a2.set_xlim(0, 3.2)
     a2.set_ylim(0, 2.6)
     p0 = 2.2
-    a2.plot(V, p0 / V, color=GESCHW, lw=1.3)
+    a2.plot(V, p0 / V, color=ORT, lw=1.3)
     a2.plot(V, p0 / V**k, color=KRAFT, lw=1.3)
     a2.plot([1.0], [p0], "o", color="black", ms=3)
     a2.text(2.85, p0 / 2.8, r"Isotherme $pV = \mathrm{const}$",
-            color=GESCHW, ha="left", va="bottom", fontsize=8)
+            color=ORT, ha="left", va="bottom", fontsize=8)
     a2.text(2.85, p0 / 2.8**k, r"Adiabate $pV^\kappa = \mathrm{const}$",
             color=KRAFT, ha="left", va="top", fontsize=8)
     for Vx, lab in ((1.0, r"$V_1$"), (2.8, r"$V_2$")):
@@ -1308,13 +1311,13 @@ def carnot():
         dx, dy, ha, va = off[kk]
         ax.annotate(kk, (x, y), xytext=(dx, dy), textcoords="offset points",
                     ha=ha, va=va)
-    Vm = (V1 + V2) / 2
+    Vm = V1 + 0.3 * (V2 - V1)
     ax.annotate(r"$Q_\mathrm{zu}$", xy=(Vm, c * Th / Vm + 0.05),
                 xytext=(Vm + 0.35, c * Th / Vm + 0.75), color=KRAFT,
                 ha="left", va="bottom",
                 arrowprops=dict(arrowstyle="-|>", color=KRAFT, lw=0.8,
                                 mutation_scale=7, shrinkA=1, shrinkB=1))
-    Vm = (V3 + V4) / 2
+    Vm = V3 + 0.3 * (V4 - V3)
     ax.annotate(r"$Q_\mathrm{ab}$", xy=(Vm, c * Tk / Vm - 0.03),
                 xytext=(Vm + 0.5, 0.07), color=ORT, ha="left", va="center",
                 arrowprops=dict(arrowstyle="<|-", color=ORT, lw=0.8,
