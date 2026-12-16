@@ -1,0 +1,124 @@
+name: Skript kompilieren
+
+# Bei jedem Push auf main:
+#   1. main.tex mit pdfLaTeX/latexmk kompilieren (die Abbildungen liegen
+#      fertig als PDF im Repository, Python ist nicht nötig),
+#   2. das PDF als Artefakt des Laufs bereitstellen,
+#   3. das Release zum aktuellen Stand pflegen: Die Vorlesungsnummer wird
+#      aus \date{Stand: Vorlesung NN ...} in main.tex gelesen. Gibt es das
+#      Release «stand-vlNN» noch nicht, wird es erstellt; sonst wird sein
+#      PDF durch die neue Fassung ersetzt,
+#   4. das PDF auf die Website physik1.github.io kopieren (Ordner skript/,
+#      mit Titelseitenbild, stand.json, gliederung.json für das
+#      Rückmeldeformular und den Kapitel-PDFs in skript/kapitel/). Dafür braucht es das Secret
+#      WEBSITE_TOKEN (klassischer Token mit Scope public_repo); fehlt es,
+#      wird dieser Schritt übersprungen.
+# Bei Pull Requests wird nur kompiliert (Prüfung, ob das Skript baut); Release
+# und Website bleiben unverändert.
+# Von Hand starten: Reiter «Actions» → «Skript kompilieren» → «Run workflow».
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: skript-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    env:
+      WEBSITE_TOKEN: ${{ secrets.WEBSITE_TOKEN }}
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Skript kompilieren (pdfLaTeX, latexmk)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          latexmk_use_pdflatex: true
+
+      - name: PDF bereitlegen
+        run: cp main.pdf Physik1_Skript_HS26.pdf
+
+      - name: PDF als Artefakt bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          name: Physik1_Skript_HS26
+          path: Physik1_Skript_HS26.pdf
+          retention-days: 90
+
+      - name: Release zum aktuellen Stand erstellen oder aktualisieren
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NR="$(grep -oP '\\date\{Stand: Vorlesung \K[0-9]+' main.tex || true)"
+          if [ -z "$NR" ]; then
+            echo "Keine Vorlesungsnummer in \\date gefunden, kein Release."
+            exit 0
+          fi
+          TAG="stand-vl${NR}"
+          DATUM="$(TZ=Europe/Zurich date +%d.%m.%Y)"
+          {
+            echo "Skript *Physik I – Klassische Mechanik und Thermodynamik*"
+            echo "(Vorlesung von Prof. Dr. Daniela Rupp, ETH Zürich, HS26)."
+            echo
+            echo "**Eingearbeitet: Vorlesungen 1 bis ${NR}.** Das PDF unten wird bei jeder"
+            echo "Korrektur an diesem Stand automatisch neu kompiliert und ersetzt."
+            echo
+            echo "Fehler gefunden oder einen Vorschlag? → [Rückmeldung geben](https://github.com/${GITHUB_REPOSITORY}/issues/new/choose)"
+            echo
+            echo "_Inoffizielle Ausarbeitung, ohne Gewähr._"
+          } > notes.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" Physik1_Skript_HS26.pdf --clobber
+            echo "Release $TAG: PDF ersetzt."
+          else
+            gh release create "$TAG" Physik1_Skript_HS26.pdf \
+              --target "$GITHUB_SHA" \
+              --title "Stand Vorlesung ${NR} (${DATUM})" \
+              --notes-file notes.md --latest
+            echo "Release $TAG erstellt."
+          fi
+
+      - name: PDF auf die Website kopieren
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && env.WEBSITE_TOKEN != ''
+        run: |
+          command -v pdftoppm >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null; }
+          git clone --depth 1 "https://x-access-token:${WEBSITE_TOKEN}@github.com/physik1/physik1.github.io.git" website
+          mkdir -p website/skript
+          cp Physik1_Skript_HS26.pdf website/skript/Physik1_Skript.pdf
+          pdftoppm -f 1 -l 1 -r 110 -jpeg -jpegopt quality=88 -singlefile Physik1_Skript_HS26.pdf website/skript/titelseite
+          python3 werkzeuge/gliederung.py > website/skript/gliederung.json
+          pip install -q pypdf
+          rm -rf website/skript/kapitel
+          python3 werkzeuge/kapitel_pdf.py Physik1_Skript_HS26.pdf website/skript/kapitel
+          export NR="$(grep -oP '\\date\{Stand: Vorlesung \K[0-9]+' main.tex || true)"
+          export DATUM="$(grep -oP '\\date\{Stand: Vorlesung [0-9]+ \(\K[^)]+' main.tex | sed 's/~/ /g' || true)"
+          export SEITEN="$(pdfinfo Physik1_Skript_HS26.pdf | awk '/^Pages:/ {print $2}')"
+          export KAPITEL="$(grep -cE '^\\input\{kapitel/0[1-9]' main.tex || true)"
+          python3 - <<'PY'
+          import json, os
+          json.dump({
+              "vorlesung": int(os.environ["NR"] or 0), "datum": os.environ["DATUM"],
+              "seiten": int(os.environ["SEITEN"]), "kapitel": int(os.environ["KAPITEL"] or 0),
+              "mb": round(os.path.getsize("Physik1_Skript_HS26.pdf") / 1e6, 1),
+              "version": os.environ["GITHUB_SHA"][:7],
+          }, open("website/skript/stand.json", "w"), ensure_ascii=False)
+          PY
+          cd website
+          git config user.name "Teddy8002"
+          git config user.email "208366142+Teddy8002@users.noreply.github.com"
+          git add skript
+          if git diff --cached --quiet; then echo "Website schon aktuell."; exit 0; fi
+          git commit -q -m "Skript aktualisiert: Stand Vorlesung ${NR}"
+          git push -q origin HEAD:main
+          echo "Website: Skript auf Stand Vorlesung ${NR} gebracht."

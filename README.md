@@ -5,12 +5,13 @@
 **Skript zur Vorlesung von Prof. Dr. Daniela Rupp**<br>
 ETH Zürich · Herbstsemester 2026 · Physik, Mathematik und Interdisziplinäre Naturwissenschaften
 
-[![PDF herunterladen](https://img.shields.io/badge/PDF-herunterladen-00549F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://physik1.github.io/skript/Physik1_Skript.pdf)
+[![PDF herunterladen](https://img.shields.io/badge/PDF-herunterladen-00549F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://github.com/physik1/Skript/releases/latest/download/Physik1_Skript_HS26.pdf)
 [![Fehler melden](https://img.shields.io/badge/Fehler-melden-C0392B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/physik1/Skript/issues/new?template=1-fehler.yml)
 [![Vorschlag machen](https://img.shields.io/badge/Vorschlag-machen-27AE60?style=for-the-badge&logo=github&logoColor=white)](https://github.com/physik1/Skript/issues/new?template=2-vorschlag.yml)
 [![Diskutieren](https://img.shields.io/badge/Fragen-%26%20Diskussion-8E44AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/physik1/Skript/discussions)
 
 ![Stand](https://img.shields.io/badge/Stand-Vorlesung%2027%20(15.12.2026)-555)
+[![Build](https://github.com/physik1/Skript/actions/workflows/skript.yml/badge.svg)](https://github.com/physik1/Skript/actions/workflows/skript.yml)
 ![Sprache](https://img.shields.io/badge/Sprache-Deutsch%20(CH)-555)
 
 <img src="docs/vorschau.png" alt="Vorschau: Titelseite, Kapitelanfang und zwei Inhaltsseiten" width="100%">
@@ -30,6 +31,7 @@ ETH Zürich · Herbstsemester 2026 · Physik, Mathematik und Interdisziplinäre 
 - [Selbst kompilieren](#selbst-kompilieren)
 - [Aufbau des Repositorys](#aufbau-des-repositorys)
 - [Weiterarbeiten: neue Vorlesungen einarbeiten](#weiterarbeiten-neue-vorlesungen-einarbeiten)
+- [Automatischer Build und Releases](#automatischer-build-und-releases)
 - [Hinweis](#hinweis)
 
 ## Worum es geht
@@ -77,9 +79,12 @@ Das Skript wird während des Semesters laufend ergänzt. Aktuell sind die
 
 | Weg | Wofür |
 |---|---|
-| [**Aktuelles PDF herunterladen**](https://physik1.github.io/skript/Physik1_Skript.pdf) | Der direkte Link zeigt immer auf die neueste Fassung. |
+| [**Aktuelles PDF herunterladen**](https://github.com/physik1/Skript/releases/latest/download/Physik1_Skript_HS26.pdf) | Der direkte Link zeigt immer auf die neueste Fassung. |
+| [**Releases**](https://github.com/physik1/Skript/releases) | Ein Release pro Vorlesungsstand («Stand Vorlesung 26» usw.); ältere Stände bleiben abrufbar. |
 | [Physik1_Skript_HS26.pdf](Physik1_Skript_HS26.pdf) im Repository | Dieselbe Fassung als Datei im Repository. |
 
+Tipp: Wer über neue Fassungen informiert werden möchte, klickt oben rechts auf
+**Watch → Custom → Releases**. GitHub meldet dann jeden neuen Vorlesungsstand.
 
 ## Rückmeldung geben: Fehler, Vorschläge, Fragen
 
@@ -153,7 +158,7 @@ abbildungen/<name>.tex         eine Abbildung pro Datei (bindet das PDF ein)
 abbildungen/pdf/, plots/       fertige Abbildungen als Vektor-PDF
 grafiken/                      Python-Quellen der Abbildungen (Bibliothek abb, kap1.py … kap7.py, plots.py)
 docs/                          Vorschaubild für diese Seite
-.github/                       Formulare für Rückmeldungen
+.github/                       automatischer Build, Formulare für Rückmeldungen
 Physik1_Skript_HS26.pdf        aktuelle Fassung
 KONVENTIONEN.md                verbindliche Schreib- und Satzregeln
 CONTRIBUTING.md                Anleitung zum Mitarbeiten
@@ -172,7 +177,31 @@ Kurzfassung (Details in [KONVENTIONEN.md](KONVENTIONEN.md) und
 4. Stand in `main.tex` (`\date{Stand: Vorlesung NN (...)}`) und im README
    (Stand-Badge, «Vorlesungen 1 bis NN») nachführen.
 5. Kompilieren (warnungsfrei), `Physik1_Skript_HS26.pdf` ersetzen, auf `main`
-   pushen.
+   pushen. Das Release zum neuen Stand entsteht automatisch.
+
+## Automatischer Build und Releases
+
+Bei jedem Push auf `main` läuft der Workflow
+[Skript kompilieren](.github/workflows/skript.yml):
+
+1. `main.tex` wird mit pdfLaTeX/latexmk kompiliert. Schlägt das fehl, wird der
+   Lauf rot und das bisherige PDF bleibt unverändert.
+2. Das PDF steht beim jeweiligen Lauf unter
+   [Actions](https://github.com/physik1/Skript/actions)
+   als Artefakt bereit (90 Tage).
+3. Aus `\date{Stand: Vorlesung NN ...}` in `main.tex` wird der Stand gelesen.
+   Gibt es das Release `stand-vlNN` noch nicht, wird es mit dem PDF erstellt;
+   sonst wird das PDF des bestehenden Releases durch die korrigierte Fassung
+   ersetzt.
+4. Das PDF, ein Titelseitenbild und die Kapitel-PDFs werden auf die Website
+   [physik1.github.io](https://physik1.github.io/skript/) kopiert (braucht das
+   Secret `WEBSITE_TOKEN`; fehlt es, wird dieser Schritt übersprungen).
+
+Bei einem Pull Request wird das Skript nur kompiliert: So ist vor dem
+Zusammenführen sichtbar, ob die Änderung fehlerfrei baut. Release und Website
+bleiben dabei unverändert.
+
+Von Hand starten: **Actions → Skript kompilieren → Run workflow**.
 
 ## Hinweis
 
