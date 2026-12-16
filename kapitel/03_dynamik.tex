@@ -1406,6 +1406,20 @@ Der Körper bleibt in Ruhe, bis ihn die Reibungskraft des Bodens beschleunigt.
 \subsection{Schwerelosigkeit}
 \label{sec:schwerelosigkeit}
 
+Wie erfahren wir überhaupt unser Gewicht? Nicht die Gravitation selbst
+spüren wir, sondern die Gegenkraft des Bodens, die uns daran hindert, mit
+$\vec g$ zu fallen. Daraus folgt eine bemerkenswerte Ununterscheidbarkeit:
+Eine Person in einer geschlossenen Kabine kann durch kein mechanisches
+Experiment im Innern unterscheiden, ob die Kabine auf dem Mond steht, wo eine
+konstante Gravitationskraft nach unten wirkt, oder ob sie sich in einer
+Rakete befindet, die fern aller Massen mit konstanter Beschleunigung
+$\vec A_0$ nach oben fliegt. Im zweiten Fall drückt der Boden die Person mit
+$m\vec A_0$ mit, im mitbeschleunigten System erscheint die Trägheitskraft
+$-m\vec A_0$ als «Gewicht». Beide Kräfte sind proportional zur Masse, und
+deshalb fallen in beiden Fällen alle Körper gleich schnell zum Boden.
+Umgekehrt muss sich die Gravitation durch eine geeignete Beschleunigung des
+Bezugssystems auch aufheben lassen.
+
 Wenn die Trägheitskraft $-m\vec A_0$ wie die Gewichtskraft proportional zur
 Masse ist, kann sie diese für alle Körper gleichzeitig aufheben. Welches
 Bezugssystem leistet das? Ein Bezugssystem, dessen Ursprung sich wie ein frei fallender Körper bewegt,
@@ -1447,11 +1461,26 @@ Sie ruht, sie ist
 \label{fig:parabelflug}
 \end{figure}
 
-Schwerelosigkeit herrscht also, wenn entweder keine Kraft wirkt oder die
-Gravitation die einzige wirkende Kraft ist: Dann fallen alle Körper gemeinsam.
-Dies gilt auch für Raumstationen auf einer Umlaufbahn, die sich in ständigem
-freiem Fall um die Erde befinden; die Zentripetalkraft wird dort allein von der
-Gravitation aufgebracht (vgl.\ \cref{sec:gravitation}).
+Schwerelosigkeit herrscht also in drei Fällen:
+\begin{enumerate}
+  \item Es wirkt wirklich keine Kraft (Raumsonde fern aller Massen,
+        \cref{sec:newton1}).
+  \item Die Gravitation ist die einzige wirkende Kraft (freier Fall,
+        Umlaufbahn): Dann fallen alle Körper gemeinsam.
+  \item Alle Kräfte ausser der Gewichtskraft werden ausgeglichen, sodass
+        $\vec a = \vec g$ (etwa im Parabelflug, wo die Triebwerke gerade
+        die Luftreibung kompensieren).
+\end{enumerate}
+Der zweite Fall
+gilt auch für Raumstationen: Die ISS «fällt um die Erde herum». Denkt man
+sich einen Körper ohne Luftreibung waagrecht von einem hohen Punkt abgeworfen,
+so trifft er bei kleiner Geschwindigkeit wieder auf die Erde; bei genau der
+Geschwindigkeit, für die die Gravitationskraft gerade die nötige
+Zentripetalkraft liefert, $F_G = F_\tx{ZP}$, fällt er auf einer stabilen
+Kreisbahn um die Erde herum; bei noch grösserer Geschwindigkeit entfernt er
+sich auf einer Ellipse oder entkommt ganz (\cref{sec:kepler}). Schwerelos ist
+man aber in \emph{jedem} dieser Fälle, solange $F_G$ die einzige Kraft ist,
+nicht nur auf der Kreisbahn.
 
 Schwerelosigkeit bedeutet also nicht, dass keine Schwerkraft wirkt. In
 \SI{400}{km} Höhe ist die Fallbeschleunigung nach dem Gravitationsgesetz noch
@@ -1488,6 +1517,26 @@ In einer rotierenden Raumstation wird ein Ball losgelassen.
 \caption{Losgelassener Ball in einer rotierenden Raumstation. (a) Im Inertialsystem fliegt er geradlinig mit der Bahngeschwindigkeit $\vec v_0$ weiter. (b) Im mitrotierenden System wird er von der Zentrifugalkraft nach aussen getrieben und von der Corioliskraft entgegen der Drehrichtung abgelenkt.}
 \label{fig:raumstation}
 \end{figure}
+
+Zwei Situationen in einer rotierenden Raumstation zeigen, wie die beiden
+Beschreibungen zusammenhängen:
+\begin{itemize}
+  \item \emph{Stehen.} Im Inertialsystem zwingt die Normalkraft des Bodens
+        als Zentripetalkraft den Körper auf eine Kreisbahn. Im rotierenden
+        System drückt die Zentrifugalkraft den Körper auf den Boden («nach
+        unten», also nach aussen), und die Normalkraft kompensiert sie: Der
+        Körper ruht. Die Zentrifugalkraft ist dabei keine Wechselwirkung,
+        sondern ein kinematischer Term des beschleunigten
+        Koordinatensystems (\emph{Scheinkraft}).
+  \item \emph{Ball loslassen.} Lässt man einen Ball mit gestrecktem Arm los,
+        so hat er im Inertialsystem die Bahngeschwindigkeit $v_0 = \omega r_\tx H$
+        der Hand und fliegt geradlinig gleichförmig. Weil die Hand näher an
+        der Drehachse ist als die Füsse, ist $v_0$ kleiner als die
+        Bahngeschwindigkeit des Bodens: Im rotierenden System «fällt» der
+        Ball (Zentrifugalkraft) und bleibt dabei gegenüber dem Boden zurück
+        (Corioliskraft). Er landet nicht senkrecht unter der Hand, sondern
+        weiter hinten, etwa auf dem Fuss.
+\end{itemize}
 
 \experiment{Gras auf dem Drehtisch; Schuss vom Drehstuhl; Kugel rollt vom
 Drehtisch.}
@@ -1739,9 +1788,24 @@ deshalb hinter der Drehung zurück: Er wird entgegen der Drehrichtung
 abgelenkt. Das ist der Term $2\dot r\dot\varphi$ aus
 \cref{sec:polar-allgemein}, nun vom rotierenden System aus gesehen.
 
-Auf der
-Nordhalbkugel der Erde werden so Winde nach rechts abgelenkt, was die
-Drehrichtung der Tiefdruckgebiete bestimmt.
+\paragraph{Corioliskraft und Wetter.}
+Auf der Erde liegt die Tangentialgeschwindigkeit eines Punktes wegen
+$v_T = \omega R_E\cos\vartheta$ (geographische Breite $\vartheta$) am Äquator
+am höchsten und nimmt zu den Polen ab. Luftmassen, die durch
+Temperaturunterschiede in Bewegung geraten, behalten ihre
+Tangentialgeschwindigkeit zunächst bei. Auf der Nordhalbkugel gilt deshalb:
+\begin{itemize}
+  \item Luft, die von Norden nach Süden strömt, kommt aus einem Gebiet mit
+        kleinerem $v_T$ in eines mit grösserem; sie bleibt hinter der
+        Erddrehung zurück und wird nach Westen, also in Strömungsrichtung
+        gesehen nach \emph{rechts}, abgelenkt.
+  \item Luft, die von Süden nach Norden strömt, hat ein grösseres $v_T$ als
+        der Boden unter ihr; sie eilt in Drehrichtung voraus und wird nach
+        Osten, also ebenfalls nach \emph{rechts}, abgelenkt.
+\end{itemize}
+Luft, die in ein Tiefdruckgebiet einströmt, wird so in eine Drehung gegen
+den Uhrzeigersinn gezwungen, wie bei Wirbelstürmen auf der Nordhalbkugel zu
+sehen; auf der Südhalbkugel ist der Drehsinn umgekehrt.
 
 Bei jeder Aufgabe muss man sich deshalb zuerst für ein Bezugssystem
 entscheiden. Im Inertialsystem gibt es nur echte Kräfte, und die
@@ -2076,6 +2140,57 @@ eine Flut.
 \caption{Gezeitenkräfte des Mondes auf die Erde (Differenz zwischen der Gravitationskraft am jeweiligen Ort und jener am Erdschwerpunkt). Auf der zugewandten Seite zeigen sie zum Mond hin, auf der abgewandten vom Mond weg, auf beiden also vom Erdschwerpunkt weg; es entstehen zwei Flutberge. Quer zur Verbindungslinie zeigen sie zum Schwerpunkt hin.}
 \label{fig:gezeiten}
 \end{figure}
+
+\paragraph{Homogenes Feld und Gezeitenfeld.}
+Die Zerlegung lässt sich allgemein formulieren
+(\cref{fig:gezeiten-zerlegung}). In einem \emph{homogenen} Schwerefeld
+erfahren alle Teile eines Körpers dieselbe Beschleunigung; mehrere frei
+fallende Körper, etwa eine Kiste, ein Hammer und ein Ball nebeneinander,
+fliegen auf derselben Bahn und bleiben relativ zueinander in Ruhe. In einem
+\emph{inhomogenen} Feld folgen ihre Schwerpunkte dagegen verschiedenen
+Bahnen. Zerlegt man das Feld am Ort jedes Körpers in das homogene Feld mit
+dem Wert am gemeinsamen Schwerpunkt und einen Rest, so ist dieser Rest
+gerade die Gezeitenkraft. Im frei fallenden System bleibt nur er übrig.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/gezeiten-zerlegung}
+\caption{Zerlegung eines inhomogenen Schwerefelds (Quelle $m_2$ unten): Die Kraft auf jeden Körper ist die Summe aus der Kraft im homogenen Feld mit dem Wert am Schwerpunkt $S$ und der Gezeitenkraft. Diese zeigt oben und unten vom Schwerpunkt weg und verschwindet in $S$.}
+\label{fig:gezeiten-zerlegung}
+\end{figure}
+
+Die Erde dreht sich unter den beiden Flutbergen von \cref{fig:gezeiten}
+hinweg. Ein Ort an der Küste durchläuft deshalb in einem Tag zwei
+Flutberge; weil sich der Mond in dieser Zeit auf seiner Bahn weiterbewegt,
+beträgt der Abstand zweier Hochwasser etwa \SI{12}{h} \SI{25}{min}.
+
+\paragraph{Künstliche Gravitation.}
+Die Überlegungen zu beschleunigten Bezugssystemen und Gezeitenkräften zeigen
+drei Wege, in einem Raumfahrzeug ein «Gewicht» zu erzeugen:
+\begin{enumerate}
+  \item \emph{Schub}: Eine Rakete, die dauernd mit $A_0$ beschleunigt,
+        erzeugt ein konstantes, gleichmässiges Gewicht $mA_0$ «nach unten».
+        Der Nachteil ist der hohe Treibstoffverbrauch
+        (\cref{sec:raketen}).
+  \item \emph{Rotation}: Eine Station, die mit $\omega$ rotiert, erzeugt am
+        Rand die Zentrifugalbeschleunigung $\omega^2r$, ohne Treibstoff zu
+        verbrauchen. Die Corioliskraft stört aber jede Bewegung innerhalb der
+        Station; da sie proportional zu $\omega$ ist, während das Gewicht
+        mit $\omega^2r$ geht, wählt man grosse, langsam drehende Stationen.
+        Versuche in rotierenden Räumen am Boden ergaben, dass Gehen bei
+        geringer künstlicher Gravitation, etwa $0{,}1\,g$, schwierig ist,
+        während ab etwa $0{,}2$ bis $0{,}3\,g$ ein normales Gehen möglich ist.
+  \item \emph{Gezeitenkräfte}: Zwei Körper, die durch ein langes Seil
+        verbunden die Erde umkreisen, werden durch die Gezeitenkraft
+        auseinandergezogen und spannen das Seil, ohne Treibstoff. Die
+        erreichbaren Beschleunigungen sind aber sehr klein
+        (\emph{Mikrogravitation}), und das System muss stationär um einen
+        schweren Himmelskörper kreisen. Bei einem Versuch mit einem
+        Satelliten an einem Seil von der Raumfähre aus (1996) liessen sich
+        \SI{19}{km} Seil ausrollen, bevor es riss, vermutlich wegen eines
+        hohen Stroms, der bei der Bewegung des leitenden Seils durch das
+        Erdmagnetfeld induziert wurde.
+\end{enumerate}
 
 \experiment{Flutzyklus; künstliche Gravitation.}
 

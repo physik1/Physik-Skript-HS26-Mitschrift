@@ -637,7 +637,42 @@ Kilogramm Nutzlast entspricht dies Energien von
 \label{fig:potential-erde}
 \end{figure}
 
+\paragraph{Potentiallandschaften.}
+Trägt man das Potential mehrerer Körper auf, so liest man die Kraft wie
+in einer Landschaft ab: Sie zeigt nach $\vec F_G = -\nabla U$ überall in
+Richtung des steilsten Abfalls. \Cref{fig:potential-erde-mond} zeigt das
+Potential pro Masseneinheit längs der Verbindungslinie von Erde und Mond. Der
+Mond bildet eine kleine Mulde am Hang des viel tieferen Erdtrichters (an der
+Erdoberfläche ist $U/m = \SI{-62.6}{MJ/kg}$). Zwischen beiden liegt ein
+Maximum etwa \SI{346000}{km} von der Erde, in dem sich die Anziehungen
+gerade aufheben. (Berücksichtigt man zusätzlich die Bahnbewegung des
+Systems, so verschiebt sich dieser Punkt zum \emph{Lagrange-Punkt}~$L_1$\index{Lagrange-Punkt} bei
+rund \SI{326000}{km}.)
+Wer den Mond von der Erde aus erreichen will, muss vor allem bis dorthin
+«bergauf».
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/potential-erde-mond}
+\caption{Gravitationspotential pro Masseneinheit von Erde und Mond längs ihrer Verbindungslinie (ohne die Rotation des Systems). Der Erdtrichter reicht bis $\SI{-62.6}{MJ/kg}$ an der Erdoberfläche; im markierten Maximum heben sich die Kräfte von Erde und Mond auf.}
+\label{fig:potential-erde-mond}
+\end{figure}
+
+Auf grösserer Skala liegt das ganze Erde-Mond-System seinerseits im
+Potentialtrichter der Sonne (\cref{fig:potential-sonne}). Auf der Erdbahn ist
+$U/m = -GM_\odot/\SI{1}{AE}\approx\SI{-887}{MJ/kg}$, auf der Marsbahn
+\SI{-582}{MJ/kg}; der Flug von der Erd- zur Marsbahn verlangt also rund
+\SI{305}{MJ/kg}, fast fünfmal so viel wie das Verlassen des Erdfelds.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/potential-sonne}
+\caption{Gravitationspotential der Sonne pro Masseneinheit in der Umgebung der Erd- und der Marsbahn.}
+\label{fig:potential-sonne}
+\end{figure}
+
 \begin{bemerkung}[Hohmann-Bahnen]
+\label{bem:hohmann}
 Die Raumfahrt nutzt die kinetische Energie der Erde auf ihrer Bahn um die
 Sonne: Mit $v_E = 2\pi\cdot\SI{1}{AE}/\SI{1}{Jahr}\approx\SI{30}{km/s}$ ist
 $T/m = \tfrac12 v_E^2\approx\SI{444}{MJ/kg}$, also gerade die Hälfte des
@@ -647,6 +682,24 @@ $\mittel{T} = -\tfrac12\mittel{U}$.) Eine Sonde zum Mars (1) startet mit der
 Bewegung der Erde, (2) schwenkt auf eine Ellipse ein, deren Perihel auf der
 Erd- und deren Aphel auf der Marsbahn liegt (\emph{Hohmann-Ellipse}\index{Hohmann-Ellipse}), und
 (3) schwenkt schliesslich auf die Marsumlaufbahn ein.
+
+Mit Zahlen: Im Perihel der Hohmann-Ellipse braucht die Sonde relativ zur
+Sonne \SI{32.7}{km/s}. Davon bringt sie durch die Bahnbewegung der Erde
+schon \SI{29.8}{km/s} mit; es fehlen also nur \SI{2.9}{km/s} (zusätzlich zur
+Energie, um das Erdfeld zu verlassen). Im Aphel ist die Sonde langsamer als
+der Mars und muss die Triebwerke ein zweites Mal zünden, um mit weiteren
+\SI{2.6}{km/s} auf die Marsbahn einzuschwenken. Der Preis für den geringen
+Treibstoffverbrauch ist die lange Flugdauer, eine halbe Umlaufzeit der
+Ellipse. Nach dem dritten Keplerschen Gesetz (\cref{sec:kepler}) mit der
+grossen Halbachse $a = (r_\tx E + r_\tx M)/2 = \SI{1.26}{AE}$ ist sie
+\begin{equation*}
+  t = \frac12\,\SI{1}{Jahr}\cdot\Bigl(\frac{a}{\SI{1}{AE}}\Bigr)^{3/2}
+  = \frac12\cdot1.26^{3/2}\,\text{Jahre} \approx \SI{0.71}{Jahre}
+  \approx 259~\text{Tage}.
+\end{equation*}
+Zu den äusseren Planeten dauert der Hohmann-Transfer entsprechend länger:
+etwa 2,5~Jahre zum Jupiter, 6~Jahre zum Saturn, 16~Jahre zum Uranus und
+30~Jahre zum Neptun.
 \end{bemerkung}
 
 \begin{figure}[htbp]
@@ -1306,6 +1359,30 @@ Fliegt die Sonde dem Planeten entgegen ($v_{1,A}<0$ bei $v_S>0$), so ist
 $v_{1,E} = 2v_\tx{Jupiter} + \abs{v_{1,A}}$; die Sonde gewinnt erheblich an
 Geschwindigkeit, ohne Treibstoff zu verbrauchen. So wurden etwa Pioneer~10
 und die Voyager-Sonden beschleunigt.
+
+Real ist der Vorbeiflug kein eindimensionaler Stoss: Im Ruhesystem des
+Planeten durchläuft die Sonde eine Hyperbelbahn (\cref{sec:kepler}) und
+verlässt ihn mit derselben Geschwindigkeit, mit der sie kam, aber in anderer
+Richtung. Erst die Transformation zurück ins Sonnensystem, in dem sich der
+Planet bewegt, macht daraus einen Geschwindigkeitsgewinn (oder -verlust).
+Pioneer~10 flog so im Dezember 1973 am Jupiter vorbei.
+\end{beispiel}
+
+\begin{beispiel}[Grand Tour von Voyager~2]
+Wie viel ein Swing-by bringt, zeigt die Sonde Voyager~2. Sie wurde 1977
+gestartet, als Jupiter, Saturn, Uranus und Neptun so standen, dass ein
+einziger Flug an allen vier Planeten vorbeiführen konnte (Jupiter 1979,
+Saturn 1981, Uranus 1986, Neptun 1989).
+\begin{itemize}
+  \item Zwischen den Begegnungen läuft die Sonde im Schwerefeld der Sonne
+        «bergauf» und wird langsamer, wie es die Energieerhaltung verlangt.
+  \item Bei jeder Begegnung springt ihre Geschwindigkeit relativ zur Sonne
+        sprunghaft nach oben, am stärksten am massereichen Jupiter.
+\end{itemize}
+Neptun war so nach zwölf Jahren erreicht, statt nach den rund 30~Jahren
+eines Hohmann-Transfers (\cref{bem:hohmann}). Nach dem Neptun-Vorbeiflug
+ist die Sonde schneller als die Fluchtgeschwindigkeit aus dem Sonnensystem
+an ihrem Ort und verlässt es auf einer Hyperbelbahn.
 \end{beispiel}
 
 \begin{figure}[htbp]
@@ -1459,6 +1536,34 @@ Rakete ohne Schwerkraft und Luftwiderstand höchstens
 $\Delta v \approx \SI{3}{km/s}\cdot\ln 20 \approx \SI{9}{km/s}$, weniger als die
 Fluchtgeschwindigkeit der Erde. Deshalb verwendet man mehrstufige Raketen
 (z.\,B.\ Saturn~V), die leere Stufen abwerfen.
+\end{beispiel}
+
+\begin{beispiel}[Saturn~V: Apollo~12, 1969]
+Die Mondrakete Saturn~V war \SI{110}{m} hoch und hatte eine Startmasse von
+rund \SI{2900}{t}. Ihre drei Stufen zeigen, wie die Formel für mehrere
+Stufen praktisch umgesetzt wird:
+\begin{itemize}
+  \item Die erste Stufe verbrannte rund \SI{2000}{t} Kerosin und flüssigen
+        Sauerstoff in etwa \SI{150}{s} und brachte die Rakete auf etwa
+        \SI{66}{km} Höhe. Der grösste Teil der Startmasse ist also Treibstoff
+        der ersten Stufe, deren Aufgabe vor allem ist, die übrigen Stufen
+        durch die dichte Atmosphäre und gegen die Schwerkraft zu heben.
+  \item Die zweite Stufe verbrannte flüssigen Wasserstoff und Sauerstoff
+        (grössere Ausströmgeschwindigkeit $v_\tx{rel}$) und erreichte nach
+        etwa \SI{6}{min} rund \SI{167}{km} Höhe.
+  \item Die dritte Stufe wurde zweimal gezündet: zuerst für die
+        Erdumlaufbahn, dann für den Flug zum Mond. Danach wurde sie
+        abgetrennt und mit einem kurzen Schub aus dem Weg geräumt.
+\end{itemize}
+Die dritte Stufe von Apollo~12 hat eine Nachgeschichte: 2002 wurde ein
+rund \SI{30}{m} grosses, rotierendes Objekt mit einer auffällig an die Erde
+gekoppelten Bahn entdeckt, das zunächst für einen eingefangenen Asteroiden
+gehalten wurde. Sein Spektrum zeigte aber Titandioxid, den Hauptbestandteil
+weisser Farbe: Es war die ausgebrannte dritte Stufe von 1969, die die
+Gravitation von Erde, Mond und Sonne vorübergehend in eine Bahn um die Erde
+geführt hatte. Die Episode illustriert, dass ein Körper im Gravitationsfeld
+mehrerer Körper nicht auf einen Kegelschnitt beschränkt ist; das
+Zweikörperproblem (\cref{sec:kepler}) ist dort nur eine Näherung.
 \end{beispiel}
 
 % ----------------------------------------------------------------------
@@ -2086,8 +2191,30 @@ ist.
 Die Umlaufzeit hängt nur von der grossen Halbachse ab, nicht von der kleinen.
 Für $m_1 = M_\odot\gg m_2$ hängt sie zudem nur von der Sonnenmasse ab, nicht von
 der Masse des Planeten. (Deshalb können etwa die Trojaner-Asteroiden mit
-Jupiter auf derselben Bahn umlaufen.)
+Jupiter auf derselben Bahn umlaufen.) Alle Aussagen gelten, solange die
+Zweikörpernäherung gut ist, also die Störungen durch weitere Körper klein
+sind.
 \end{bemerkung}
+
+\paragraph{Massenbestimmung mit dem dritten Gesetz.}
+Weil $T^2/a^3 = 4\pi^2/(GM)$ nur von der Zentralmasse abhängt, wiegt man
+damit Himmelskörper, die man nicht direkt sehen kann:
+\begin{itemize}
+  \item Aus den Bahnen von Sternen, die das Zentrum der Milchstrasse auf
+        engen Ellipsen umlaufen, folgt dort eine kompakte Masse von etwa
+        4~Millionen Sonnenmassen, ein supermassereiches Schwarzes Loch. Im
+        Zentrum der Andromedagalaxie sind es etwa 100~Millionen
+        Sonnenmassen.
+  \item Für Sterne am Rand einer Galaxie, ausserhalb des grössten Teils der
+        sichtbaren Masse $M$, erwartet man nach $v^2 = GM/r$ eine mit
+        $1/\sqrt r$ abfallende Bahngeschwindigkeit. Gemessen wird aber eine
+        bis weit nach aussen etwa konstante Geschwindigkeit (flache
+        \emph{Rotationskurve}\index{Rotationskurve}), etwa bei der Andromedagalaxie. Die
+        Umlaufzeiten der äusseren Sterne sind also «falsch», auch wenn alle
+        sichtbare Materie eingerechnet wird. Das ist einer der wichtigsten
+        Hinweise auf \emph{Dunkle Materie}\index{Dunkle Materie}, die gravitativ wirkt, aber
+        nicht leuchtet.
+\end{itemize}
 
 Die Form des dritten Gesetzes folgt bereits aus einer Dimensionsanalyse. Die
 Bewegungsgleichung $\ddot{\vec r}_{12} = -G(m_1+m_2)\,\vec r_{12}/r_{12}^3$

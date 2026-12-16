@@ -806,3 +806,38 @@ def reibung_mikro():
                ("kleine" if i == 0 else "grosse") + r" Normalkraft",
                anker="s")
     return s
+
+
+@abbildung("gezeiten-zerlegung")
+def gezeiten_zerlegung():
+    """Inhomogenes Feld = homogenes Feld (Wert am Schwerpunkt) + Gezeitenfeld."""
+    s = Skizze("gezeiten-zerlegung")
+    dy = 1.25                              # Abstand der Körper
+    ys = (dy, 0.0, -dy)                    # oben, Schwerpunkt, unten
+    # Zentralmasse liegt unten: Kraft wächst nach unten (1/r^2, r_S = 3 dy)
+    rS = 4.0 * dy
+    f0 = 0.85
+    F = [f0 * (rS / (rS + y)) ** 2 for y in ys]
+    spalten = ((0.0, F, r"inhomogenes Feld"),
+               (3.4, [f0] * 3, r"homogenes Feld"),
+               (6.8, [F[i] - f0 for i in range(3)], r"Gezeitenkraft"))
+    for xs, kraefte, titel in spalten:
+        s.flaeche([P(xs - 0.75, -dy - 1.75), P(xs + 0.75, -dy - 1.75),
+                   P(xs + 0.75, dy + 0.6), P(xs - 0.75, dy + 0.6)],
+                  farbe=mische(KOERPER_HELL, (1, 1, 1), 0.4), kontur=HILF,
+                  lw=0.5, z=0.5)
+        klotz(s, P(xs, ys[0] - 0.22), 0.5, 0.44, z=3)
+        kugel(s, P(xs, ys[1]), 0.2, farbe=mische(BESCHL, (1, 1, 1), 0.3), z=3)
+        kugel(s, P(xs, ys[2]), 0.24, z=3)
+        for y, f, name in zip(ys, kraefte,
+                              (r"r_S-\Delta r", r"r_S", r"r_S+\Delta r")):
+            if abs(f) > 0.03:
+                s.pfeil(P(xs + 0.35, y), P(xs + 0.35, y - f), farbe=KRAFT,
+                        z=6)
+        s.text(P(xs, -dy - 1.9), titel, anker="s")
+    s.text(P(1.7, 0.0), r"$=$", anker="c", groesse=16)
+    s.text(P(5.1, 0.0), r"$+$", anker="c", groesse=16)
+    s.text(P(-0.3, 0.0), r"$S$", anker="w")
+    s.pfeil(P(-1.2, dy + 0.3), P(-1.2, -dy - 1.1), farbe=HILF, lw=0.7,
+            klein=True, label=r"$m_2$", wo="ende", anker="s")
+    return s

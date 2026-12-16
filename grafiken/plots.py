@@ -1332,6 +1332,64 @@ def carnot():
     speichern(fig, "carnot")
 
 
+def potential_sonne():
+    """Gravitationspotential der Sonne pro Masseneinheit, Erd- und Marsbahn."""
+    GM = 1.327e20
+    AE = 1.496e11
+    fig, ax = plt.subplots(figsize=(9.0 * CM, 5.2 * CM))
+    r = np.linspace(0.9, 1.7, 300)
+    u = -GM / (r * AE) / 1e6
+    ax.plot(r, u, color=ORT)
+    for rp, name in ((1.0, "Erde"), (1.524, "Mars")):
+        up = -GM / (rp * AE) / 1e6
+        ax.plot([rp], [up], "o", color="black", ms=3.5, zorder=5)
+        ax.text(rp + 0.02, up - 18, rf"{name}: ${up:.0f}$\,MJ/kg".replace(
+            "-", "-"), ha="left", va="top")
+    ax.set_xlim(0.9, 1.7)
+    ax.set_ylim(-1000, -500)
+    ax.set_xlabel(r"Abstand zur Sonne $r$ in AE")
+    ax.set_ylabel(r"$U_G/m$ in MJ/kg")
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    ax.tick_params(length=3, width=0.6)
+    speichern(fig, "potential-sonne")
+
+
+def potential_erde_mond():
+    """Potential pro Masseneinheit längs der Verbindungslinie Erde-Mond."""
+    G = 6.674e-11
+    mE, mM, d = 5.972e24, 7.342e22, 3.844e8
+    RE, RM = 6.371e6, 1.737e6
+    fig, ax = plt.subplots(figsize=(12.0 * CM, 5.2 * CM))
+
+    def u(x):
+        return (-G * mE / np.abs(x) - G * mM / np.abs(x - d)) / 1e6
+
+    for a, b in ((-1.3e8, -RE), (RE, d - RM), (d + RM, 5.0e8)):
+        x = np.linspace(a, b, 4000)
+        ax.plot(x / 1e6, u(x), color=ORT)
+    # Körper als Balken an ihrer Position
+    ax.axvspan(-RE / 1e6, RE / 1e6, color=mische_hell(GESCHW, 0.4), lw=0)
+    ax.axvspan((d - RM) / 1e6, (d + RM) / 1e6, color=mische_hell(HILF, 0.4),
+               lw=0)
+    ax.text(-7, -0.6, "Erde", ha="right", va="center")
+    ax.text(d / 1e6 + 6, -7.7, "Mond", ha="left", va="bottom")
+    # Sattelpunkt L1
+    xs = np.linspace(2.8e8, 3.7e8, 20001)
+    i = np.argmax(u(xs))
+    ax.plot([xs[i] / 1e6], [u(xs[i])], "o", color="black", ms=3, zorder=5)
+    ax.text(xs[i] / 1e6 - 8, u(xs[i]) + 0.25, r"$F_G = 0$", ha="right",
+            va="bottom")
+    ax.set_xlim(-130, 500)
+    ax.set_ylim(-8, 0)
+    ax.set_xlabel(r"Ort $x$ auf der Verbindungslinie in $10^3$\,km")
+    ax.set_ylabel(r"$U_G/m$ in MJ/kg")
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    ax.tick_params(length=3, width=0.6)
+    speichern(fig, "potential-erde-mond")
+
+
 def mische_hell(c, f=0.45):
     return tuple(1 - (1 - x) * (1 - f) for x in c)
 
@@ -1343,6 +1401,8 @@ ALLE = {
     "kleinwinkel": kleinwinkel,
     "fluidreibung": fluidreibung,
     "potential-erde": potential_erde,
+    "potential-sonne": potential_sonne,
+    "potential-erde-mond": potential_erde_mond,
     "potentialkurve": potentialkurve,
     "veff": veff,
     "kegelschnitte": kegelschnitte,
