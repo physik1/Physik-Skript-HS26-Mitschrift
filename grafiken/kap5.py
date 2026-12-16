@@ -951,10 +951,10 @@ def raupe():
     s.punkt(P(1.15, h), farbe=ORT_HELL, r=0.07, z=6)
     s.pfeil(P(-0.45, 1.95), P(0.55, 1.95), farbe=GESCHW,
             label=r"$v_\tx{Raupe} = v_S$", z=7)
-    s.pfeil(P(1.25, h), P(3.25, h), farbe=ORT_HELL,
+    s.pfeil(P(1.25, h), P(3.25, h), farbe=GESCHW,
             label=r"$v_\tx{oben} = 2v_S$", z=7)
     s.text(P(0.15, -0.7), r"$v_\tx{unten} = 0$", anker="s",
-           farbe=mische(BESCHL, (0, 0, 0), 0.1))
+           farbe=GESCHW)
     return s
 
 

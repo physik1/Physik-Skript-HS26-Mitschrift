@@ -327,8 +327,8 @@ def stoss_phasen():
     rr = np.where(np.arange(len(w)) % 2 == 0, 0.2, 0.1)
     s.linie(kp + np.column_stack([rr * np.cos(w), rr * np.sin(w)]),
             farbe=BESCHL, lw=0.8, z=9)
-    _pfeil_oben(s, P(x1 - r1, 0), P(x1 - r1 - 0.55, 0), KRAFT, r"$\vec F_{21}$")
-    _pfeil_oben(s, P(x2 + r2, 0), P(x2 + r2 + 0.55, 0), KRAFT, r"$\vec F_{12}$")
+    _pfeil_oben(s, P(x1 - r1, 0), P(x1 - r1 - 0.55, 0), KRAFT, r"$\vec F_{2\to1}$")
+    _pfeil_oben(s, P(x2 + r2, 0), P(x2 + r2 + 0.55, 0), KRAFT, r"$\vec F_{1\to2}$")
     s.text(P(x1 + 0.28, -0.55), r"(2) Stoss:", anker="s")
     s.text(P(x1 + 0.28, -0.95), r"kurze Wechselwirkung", anker="s")
     # (3) nachher
@@ -551,7 +551,7 @@ def swingby():
     s = Skizze("swingby")
     kugel(s, P(0, 0), 0.6, farbe=SONNE, z=3)
     s.text(P(0, 0), r"Jupiter", anker="c", farbe=(1, 1, 1), groesse=7)
-    s.pfeil(P(0.6, 0), P(1.9, 0), farbe=mische(KRAFT, (0, 0, 0), 0.2),
+    s.pfeil(P(0.6, 0), P(1.9, 0), farbe=GESCHW,
             label=r"$\vec v_S\approx\vec v_\tx{Jupiter}$")
     b1 = geo.bezier(P(3.8, 1.6), P(0.8, 1.3), P(-1.4, 0.6), P(-1.0, -0.2), 80)
     b2 = geo.bezier(P(-1.0, -0.2), P(-0.6, -1.0), P(1.6, -1.5), P(4.4, -1.6),

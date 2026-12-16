@@ -424,7 +424,7 @@ def gekoppelte_pendel():
         kugel(s, B, 0.17, farbe=mische(TEXT, (1, 1, 1), 0.35), z=6)
     s.text(enden[0] + P(-0.25, -0.05), r"$m$", anker="w")
     s.text(enden[1] + P(0.25, -0.05), r"$m$", anker="e")
-    s.text((enden[0] + enden[1]) / 2 + P(0, -0.3), r"$k$", anker="s")
+    s.text((enden[0] + enden[1]) / 2 + P(0, -0.3), r"$D$", anker="s")
     s.text(P(0, 0) + 0.28 * (enden[0] - P(0, 0)) + P(-0.12, 0), r"$l$",
            anker="w")
     return s

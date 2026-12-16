@@ -2209,28 +2209,28 @@ Lösung sichtbar von $\varphi_0\cos\omega_0t$ ab: Die Periode ist grösser.
 \label{sec:gekoppelte-pendel}
 
 Zwei gleiche Fadenpendel (Masse $m$, Länge $l$) sind durch eine Feder der
-Federkonstanten $k$ verbunden, die bei $\varphi_1 = \varphi_2 = 0$ entspannt
-ist (\cref{fig:gekoppelte-pendel}). Für kleine Auslenkungen ist die
-Federverlängerung $l(\varphi_1 - \varphi_2)$, und die Bewegungsgleichungen
-lauten mit $\omega_0^2 = g/l$ und $\kappa = k/m$
+Federkonstanten $D$ verbunden, die bei $\varphi_1 = \varphi_2 = 0$ entspannt
+ist (\cref{fig:gekoppelte-pendel}). Die Winkel zählen nach rechts positiv.
+Für kleine Auslenkungen wird die Feder um $l(\varphi_2 - \varphi_1)$
+gedehnt, und die Bewegungsgleichungen lauten mit $\omega_0^2 = g/l$
 \begin{equation*}
-  \ddot\varphi_1 = -\omega_0^2\varphi_1 - \kappa\,(\varphi_1 - \varphi_2),\qquad
-  \ddot\varphi_2 = -\omega_0^2\varphi_2 + \kappa\,(\varphi_1 - \varphi_2) .
+  \ddot\varphi_1 = -\omega_0^2\varphi_1 - \frac Dm\,(\varphi_1 - \varphi_2),\qquad
+  \ddot\varphi_2 = -\omega_0^2\varphi_2 + \frac Dm\,(\varphi_1 - \varphi_2) .
 \end{equation*}
 Die beiden Gleichungen sind \emph{gekoppelt}: In jeder kommen beide
 Unbekannten vor.
 
 \schritt{Idee}Wir suchen Kombinationen, die sich unabhängig
 voneinander bewegen. Bei der Addition heben sich die Kopplungsterme
-$\mp\kappa(\varphi_1-\varphi_2)$ weg; bei der Subtraktion addieren sie sich zu
-$-2\kappa(\varphi_1-\varphi_2)$. Für die
+$\mp\frac Dm(\varphi_1-\varphi_2)$ weg; bei der Subtraktion addieren sie sich zu
+$-2\frac Dm(\varphi_1-\varphi_2)$. Für die
 \emph{Normalkoordinaten}\index{Normalkoordinaten}
 $\alpha = \varphi_1 + \varphi_2$ und $\beta = \varphi_1 - \varphi_2$ folgt
 daher
 \begin{equation*}
   \ddot\alpha = -\omega_0^2\,\alpha,\qquad
-  \ddot\beta = -\bigl(\omega_0^2 + 2\kappa\bigr)\,\beta = -\omega'^2\,\beta,
-  \qquad \omega' = \sqrt{\omega_0^2 + 2\kappa} ,
+  \ddot\beta = -\Bigl(\omega_0^2 + \frac{2D}m\Bigr)\,\beta = -\omega'^2\,\beta,
+  \qquad \omega' = \sqrt{\omega_0^2 + \frac{2D}m} ,
 \end{equation*}
 zwei entkoppelte harmonische Oszillatoren. In der Mode $\alpha$ schwingen die
 Pendel gleichphasig, die Feder bleibt entspannt ($\omega_0$); in der Mode
@@ -2260,8 +2260,9 @@ beiden Pendeln hin und her (\emph{Schwebung}\index{Schwebung},
 \centering
 \input{abbildungen/gekoppelte-pendel}
 \caption{Zwei gleiche Fadenpendel, gekoppelt durch eine Feder zwischen den
-Massen. Die Feder ist für $\varphi_1 = \varphi_2$ entspannt und wird bei
-kleinen Auslenkungen um $l(\varphi_1-\varphi_2)$ gedehnt.}
+Massen. Die Feder (Federkonstante $D$) ist für $\varphi_1 = \varphi_2$
+entspannt und wird bei kleinen Auslenkungen um $l(\varphi_2-\varphi_1)$
+gedehnt.}
 \label{fig:gekoppelte-pendel}
 \end{figure}
 
