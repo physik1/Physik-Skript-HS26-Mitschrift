@@ -19,6 +19,33 @@ verbreiteten Alltagsvorstellungen. Zwei typische Fehlvorstellungen sind:
 Beide werden durch die drei Newtonschen Axiome (\emph{Newtonsche Gesetze})
 korrigiert, die die Grundlage der klassischen Mechanik bilden.
 
+\paragraph{Was ist ein Axiom?}
+Ein \emph{Axiom}\index{Axiom} ist ein als wahr angenommener Grundsatz einer Theorie, der
+innerhalb dieser Theorie weder begründet noch deduktiv aus anderen Aussagen
+abgeleitet wird. Ein Axiom muss nicht beweisbar sein; ob es grundsätzlich
+unbeweisbar ist, bleibt dabei offen. Auf den Axiomen ruhen alle weiteren
+Aussagen der Theorie, die Theoreme und Gesetze, die aus ihnen durch logische
+Schlüsse folgen. Die Theorie als Ganzes gilt innerhalb gewisser Grenzen:
+Ihre Axiome lassen sich nicht beweisen, wohl aber an Experimenten prüfen
+(\cref{sec:methoden}).
+
+Das System «klassische Mechanik» ruht auf den drei Newtonschen Axiomen:
+\begin{itemize}
+  \item Das \emph{erste} Axiom beschreibt den \emph{kräftefreien} Fall und
+        sagt zugleich, dass es Bezugssysteme gibt, in denen dieser Fall
+        einfach ist (Inertialsysteme).
+  \item Das \emph{zweite} und das \emph{dritte} Axiom beschreiben die
+        \emph{Einwirkung von Kräften}: wie ein Körper auf eine Kraft
+        reagiert und wie Kräfte zwischen Körpern auftreten.
+\end{itemize}
+Die klassische Mechanik gilt für «langsame» und «grosse» Systeme:
+Geschwindigkeiten klein gegen die Lichtgeschwindigkeit, $v\ll c$, und
+Wirkungen gross gegen das Plancksche Wirkungsquantum. In den Grenzbereichen
+wird sie durch die Relativitätstheorie und die Quantenmechanik erweitert,
+die sie als Grenzfall enthalten. Innerhalb ihres Gültigkeitsbereichs sind
+ihre Gesetze ausserordentlich genau und brauchbar: Bahnen von Raumsonden
+werden mit ihnen über Jahrzehnte vorausberechnet.
+
 % ----------------------------------------------------------------------
 \section{Erstes Newtonsches Axiom: Trägheitsgesetz}
 \label{sec:newton1}
@@ -52,6 +79,64 @@ bleibt; das Abbremsen ist die Wirkung einer Kraft, nicht das Ausbleiben einer
 solchen. Das Trägheitsgesetz ordnet die Kraft
 also der Änderung von $\vec v$ zu, nicht $\vec v$ selbst.
 
+\begin{beispiel}[Skateboard am Hindernis]
+Eine Person fährt auf einem Skateboard mit konstanter Geschwindigkeit
+geradeaus; das Brett stösst gegen ein niedriges Hindernis und bleibt stehen.
+Die Person fliegt nach vorn.
+
+\schritt{Frage}Die naheliegende Frage «Welche Kraft beschleunigt die Person
+nach vorn?» ist falsch gestellt. In Fahrtrichtung ($x$-Richtung) wirkt auf
+die Person vor, während und kurz nach dem Aufprall des Bretts \emph{keine}
+Kraft: Sie ist mit dem Brett nur über die Haftreibung an den Fusssohlen
+verbunden, und diese kann den abrupten Halt nicht übertragen.
+
+\schritt{Deutung}Nach dem Trägheitsgesetz behält die Person ihre
+Geschwindigkeit bei. Gebremst wurde das \emph{Brett}, durch die Kraft des
+Hindernisses. Die Person wird erst später gebremst, durch die
+Reibungskräfte beim Aufkommen auf dem Boden. Die richtige Frage lautet also:
+Welche Kraft bremst das Brett, und warum wirkt sie nicht auch auf die Person?
+\end{beispiel}
+
+\begin{beispiel}[Auffahrunfall]
+\label{bsp:auffahrunfall}
+Die Alltagsbeschreibung eines Auffahrunfalls («ich wurde nach vorn
+geschleudert») ist für die Versicherung brauchbar, für die Verbesserung der
+Sicherheit aber nutzlos, denn sie nennt eine Kraft, die es nicht gibt. Die
+Analyse mit dem Trägheitsgesetz geht von der Frage aus, welche Körper fest
+miteinander verbunden sind und welche Kräfte wann wirken.
+
+\schritt{Hinteres Auto}Es fährt mit \SI{40}{km/h} auf das vordere auf und
+kommt innerhalb weniger Zehntelsekunden zum Stillstand.
+\begin{itemize}
+  \item Alle fest mit dem Auto verbundenen Teile (Sitze, Lenkrad) kommen
+        gleichzeitig mit ihm zum Stillstand.
+  \item Eine nicht angeschnallte Person ist nicht fest mit dem Auto
+        verbunden. In horizontaler Richtung wirkt zunächst keine Kraft auf
+        sie, und sie behält ihre Geschwindigkeit von \SI{40}{km/h} bei.
+  \item Die gleichförmige Bewegung endet erst abrupt, wenn die Person auf
+        das Lenkrad oder die Windschutzscheibe trifft. Erst dann wirken
+        grosse Kräfte, die Ursache der schweren Verletzungen. Der Gurt
+        verbindet die Person früh mit dem Auto und verteilt die Bremsung auf
+        den ganzen Bremsweg des Autos.
+\end{itemize}
+
+\schritt{Vorderes Auto}Es wird von hinten angestossen und nach vorn
+beschleunigt.
+\begin{itemize}
+  \item Der Sitz wird mit dem Auto nach vorn geschoben; die Person bleibt in
+        Ruhe, bis der Sitz ihren Rumpf anschiebt.
+  \item Der Kopf bleibt in Ruhe, bis er auf die Kopfstütze trifft, und wird
+        erst dann beschleunigt. Ist die Kopfstütze zu niedrig eingestellt,
+        bleibt der Kopf in Ruhe, bis ihn der Hals hinterherzieht: Der Hals
+        wird überstreckt (\emph{Schleudertrauma}\index{Schleudertrauma}).
+  \item Danach rollt das Auto entweder aus, oder es bremst (eingelegter
+        Gang, Bremse). Dann bewegt sich der Kopf mit der erreichten
+        Geschwindigkeit weiter nach vorn, gegen die Windschutzscheibe.
+\end{itemize}
+Eine richtig eingestellte Kopfstütze verkürzt die Zeit, in der der Kopf
+gegenüber dem Rumpf zurückbleibt, und schützt so den Hals.
+\end{beispiel}
+
 \subsection{Inertialsysteme}
 
 Das Trägheitsgesetz kann nicht in jedem Bezugssystem gelten: In einem
@@ -73,6 +158,36 @@ bewegt sich in der Galaxis, und so fort. Für viele Zwecke ist das Laborsystem
 aber in guter Näherung ein Inertialsystem; die Abweichungen werden in
 \cref{sec:beschleunigte-bs} behandelt.
 \end{bemerkung}
+
+\begin{beispiel}[Raumsonde Voyager~1]
+Wie nahe kommt ein realer Körper dem kräftefreien Fall? Die 1977 gestartete
+Raumsonde Voyager~1 war am 18.~November 2026 genau einen Lichttag von der
+Erde entfernt, also
+\begin{equation*}
+  c\cdot\SI{1}{d} = \SI{3.0e8}{m/s}\cdot\SI{86400}{s}
+  \approx \SI{2.6e13}{m} = \SI{2.6e10}{km}\approx\SI{173}{AE}.
+\end{equation*}
+\begin{itemize}
+  \item Die Gravitation der Sonne erzeugt dort eine Beschleunigung
+        $GM_\odot/r^2\approx\SI{2e-7}{m/s^2}$, also etwa $2\cdot10^{-8}\,g$; der
+        Einfluss der Milchstrasse ist noch etwa tausendmal kleiner.
+  \item Die Reibung mit dem extrem dünnen interstellaren Gas ist mit einer
+        Verzögerung von der Grössenordnung $10^{-15}\,g$ praktisch null.
+\end{itemize}
+Die Sonde fliegt deshalb nahezu kräftefrei mit rund \SI{17}{km/s}
+geradeaus. Ganz konstant ist die Geschwindigkeit nicht: Die Sonne bremst
+weiter, und für $r\to\infty$ strebt die Geschwindigkeit gegen etwa
+\SI{16.7}{km/s} (\cref{sec:potential}).
+
+Wer bewegt sich dabei auf wen zu? In etwa \num{40000} Jahren wird
+Voyager~1 in rund 1,7~Lichtjahren Abstand am Stern Gliese~445 vorbeiziehen.
+Der Stern ist heute etwa 17~Lichtjahre von der Sonne entfernt, dann aber
+nur noch etwa 3,5~Lichtjahre, weil er sich seinerseits schnell auf das
+Sonnensystem zubewegt. Die Begegnung ist also überwiegend eine Bewegung des
+Sterns, im Bezugssystem der Sonne betrachtet. In einem anderen
+Inertialsystem wäre die Aufteilung eine andere; physikalisch bestimmt ist nur
+die \emph{Relativbewegung} (\cref{sec:galilei}).
+\end{beispiel}
 
 \subsection{Relativitätsprinzip und Galilei-Transformation}
 \label{sec:galilei}
@@ -158,8 +273,6 @@ derselben Form. Zusammengefasst:
   \item Die Physik ändert sich beim Wechsel zwischen Inertialsystemen nicht.
 \end{itemize}
 
-\experiment{Auffahrunfall; Raumsonde Voyager.}
-
 % ----------------------------------------------------------------------
 \section{Zweites Newtonsches Axiom: Bewegungsgesetz}
 \label{sec:newton2}
@@ -179,7 +292,29 @@ welcher die Kraft wirkt.
 \subsection{Kraftbegriff}
 
 Die Kraft wird über die von ihr bewirkte Bewegungsänderung definiert: Eine
-Kraft ist die Ursache einer Geschwindigkeitsänderung. Um das Bewegungsgesetz
+\emph{Kraft}\index{Kraft} ist derjenige äussere Einfluss auf einen Körper in einem
+Inertialsystem, der Betrag oder Richtung seiner Geschwindigkeit ändert. Drei
+Eigenschaften des Begriffs sind für alles Weitere wichtig:
+\begin{itemize}
+  \item Eine Kraft beschreibt eine \emph{Wechselwirkung} zwischen zwei
+        Körpern (\cref{sec:newton3}). Man unterscheidet
+        \emph{Kontaktkräfte}\index{Kontaktkraft} (Normalkraft, Reibung, Seilkraft) und
+        \emph{Fernwirkungskräfte}\index{Fernwirkungskraft}, die über ein Feld vermittelt werden
+        (Gravitation, \cref{sec:gravfeld}).
+  \item Die Kraft erlaubt es, einen Körper \emph{isoliert} zu betrachten:
+        Statt Stein und Erde gemeinsam zu beschreiben, ersetzt man die Erde
+        durch die Kraft, die sie auf den Stein ausübt.
+  \item Alle bekannten Kräfte gehen auf vier \emph{Grundkräfte}\index{Grundkräfte} zurück:
+        die Gravitation zwischen Massen, die elektromagnetische
+        Wechselwirkung, die starke und die schwache Kernkraft. In der
+        Mechanik treten nur die ersten beiden auf. Die Kontaktkräfte sind
+        mikroskopisch elektromagnetisch: Eine Normalkraft ist die Federkraft
+        der elektrischen Abstossung der Elektronenhüllen, und auch
+        Reibungskräfte entstehen so. Die Kernkräfte haben Reichweiten von
+        etwa \SI{e-15}{m} beziehungsweise noch weniger und spielen für die
+        Bewegung makroskopischer Körper keine Rolle.
+\end{itemize}
+Um das Bewegungsgesetz
 quantitativ zu fassen, gehen wir in zwei Schritten vor. Zuerst lesen wir aus
 Experimenten mit Körpern konstanter Masse den Zusammenhang
 $\vec F = m\vec a$ ab (\cref{sec:newton2-fma}). Danach formulieren wir das
@@ -621,6 +756,43 @@ guter Näherung unabhängig von der Geschwindigkeit. Der
 $\mu_\tx{G} < \mu_\tx{H}$.
 \end{definition}
 
+Typische Werte zeigt \cref{tab:reibungszahlen}. Sie streuen je nach
+Oberflächenzustand stark und sind nur als Richtwerte zu verstehen. Drei
+Beobachtungen lassen sich aber ablesen:
+\begin{itemize}
+  \item Die Koeffizienten sind dimensionslos und liegen meist zwischen
+        etwa $0{,}1$ und $1$; Werte über $1$ (Kupfer auf Gusseisen) sind
+        möglich, denn $\mu$ ist kein Anteil.
+  \item Ein Wasserfilm senkt die Reibung stark (Gummi auf nassem statt
+        trockenem Beton): Der Bremsweg eines Autos, $s = v^2/(2\mu g)$ bei
+        blockierenden Rädern, wird dadurch etwa dreimal so lang.
+  \item Teflon und gewachste Ski auf Schnee erreichen Werte um $0{,}05$; in
+        diesem Bereich ist die Reibung oft nicht mehr vernachlässigbar, aber
+        klein gegen die Gewichtskraft.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Richtwerte für Haft- und Gleitreibungskoeffizienten (trockene, saubere Oberflächen, wenn nichts anderes angegeben).}
+\label{tab:reibungszahlen}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Materialpaar & $\mu_\tx H$ & $\mu_\tx G$ \\
+\midrule
+Stahl auf Stahl & 0,7 & 0,6 \\
+Messing auf Stahl & 0,5 & 0,4 \\
+Kupfer auf Gusseisen & 1,1 & 0,3 \\
+Glas auf Glas & 0,9 & 0,4 \\
+Teflon auf Teflon & 0,04 & 0,04 \\
+Teflon auf Stahl & 0,04 & 0,04 \\
+Gummi auf trockenem Beton & 1,0 & 0,8 \\
+Gummi auf nassem Beton & 0,3 & 0,25 \\
+gewachste Ski auf Schnee (\SI{0}{\celsius}) & 0,1 & 0,05 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{figure}[ht]
 \centering
 \input{abbildungen/reibung}
@@ -649,7 +821,9 @@ berühren sich nur an wenigen Spitzen.
 \begin{itemize}
   \item \emph{Abhängigkeit von $F_N$.} Drückt man stärker, so werden diese
 Spitzen plattgedrückt, und die \emph{tatsächliche} Kontaktfläche wächst
-proportional zur Normalkraft.
+proportional zur Normalkraft (\cref{fig:reibung-mikro}). Aufnahmen mit
+dem Rasterkraftmikroskop zeigen selbst auf polierten Keramikoberflächen
+Erhebungen von einigen bis einigen hundert Nanometern.
   \item \emph{Keine Abhängigkeit von der Auflagefläche.} Eine grössere Auflage
         verteilt dieselbe Last auf mehr Spitzen, die dafür weniger stark
         gedrückt werden; die wahre Kontaktfläche bleibt gleich.
@@ -659,6 +833,13 @@ proportional zur Normalkraft.
         einmal rutscht, ist leichter in Bewegung zu halten, als sie
         loszureissen war (\cref{fig:reibung}).
 \end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/reibung-mikro}
+\caption{Mikroskopisches Modell der Kontaktreibung. Zwei raue Oberflächen berühren sich nur an wenigen Spitzen (rot). Bei grösserer Normalkraft $F_N$ (rechts) werden die Spitzen stärker plattgedrückt, und die tatsächliche Kontaktfläche wächst.}
+\label{fig:reibung-mikro}
+\end{figure}
 
 \experiment{Haftreibung; schiefe Ebene; Oberflächen im Mikroskop.}
 
@@ -845,8 +1026,7 @@ entgegengesetzter Richtung:
 \end{equation}
 \end{axiom}
 
-\experiment{Zwei Wagen mit Seil; zwei Federwaagen; Nachweis von Exoplaneten
-über die Bewegung des Sterns.}
+\experiment{Zwei Wagen mit Seil; zwei Federwaagen.}
 
 Das Reaktionsprinzip besagt, dass Kräfte stets als \emph{Wechselwirkung}\index{Wechselwirkung}
 zwischen zwei Körpern auftreten; Kraft und Gegenkraft sind zwei Seiten
@@ -856,6 +1036,31 @@ Masse $m$ mit $mg$ angezogen. Ihre Beschleunigung ist aber
 $a_E = mg/m_E$, also um den Faktor $m/m_E\sim10^{-25}$ (für $m\sim\SI{1}{kg}$)
 kleiner als $g$. Zusammen mit dem zweiten Axiom folgt aus dem dritten die
 Impulserhaltung (\cref{satz:impulssatz}).
+
+\begin{beispiel}[Nachweis von Exoplaneten]
+\label{bsp:exoplaneten}
+Planeten um andere Sterne (\emph{Exoplaneten}\index{Exoplanet}) sind viele Lichtjahre entfernt
+und neben ihrem Stern meist nicht direkt sichtbar. Zwei indirekte Methoden
+haben sich durchgesetzt:
+\begin{itemize}
+  \item \emph{Transitmethode}: Zieht der Planet von der Erde aus gesehen vor
+        dem Stern vorbei, so sinkt die gemessene Helligkeit periodisch um
+        den Bruchteil $(R_\tx P/R_\star)^2$ der Querschnittsflächen.
+  \item \emph{Radialgeschwindigkeitsmethode}: Nach dem Reaktionsprinzip
+        zieht der Planet den Stern mit derselben Kraft an wie der Stern den
+        Planeten. Beide umlaufen deshalb den gemeinsamen Schwerpunkt
+        (\cref{sec:schwerpunkt}); der Stern beschreibt eine kleine Bahn mit
+        der Geschwindigkeit $v_\star = (m_\tx P/M_\star)\,v_\tx P$. Die
+        Komponente dieser Geschwindigkeit in Sichtrichtung verschiebt die
+        Spektrallinien des Sterns periodisch (Dopplereffekt).
+\end{itemize}
+Für einen jupiterähnlichen Planeten um einen sonnenähnlichen Stern ist
+$m_\tx P/M_\star\approx10^{-3}$ und $v_\tx P\approx\SI{13}{km/s}$, also
+$v_\star\approx\SI{13}{m/s}$, eine Linienverschiebung um den relativen
+Betrag $v_\star/c\approx4\cdot10^{-8}$. Mit der zweiten Methode wurde 1995 der erste
+Planet um einen sonnenähnlichen Stern nachgewiesen (Nobelpreis für Physik
+2019, an zwei Astronomen aus Genf).
+\end{beispiel}
 
 \subsection{Reaktionsprinzip und Kräftegleichgewicht}
 
@@ -961,8 +1166,34 @@ beschleunigende Kraft ist die Vektorsumme aller äusseren Kräfte.
 
 Der Beweis folgt in \cref{sec:schwerpunkt}: Nach dem Reaktionsprinzip treten
 innere Kräfte stets paarweise entgegengesetzt auf und heben sich in der Summe
-auf. (Man kann sich deshalb nicht, wie Baron Münchhausen, am eigenen Schopf
-aus dem Sumpf ziehen.)
+auf.
+
+\begin{beispiel}[Am eigenen Schopf aus dem Sumpf]
+Der Lügenbaron Münchhausen behauptet, er habe sich samt Pferd an seinem
+eigenen Zopf aus dem Sumpf gezogen. Dass das nicht geht, ist klar; die Frage
+ist, wie man es physikalisch begründet.
+
+\schritt{Naheliegendes Argument}Die Hand zieht am Zopf, der Zopf mit
+entgegengesetzt gleicher Kraft an der Hand, $\vec F_{\tx{Hand}\to\tx{Zopf}}
+= -\vec F_{\tx{Zopf}\to\tx{Hand}}$; also sei keine Bewegung möglich. Das
+Argument beweist zu viel: Mit ihm könnte man auch keinen Hut vom Kopf heben,
+denn auch dort sind Kraft und Gegenkraft gleich gross.
+
+\schritt{Richtiges Argument}Entscheidend ist, welches System man betrachtet,
+und dass Kraft und Gegenkraft an \emph{verschiedenen} Körpern angreifen.
+\begin{itemize}
+  \item System «Reiter und Pferd»: Die Zugkraft am Zopf ist eine
+        \emph{innere} Kraft. Nach dem Satz oben kann sie den Schwerpunkt
+        des Systems nicht beschleunigen. Äussere Kräfte sind nur die
+        Gewichtskraft und die Kraft des Sumpfes.
+  \item System «Kopf»: Die Zugkraft am Zopf ist eine äussere Kraft auf den
+        Kopf, sie wird aber durch die Kraft des Halses ausgeglichen, der mit
+        dem Rumpf verbunden ist.
+\end{itemize}
+Beim Hut dagegen gehört der Hut nicht zum System des Körpers: Die Hand übt
+eine äussere Kraft auf ihn aus, und der Arm stützt sich über den Rumpf am
+Boden ab.
+\end{beispiel}
 
 Daraus folgt etwa für ein Fahrzeug: Die Kräfte des Motors sind innere
 Kräfte und können den Schwerpunkt nicht beschleunigen. Die beschleunigende
@@ -1063,6 +1294,14 @@ Auftriebskraft angreift, nämlich im Schwerpunkt des verdrängten Fluids
 \section{Beschleunigte Bezugssysteme}
 \label{sec:beschleunigte-bs}
 % ----------------------------------------------------------------------
+
+Wer in einem Bus steht, wird beim Anfahren nach hinten, beim Bremsen nach
+vorn und in der Kurve nach aussen gedrückt. Welche Kräfte sind das? Im
+Inertialsystem der Strasse gibt es keine Kraft, die einen Fahrgast nach vorn
+oder nach aussen zieht; er bewegt sich nach dem Trägheitsgesetz weiter,
+während der Bus seine Bewegung ändert. Im Bezugssystem des Busses dagegen
+scheinen solche Kräfte zu wirken. Dieser Abschnitt klärt, wie man Bewegungen
+in beschleunigten Bezugssystemen beschreibt.
 
 In Inertialsystemen bewegen sich kräftefreie Körper geradlinig gleichförmig,
 und für $\vec F\ne0$ ändert sich die Bewegung nach $\vec F = \dot{\vec p}$. In
@@ -1262,8 +1501,22 @@ $Q$ den Übergang:
 \begin{equation}
   \vec r = \vec R_0 + \vec V_0\,t + Q\,\vec r\,',\qquad t' = t .
 \end{equation}
-Translationen, gleichförmige Bewegungen und Drehungen bilden die erlaubten
-Transformationen zwischen Inertialsystemen (\emph{Galilei-Gruppe}\index{Galilei-Gruppe}).
+Translationen, gleichförmige Bewegungen und Drehungen bilden zusammen mit
+der Verschiebung des Zeitnullpunkts, $t' = t + \mathrm{const}$, die
+erlaubten Transformationen zwischen Inertialsystemen
+(\emph{Galilei-Gruppe}\index{Galilei-Gruppe}). Die Gesetze der klassischen Mechanik sind
+unter all diesen Transformationen invariant. Diese Symmetrien haben
+weitreichende Folgen, die in \cref{kap:erhaltung} ausgearbeitet werden:
+\begin{itemize}
+  \item Aus der Invarianz unter Verschiebung des Orts folgt die
+        Impulserhaltung,
+  \item aus der Invarianz unter Verschiebung der Zeit die
+        Energieerhaltung,
+  \item aus der Invarianz unter Drehungen die Drehimpulserhaltung.
+\end{itemize}
+Allgemein gehört nach dem Noether-Theorem zu jeder kontinuierlichen Symmetrie
+eine Erhaltungsgrösse; die systematische Behandlung ist Gegenstand der
+theoretischen Mechanik.
 
 \begin{beispiel}[Verdrehtes Inertialsystem]
 Ist $\BS$ um den festen Winkel $\varphi_0$ um die $z$-Achse verdreht, so sind
@@ -1670,6 +1923,7 @@ $v_\tx{Orbit} = \sqrt{g\,r_E} = \sqrt{\SI{9.81}{m/s^2}\cdot\SI{6.37e6}{m}} \appr
 \end{beispiel}
 
 \subsection{Das Gravitationsfeld}
+\label{sec:gravfeld}
 
 Das Gravitationsgesetz beschreibt die Kraft zwischen zwei bestimmten Massen.
 Oft interessiert aber die Wirkung einer Masse auf beliebige Probekörper an
@@ -1921,4 +2175,9 @@ nicht ändern; sie sind Gegenstand des nächsten Kapitels.
   wichtiger? Schätzen Sie das Verhältnis der Gezeitenkräfte ab
   ($M_\odot/M_\tx{Mond}\approx2.7\cdot10^7$,
   $r_\tx{Mond} = \SI{3.84e8}{m}$, $r_\odot = \SI{1.5e11}{m}$).}
+\frage{k3-8}{Ein Auto prallt mit \SI{40}{km/h} auf ein stehendes Auto; der
+  Aufprall dauert etwa \SI{0.1}{s}. Welche Kraft «schleudert» eine nicht
+  angeschnallte Person nach vorn? Schätzen Sie ab, welche mittlere Kraft der
+  Gurt auf eine Person mit \SI{75}{kg} ausüben muss, und vergleichen Sie mit
+  ihrer Gewichtskraft.}
 \end{fragen}

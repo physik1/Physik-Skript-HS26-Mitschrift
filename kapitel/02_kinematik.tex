@@ -698,9 +698,18 @@ und $y_\tx{max} = \SI{0.70}{m} + \SI{0.91}{m} = \SI{1.61}{m}$; der Fall vom
 Scheitel dauert $\sqrt{2y_\tx{max}/g} = \SI{0.57}{s}$, insgesamt
 $t_\tx{L} = \SI{1.00}{s}$, und mit $v_{0,x} = \SI{9.06}{m/s}$ folgt die Weite.
 
-\schritt{Kontrolle}Die Grössenordnung stimmt mit Spitzenleistungen (Weltrekord
-\SI{8.95}{m}) überein; das einfache Modell überschätzt leicht, weil
-Luftreibung und Geschwindigkeitsverlust beim Absprung fehlen. Der für die Sprungweite optimale Winkel $\alpha_\tx{ideal}$ ist Gegenstand
+\schritt{Kontrolle}Die Grössenordnung stimmt mit den Spitzenleistungen überein:
+Der Weltrekord lag von 1968 bis 1991 bei \SI{8.90}{m} und liegt seither bei
+\SI{8.95}{m}. Das einfache Modell überschätzt leicht, weil Luftreibung und
+Geschwindigkeitsverlust beim Absprung fehlen.
+
+\schritt{Deutung}Ist das Potential ausgeschöpft? Die Formel zeigt, welche
+Parameter zählen. Für kleine $y_0$ ist $x\approx(v_0^2/g)\sin2\alpha$, die
+Weite wächst also \emph{quadratisch} mit der Anlaufgeschwindigkeit: Ein
+Prozent mehr $v_0$ bringt etwa zwei Prozent, also rund \SI{18}{cm}, mehr
+Weite. Starthöhe und Absprungwinkel gehen dagegen nur schwach ein. Die
+Grenze der Sprungweite ist damit im Wesentlichen die Grenze der
+Sprintgeschwindigkeit, die ein Mensch beim Absprung noch kontrollieren kann. Der für die Sprungweite optimale Winkel $\alpha_\tx{ideal}$ ist Gegenstand
 der Übungen.
 \end{beispiel}
 
@@ -988,7 +997,26 @@ Tangentialbeschleunigung ändert den Betrag der Geschwindigkeit.
 \end{figure}
 
 \begin{beispiel}[Hammerwurf]
-Beim Andrehen des Hammers wirkt neben der Zentripetalbeschleunigung eine
+\schritt{Modellierung}Die Bahn des Hammers ist beim Andrehen keine ebene
+Kurve in einer waagrechten Ebene: Die Kugel läuft in etwa vier Umdrehungen
+auf einer Bahn, deren Ebene um ungefähr \ang{45} gegen die Horizontale
+geneigt ist, mit dem tiefsten Punkt vor und dem höchsten hinter der
+Werferin, und wird dabei von Umdrehung zu Umdrehung schneller. Ein
+brauchbares Modell entsteht in drei Schritten:
+\begin{enumerate}
+  \item \emph{Koordinatensystem anpassen}: Die $x$-$y$-Ebene wird in die
+        geneigte Bahnebene gelegt, und statt $x$, $y$ verwendet man die
+        Polarkoordinaten $r$, $\varphi$ (\cref{sec:polar-allgemein}).
+  \item \emph{Vereinfachen}: Die Bahn wird als Kreis mit festem Radius $r$
+        (Armlänge plus Seil) angenommen; die Schwerkraft, die in der
+        geneigten Ebene eine periodisch wechselnde Komponente hat, wird
+        zunächst vernachlässigt.
+  \item \emph{Komplexität schrittweise erhöhen}: zuerst gleichförmige
+        Kreisbewegung (\cref{sec:kreis-gleichfoermig}), dann Kreisbewegung
+        mit Winkelbeschleunigung (dieser Abschnitt).
+\end{enumerate}
+
+\schritt{Folgerung}Beim Andrehen des Hammers wirkt neben der Zentripetalbeschleunigung eine
 Tangentialbeschleunigung; die Gesamtbeschleunigung zeigt daher nicht genau
 zur Drehachse, sondern eilt dem Hammer um einen Winkel (\emph{tracking angle})
 nach. Lässt die Werferin los, bewegt sich der Hammer tangential weiter, nicht

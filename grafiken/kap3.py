@@ -748,3 +748,61 @@ def gezeiten():
     s.pfeil(P(5.0, 0.35), P(4.2, 0.35), farbe=TEXT, lw=0.9,
             label=r"$\uv r$", wo="mitte-r", z=7)
     return s
+
+
+def _rauprofil(x, rng, n=26, h=0.16, w=0.07):
+    """Raue Oberfläche: unregelmässige Spitzen (Gaussbuckel) auf einer Linie."""
+    y = np.zeros_like(x)
+    mitten = np.sort(rng.uniform(x[0], x[-1], n))
+    for m in mitten:
+        hoehe = h * rng.uniform(0.35, 1.0)
+        breite = w * rng.uniform(0.7, 1.5)
+        y += hoehe * np.exp(-((x - m) / breite) ** 2)
+    return y
+
+
+@abbildung("reibung-mikro")
+def reibung_mikro():
+    s = Skizze("reibung-mikro")
+    B, H = 4.2, 0.8                       # Breite, Körperhöhe
+    x = np.linspace(0, B, 900)
+    rng = np.random.default_rng(11)
+    yl0 = _rauprofil(x, rng)              # Spitzen des unteren Körpers (nach oben)
+    yu0 = 0.55 - _rauprofil(x, rng)       # Spitzen des oberen Körpers (nach unten)
+    rand = (x > 0.08) & (x < B - 0.08)
+    oben_farbe = mische(BESCHL, (1, 1, 1), 0.72)
+    for i, (dx, quant, FN) in enumerate(((0.0, 0.025, 0.75),
+                                         (5.4, 0.12, 1.35))):
+        xx = x + dx
+        spalt = (yu0 - yl0)[rand]
+        d0 = np.quantile(spalt, quant)
+        yu = yu0 - d0
+        kontakt = (yu < yl0) & rand
+        mitte = 0.5 * (yu + yl0)
+        yl = np.where(kontakt, mitte, yl0)
+        yo = np.where(kontakt, mitte, yu)
+        unten = np.vstack([np.column_stack([xx, yl]),
+                           [[xx[-1], -H], [xx[0], -H]]])
+        top = yo.max() + H
+        oben = np.vstack([np.column_stack([xx, yo]),
+                          [[xx[-1], top], [xx[0], top]]])
+        s.flaeche(unten, farbe=KOERPER, kontur=KONTUR, z=1)
+        s.flaeche(oben, farbe=oben_farbe, kontur=KONTUR, z=1.2)
+        idx = np.flatnonzero(kontakt)
+        if idx.size:
+            gruppen = np.split(idx, np.flatnonzero(np.diff(idx) > 1) + 1)
+            for g in gruppen:
+                a, b = max(g[0] - 1, 0), min(g[-1] + 1, len(x) - 1)
+                seg = np.column_stack([xx[a:b + 1], mitte[a:b + 1]])
+                if np.ptp(seg[:, 0]) < 0.04:
+                    xm0 = seg[:, 0].mean()
+                    seg = np.array([[xm0 - 0.02, seg[0, 1]],
+                                    [xm0 + 0.02, seg[0, 1]]])
+                s.linie(seg, farbe=KRAFT, lw=2.4, z=4)
+        xm = xx[0] + B / 2
+        s.pfeil(P(xm, top + 0.12 + FN), P(xm, top + 0.12), farbe=KRAFT,
+                label=r"$\vec F_N$", wo="mitte", abstand=0.2, z=6)
+        s.text(P(xm, -H - 0.15),
+               ("kleine" if i == 0 else "grosse") + r" Normalkraft",
+               anker="s")
+    return s

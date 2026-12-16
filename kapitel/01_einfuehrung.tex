@@ -27,6 +27,38 @@ wiederum experimentell geprüft. Ein Modell ist dabei stets eine
 Idealisierung, deren Gültigkeitsbereich anzugeben ist; ein typisches Beispiel
 ist der Massenpunkt in \cref{kap:kinematik}.
 
+Genauer verfolgt die Physik zwei Forschungsziele, die sich ergänzen:
+\begin{itemize}
+  \item die \emph{Reduktion} komplizierter Phänomene auf möglichst wenige
+        \emph{fundamentale Naturgesetze}\index{Naturgesetz};
+  \item die Konstruktion \emph{effektiver makroskopischer Gesetze} für
+        komplexe Systeme aus typischerweise $10^{23}$ Bausteinen, bei denen
+        die Rückführung auf die Bewegung jedes einzelnen Bausteins weder
+        möglich noch sinnvoll ist (Beispiele: Reibungsgesetze in
+        \cref{sec:reibung}, Thermodynamik in \cref{kap:thermo}).
+\end{itemize}
+Die Naturgesetze verknüpfen dabei drei Gegenstände: die Struktur von
+\emph{Raum und Zeit}, in denen Bewegung stattfindet, die Struktur der
+\emph{Materie}, die sich bewegt, und die Struktur der \emph{Kraftfelder}, über
+die Körper aufeinander wirken. Die klassische Mechanik macht zu allen dreien
+einfache Annahmen: euklidischer Raum und absolute Zeit, Körper als
+Massenpunkte oder starre Körper, Kräfte als gegebene Funktionen von Ort,
+Geschwindigkeit und Zeit.
+
+Drei Begriffe sind dabei zu unterscheiden:
+\begin{description}
+  \item[Theorie\index{Theorie}] ein mathematisches Konzept, das \emph{im Prinzip} eine
+        ganze Klasse von Naturphänomenen vollständig beschreibt (etwa die
+        Newtonsche Mechanik);
+  \item[Modell\index{Modell}] eine vereinfachte Beschreibung eines komplexen Systems
+        durch andere physikalische Objekte oder Prozesse (etwa die Erde als
+        Massenpunkt);
+  \item[Experiment\index{Experiment}] die einzige zulässige Methode, Theorien und Modelle zu
+        testen. Ein Experiment kann eine Theorie nicht beweisen, wohl aber
+        widerlegen (\emph{falsifizieren}\index{Falsifizierbarkeit}); eine Theorie ist umso
+        brauchbarer, je mehr Falsifikationsversuche sie übersteht.
+\end{description}
+
 Ein Modell vernachlässigt Effekte, deren relative Grösse durch einen kleinen
 dimensionslosen Parameter beschrieben wird. Für die Bahn der Erde um die Sonne
 ist das Verhältnis von Erdradius zu Bahnradius, $r_E/\SI{1}{AE}\approx4\cdot10^{-5}$,
@@ -66,11 +98,90 @@ $\einh{t} = \si{s}$, wobei das Präfix «m» (milli) für den Faktor $10^{-3}$ s
 Formeln geben quantitative Zusammenhänge zwischen Grössen an, etwa
 $v = \ell/t$ mit $\einh{v} = \si{m/s}$. Dabei werden Einheiten wie
 algebraische Faktoren behandelt: Sie werden multipliziert, dividiert und
-gekürzt. Grundlage ist das Internationale Einheitensystem (SI) mit den
-Basiseinheiten Meter, Kilogramm, Sekunde, Ampere, Kelvin, Mol und Candela.
-Seit 2019 sind sie über festgelegte Werte von Naturkonstanten definiert, etwa
-die Sekunde über eine Übergangsfrequenz des Cäsiumatoms und der Meter über die
+gekürzt.
+
+\paragraph{Wahl der Einheiten.}
+Eine Einheit kann auf zwei Arten festgelegt werden:
+\begin{itemize}
+  \item \emph{willkürlich}, durch ein vereinbartes Normal (historisch etwa
+        die Elle, die Länge eines Unterarms, oder das Urkilogramm in Paris);
+  \item \emph{natürlich}, durch eine Grösse, die ein Naturgesetz fixiert,
+        etwa die Wellenlänge einer bestimmten Spektrallinie.
+\end{itemize}
+Natürliche Einheiten haben den Vorteil, dass sie überall und jederzeit
+reproduzierbar sind, ohne Vergleich mit einem einzelnen Gegenstand.
+
+Ein \emph{Masssystem}\index{Masssystem} legt einige \emph{Basisgrössen}\index{Basisgrösse} mit ihren
+Einheiten fest, und zwar gerade so viele, dass sich alle übrigen
+physikalischen Grössen darstellen lassen. Alle anderen Grössen sind
+\emph{abgeleitete Grössen}\index{abgeleitete Grösse}: Ihre Einheiten sind Produkte von Potenzen
+der Basiseinheiten.
+
+Grundlage ist das \emph{Internationale Einheitensystem}\index{SI-Einheitensystem} (SI, \emph{Système
+International d'Unités}) mit sieben Basisgrössen (\cref{tab:si}). Für die
+Mechanik genügen die ersten drei: Länge, Masse und Zeit; die Temperatur kommt
+in \cref{kap:thermo} hinzu. Seit 2019 sind alle Basiseinheiten über
+festgelegte Werte von Naturkonstanten definiert, etwa die Sekunde über eine
+Übergangsfrequenz des Cäsiumatoms und der Meter über die
 Lichtgeschwindigkeit; damit ist jede Einheit überall im Labor reproduzierbar.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Die Basisgrössen des SI. Die ersten drei sind die Grundgrössen der Mechanik.}
+\label{tab:si}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Basisgrösse & Symbol & Einheit & Zeichen \\
+\midrule
+Länge & $\ell$, $s$, \dots & Meter & \si{m} \\
+Masse & $m$ & Kilogramm & \si{kg} \\
+Zeit & $t$ & Sekunde & \si{s} \\
+\midrule
+elektrische Stromstärke & $I$ & Ampere & \si{A} \\
+Temperatur & $T$ & Kelvin & \si{K} \\
+Stoffmenge & $\nu$ & Mol & \si{mol} \\
+Lichtstärke & $I_v$ & Candela & \si{cd} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Beispiele abgeleiteter Grössen der Mechanik sind
+\begin{align*}
+  &\text{Geschwindigkeit:} && \einh{v} = \si{m/s},\\
+  &\text{Kraft:} && \einh{F} = \si{N} = \si{kg.m/s^2},\\
+  &\text{Energie:} && \einh{E} = \si{J} = \si{N.m} = \si{kg.m^2/s^2},\\
+  &\text{Leistung:} && \einh{P} = \si{W} = \si{J/s} = \si{kg.m^2/s^3}.
+\end{align*}
+Die Stoffmenge wird in diesem Skript mit $\nu$ bezeichnet, um sie von der
+Teilchenzahl $N$ zu unterscheiden (\cref{kap:thermo}).
+
+\paragraph{Vorsätze.}
+Grössen, die viele Zehnerpotenzen überspannen, schreibt man mit
+\emph{Vorsätzen}\index{Vorsatz (Einheit)} (\cref{tab:vorsaetze}). Ein Vorsatz ist ein reiner
+Zahlenfaktor und wird mit der Einheit zusammen potenziert:
+$\SI{1}{cm^3} = (\SI{e-2}{m})^3 = \SI{e-6}{m^3}$, nicht \SI{e-2}{m^3}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Vorsätze für Zehnerpotenzen.}
+\label{tab:vorsaetze}
+\begin{tabular}{@{}lll@{\hspace{3em}}lll@{}}
+\toprule
+Vorsatz & Zeichen & Faktor & Vorsatz & Zeichen & Faktor \\
+\midrule
+Deka & da & $10^{1}$ & Dezi & d & $10^{-1}$ \\
+Hekto & h & $10^{2}$ & Zenti & c & $10^{-2}$ \\
+Kilo & k & $10^{3}$ & Milli & m & $10^{-3}$ \\
+Mega & M & $10^{6}$ & Mikro & \textmu & $10^{-6}$ \\
+Giga & G & $10^{9}$ & Nano & n & $10^{-9}$ \\
+Tera & T & $10^{12}$ & Piko & p & $10^{-12}$ \\
+Peta & P & $10^{15}$ & Femto & f & $10^{-15}$ \\
+Exa & E & $10^{18}$ & Atto & a & $10^{-18}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 Der Zahlenwert $\{X\}$ hängt von der gewählten Einheit ab, die Grösse $X$
 selbst nicht: Ersetzt man $\einh X$ durch $k\,\einh X$, so wird
@@ -184,11 +295,18 @@ Ein Ergebnis, das um Zehnerpotenzen davon abweicht, ist falsch. Die Beispiele
 in diesem Skript enden deshalb mit einer \emph{Kontrolle}: Dimension,
 Vorzeichen, Grenzfälle und Grössenordnung.
 
-\begin{bemerkung}
+\begin{bemerkung}[Einheiten angeben]
 Physikalische Grössen sind \emph{immer} mit Einheit anzugeben. Die Verwechslung
-von Einheiten hat wiederholt zu folgenschweren Fehlern geführt; bekannt ist
-der Verlust des \emph{Mars Climate Orbiter}\index{Mars Climate Orbiter} (1999), bei dem zwei Teams
-unterschiedliche Einheitensysteme verwendeten.
+von Einheiten hat wiederholt zu folgenschweren Fehlern geführt. Bekannt ist
+der Verlust des \emph{Mars Climate Orbiter}\index{Mars Climate Orbiter}, einer rund
+125~Millionen US-Dollar teuren Sonde, die am 23.~September 1999 in der
+Marsatmosphäre verglühte. Eine Navigationssoftware lieferte die Kenngrössen
+der Triebwerksstösse in angloamerikanischen Einheiten (Pfund statt
+Kilogramm beziehungsweise Newton), die übernehmende Software erwartete
+SI-Einheiten, und die Umrechnung wurde bei der Übergabe nicht kommuniziert.
+Die Bahnkorrekturen waren dadurch systematisch falsch: Die Sonde näherte sich
+der Marsoberfläche bis auf etwa \SI{57}{km} statt der geplanten \SI{150}{km}.
+Ein Zahlenwert ohne Einheit ist keine Angabe einer physikalischen Grösse.
 \end{bemerkung}
 
 % ----------------------------------------------------------------------
@@ -289,6 +407,8 @@ eine Bewegung präzise?
 \begin{formeluebersicht}
 \fu{Physikalische Grösse}{Grösse $=$ Zahlenwert $\times$ Einheit, $G = \{G\}\,\einh G$}
   {Summen und Gleichungen nur zwischen Grössen gleicher Dimension}{def:groesse}
+\fu{SI-Basisgrössen}{Mechanik: Länge (\si{m}), Masse (\si{kg}), Zeit (\si{s}); dazu \si{A}, \si{K}, \si{mol}, \si{cd}}
+  {alle übrigen Einheiten sind Potenzprodukte davon}{tab:si}
 \fu{Dimensionsanalyse}{Ansatz $X = a^\alpha b^\beta c^\gamma$, Exponentenvergleich der Basiseinheiten}
   {liefert Potenzgesetze bis auf dimensionslose Faktoren}{sec:dimension}
 \fu{Argumente von Funktionen}{$e^x$, $\sin x$, $\ln x$ nur mit dimensionslosem $x$}
