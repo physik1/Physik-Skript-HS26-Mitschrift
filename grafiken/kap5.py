@@ -985,3 +985,39 @@ def reifen():
     s.text(o + P(0.55, yb - 0.65), r"$F_N$ vorn grösser", anker="e",
            farbe=KRAFT)
     return s
+
+
+@abbildung("hantel-schraeg")
+def hantel_schraeg():
+    """Schräg zur Drehachse befestigte Hantel: L steht senkrecht zur Stange."""
+    s = Skizze("hantel-schraeg")
+    O = P(0, 0)
+    th = np.radians(35)                   # Winkel Stange - Drehachse
+    l = 1.9
+    e = P(np.sin(th), np.cos(th))         # Richtung zu m1
+    n = P(-np.cos(th), np.sin(th))        # senkrecht zur Stange (oben links)
+    # Drehachse
+    s.linie([P(0, -2.6), P(0, 2.2)], farbe=HILF, lw=0.8, strich=(0, (6, 3)))
+    s.pfeil(P(0, 2.45), P(0, 3.4), farbe=DREH, label=r"$\vec\omega$",
+            wo="ende", z=7)
+    # Lager
+    for y in (-2.6, 2.2):
+        s.flaeche([P(-0.22, y - 0.12), P(0.22, y - 0.12), P(0.22, y + 0.12),
+                   P(-0.22, y + 0.12)], farbe=KOERPER_DUNKEL, z=2)
+    # Stange und Massen
+    m1, m2 = O + l * e, O - l * e
+    s.linie([m2, m1], farbe=KONTUR, lw=2.0, z=3)
+    kugel(s, m1, 0.26, farbe=ORT, z=4)
+    kugel(s, m2, 0.26, farbe=ORT, z=4)
+    s.text(m1 + P(0.32, 0.05), r"$m_1$", anker="e")
+    s.text(m2 + P(-0.32, -0.05), r"$m_2$", anker="w")
+    # Bahnkreise der Massen (Ellipsen in Schrägsicht)
+    for m in (m1, m2):
+        s.linie(geo.ellipse(P(0, m[1]), abs(m[0]), 0.22), farbe=BAHN,
+                lw=0.6, strich=(0, (3, 2)), z=1)
+    # Drehimpuls senkrecht zur Stange
+    s.pfeil(O, O + 1.7 * n, farbe=DREH, label=r"$\vec L$", wo="ende", z=7)
+    s.punkt(O, z=8)
+    s.text(O + P(0.12, -0.12), r"$O$", anker="se")
+    s.winkelbogen(O, 90, 55, 0.7, label=r"$\vartheta$")
+    return s

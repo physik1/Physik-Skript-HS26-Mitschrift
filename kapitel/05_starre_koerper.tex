@@ -1089,6 +1089,55 @@ Eine in Lagern gehaltene Drehung hat eine
 \end{itemize}
 \end{definition}
 
+Bei statischer Unwucht läuft der Schwerpunkt auf einem Kreis um die Achse.
+Er braucht dafür nach \cref{def:zentripetalkraft} eine Zentripetalkraft
+$M\omega^2 d$ (Abstand $d$ des Schwerpunkts von der Achse), die die
+festgehaltene Achse aufbringen muss; diese Lagerkraft läuft mit dem Körper
+um und erzeugt Vibrationen mit der Drehfrequenz. Bei dynamischer Unwucht
+liegt der Schwerpunkt dagegen auf der Achse, und die Kräfte heben sich auf;
+es bleibt aber ein umlaufendes Drehmoment.
+
+\begin{beispiel}[Schräg befestigte Hantel]
+\label{bsp:hantel-schraeg}
+Zwei gleiche Massen $m$ sitzen an den Enden einer masselosen Stange der
+Länge $2l$, die in ihrer Mitte $O$ unter dem Winkel $\vartheta$ an einer
+Drehachse befestigt ist (\cref{fig:hantel-schraeg}).
+
+\schritt{Gesucht}Richtung des Drehimpulses $\vec L$ bezüglich $O$.
+
+\schritt{Rechnung}Der Gesamtdrehimpuls ist die Vektorsumme der einzelnen
+Drehimpulse bezüglich desselben Punktes,
+$\vec L = \sum_i m_i\,\vec r_i\times\vec v_i$. Mit
+$\vec v_i = \vec\omega\times\vec r_i$ und dem doppelten Kreuzprodukt
+(\cref{sec:kreuzprodukt}) wird jeder Summand
+\begin{equation*}
+  m\,\vec r_i\times(\vec\omega\times\vec r_i)
+  = m\bigl(r_i^2\,\vec\omega - (\vec r_i\cdot\vec\omega)\,\vec r_i\bigr) .
+\end{equation*}
+Der erste Term zeigt längs $\vec\omega$, der zweite längs der Stange. Wegen
+$\vec r_2 = -\vec r_1$ sind beide Summanden gleich, und $\vec L$ ist der
+Anteil von $2ml^2\vec\omega$ senkrecht zur Stange:
+\begin{equation*}
+  \vec L\perp\text{Stange},\qquad \abs{\vec L} = 2ml^2\omega\sin\vartheta .
+\end{equation*}
+
+\schritt{Deutung}$\vec L$ ist nicht parallel zu $\vec\omega$, sondern
+liegt in der Ebene aus Achse und Stange und läuft mit der Hantel um die
+Achse um. Die Lager müssen das Drehmoment $\vec M = \dot{\vec L}
+= \vec\omega\times\vec L$ aufbringen. Lässt man die Achse los, so ist kein
+Drehmoment mehr da: $\vec L$ bleibt erhalten, und nun rotiert die
+Drehachse $\vec\omega$ um $\vec L$. Nur für $\vartheta = \ang{90}$
+(Stange senkrecht zur Achse, eine Hauptachse) ist $\vec L\parallel\vec\omega$,
+und die Hantel dreht sich auch an einer \emph{freien Achse} ruhig.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/hantel-schraeg}
+\caption{Schräg an der Drehachse befestigte Hantel: Der Drehimpuls $\vec L$ bezüglich $O$ steht senkrecht zur Stange und ist nicht parallel zu $\vec\omega$. Er läuft mit der Hantel um die Achse um; die Lager müssen dafür ein Drehmoment aufbringen.}
+\label{fig:hantel-schraeg}
+\end{figure}
+
 Bei dynamischer Unwucht ist $\vec L\nparallel\vec\omega$. Da die Achse
 $\uv\omega$ festgehalten wird, läuft $\vec L$ mit dem Körper um und ist nicht
 konstant; die Lager müssen das Drehmoment $\vec M = \dot{\vec L}$ aufbringen.
@@ -1096,7 +1145,9 @@ Allgemein hängen $\vec L$ und $\vec\omega$ über den \emph{Trägheitstensor}\in
 zusammen, eine symmetrische $3\times3$-Matrix:
 \begin{equation}
   \vec L = \mathsf I\,\vec\omega,\qquad
-  \mathsf I \;\xrightarrow{\text{Hauptachsen}}\;
+  \mathsf I = \begin{pmatrix} I_{xx}&I_{xy}&I_{xz}\\ I_{yx}&I_{yy}&I_{yz}\\
+  I_{zx}&I_{zy}&I_{zz}\end{pmatrix}
+  \;\xrightarrow{\text{Hauptachsen}}\;
   \begin{pmatrix} I_1&0&0\\0&I_2&0\\0&0&I_3\end{pmatrix} .
 \end{equation}
 Die Hauptträgheitsachsen sind die Eigenvektoren von $\mathsf I$. Dass es stets

@@ -325,7 +325,11 @@ eine feste \emph{Zahl} von Atomen, ist die Wärmekapazität demnach eine
 Eigenschaft der Atomzahl und nicht der Masse. Ebenso haben alle einatomigen
 Gase denselben Wert $C_{V,\tx{mol}} = \SI{12.5}{J/(mol.K)}$ und die meisten
 zweiatomigen $C_{V,\tx{mol}}\approx\SI{20.8}{J/(mol.K)}$. Diese Werte hängen
-offenbar davon ab, wie viele Freiheitsgrade ein Teilchen hat. Das wird
+offenbar davon ab, wie viele Freiheitsgrade ein Teilchen hat. Auch bei
+demselben Stoff hängt die Wärmekapazität vom Aggregatzustand ab: Wasserdampf
+hat $C_{V,\tx{mol}}\approx3R\approx\SI{25}{J/(mol.K)}$, Eis nahe
+\SI{0}{\celsius} etwa \SI{38}{J/(mol.K)} und flüssiges Wasser mit
+\SI{75.3}{J/(mol.K)}, also rund $9R$, ungewöhnlich viel. Das wird
 verständlich, wenn man die Temperatur mikroskopisch deutet
 (\cref{sec:aequipartition}).
 
@@ -1582,6 +1586,42 @@ beiden Fällen überein, nur der Ortsraum ist verschieden, also
 Jedes Teilchen trägt einen Faktor $V$ bei, weil es unabhängig von den anderen
 jeden Ort im Volumen einnehmen kann.
 
+\begin{beispiel}[Teilchen auf zwei Hälften]
+\label{bsp:zwei-haelften}
+Man teilt das Volumen gedanklich in eine linke und eine rechte Hälfte und
+fragt nur, \emph{wie viele} Teilchen links sind. Der Makrozustand ist dann die
+Zahl $n$ der Teilchen links, ein Mikrozustand gibt für jedes einzelne
+Teilchen an, auf welcher Seite es ist.
+
+\schritt{Abzählen für $N = 4$}Es gibt $2^4 = 16$ Mikrozustände. Die
+Makrozustände $n = 0,1,2,3,4$ werden durch
+\begin{equation*}
+  \Omega(n) = \binom{4}{n} = 1,\ 4,\ 6,\ 4,\ 1
+\end{equation*}
+Mikrozustände realisiert: Für $n = 1$ kann jedes der vier Teilchen das eine
+linke sein, für $n = 2$ gibt es $\binom42 = 6$ Paare. Die gleichmässige
+Verteilung $2:2$ ist also sechsmal wahrscheinlicher als «alle links».
+
+\schritt{Allgemein}Für $N$ Teilchen ist $\Omega(n) = \binom Nn$, eine
+Binomialverteilung mit Maximum bei $n = N/2$ und der Standardabweichung
+$\sqrt N/2$. Die \emph{relative} Breite der Verteilung,
+\begin{equation*}
+  \frac{\sqrt N/2}{N/2} = \frac{1}{\sqrt N},
+\end{equation*}
+nimmt mit wachsender Teilchenzahl ab (\cref{fig:multiplizitaet}): Bei
+$N = 20$ sind Abweichungen von der Gleichverteilung noch deutlich zu sehen,
+bei $N = \num{10000}$ beträgt die typische Abweichung nur noch \SI{1}{\percent},
+und für $N\approx10^{23}$ etwa $10^{-12}$. Ein makroskopisches Gas ist deshalb
+praktisch immer im Makrozustand grösster Multiplizität.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/multiplizitaet}
+\caption{Multiplizität $\Omega(n) = \binom Nn$ des Makrozustands «$n$ von $N$ Teilchen in der linken Hälfte», bezogen auf ihr Maximum. Mit wachsender Teilchenzahl wird die Verteilung relativ zu $N$ immer schmaler.}
+\label{fig:multiplizitaet}
+\end{figure}
+
 % ----------------------------------------------------------------------
 \subsection{Statistische Definition der Entropie}
 \label{sec:entropie-statistisch}
@@ -1704,6 +1744,19 @@ reversible Prozesse; für den irreversiblen ist $\int\delta Q/T = 0 <\Delta S$.
 Man berechnet $\Delta S$ daher über einen reversiblen Ersatzweg zwischen
 denselben Zuständen, hier die isotherme Expansion, bei der das Gas die Wärme
 $\nu RT\ln2$ aufnehmen würde.
+
+\schritt{Mikroskopischer Vergleich}Warum kühlt das Gas bei der freien
+Expansion nicht ab, bei der adiabatischen Expansion gegen einen Kolben aber
+schon? Bei der freien Expansion werden die Moleküle nur an ruhenden Wänden
+reflektiert; ein elastischer Stoss an einer ruhenden Wand kehrt die
+Normalkomponente der Geschwindigkeit um und lässt ihren Betrag unverändert.
+Wird dagegen ein Kolben mit der Geschwindigkeit $u$ herausgezogen, so ist der
+Stoss nur im Ruhesystem des Kolbens elastisch. Dort hat ein Molekül mit
+Normalkomponente $v$ vor dem Stoss die Geschwindigkeit $v-u$, danach
+$-(v-u)$; zurück im Laborsystem ist das $-(v-2u)$. Jedes Molekül verliert
+beim Stoss kinetische Energie, insgesamt gerade die Arbeit, die das Gas am
+Kolben verrichtet. Damit die Temperatur bei der isothermen Expansion trotzdem
+konstant bleibt, muss das Reservoir diese Energie als Wärme nachliefern.
 \end{beispiel}
 
 \paragraph{Carnot-Grenze aus dem Entropiesatz.}

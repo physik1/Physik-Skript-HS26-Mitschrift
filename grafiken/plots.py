@@ -1393,6 +1393,74 @@ def potential_erde_mond():
     speichern(fig, "potential-erde-mond")
 
 
+def terme_erzwungen():
+    """Beiträge der Terme der Bewegungsgleichung im stationären Zustand."""
+    w0, d = 1.0, 0.2                    # omega_0 = 1, delta/omega_0 = 0.2
+    fig, axs = plt.subplots(1, 3, figsize=(14.5 * CM, 4.4 * CM), sharey=True)
+    fig.subplots_adjust(wspace=0.12)
+    for ax, eta in zip(axs, (0.2, 1.0, 3.0)):
+        W = eta * w0
+        A = 1 / np.sqrt((w0**2 - W**2)**2 + 4 * d**2 * W**2)   # m = F0 = 1
+        ph = np.arctan2(2 * d * W, w0**2 - W**2)
+        t = np.linspace(0, 2 * np.pi / W, 300)
+        x = A * np.cos(W * t - ph)
+        v = -A * W * np.sin(W * t - ph)
+        a = -A * W**2 * np.cos(W * t - ph)
+        tau = t * W / (2 * np.pi)
+        ax.plot(tau, np.cos(W * t), color="black", lw=1.0, ls=(0, (4, 2)),
+                label=r"$F_\tx{ext}$")
+        ax.plot(tau, w0**2 * x, color=ORT, label=r"$Dx$")
+        ax.plot(tau, 2 * d * v, color=GESCHW, label=r"$b\dot x$")
+        ax.plot(tau, a, color=BESCHL, label=r"$m\ddot x$")
+        ax.axhline(0, color=HILF, lw=0.5, zorder=0)
+        ax.set_xlim(0, 1)
+        ax.set_ylim(-3.2, 3.2)
+        ax.set_xticks([0, 0.5, 1])
+        ax.set_xticklabels(["$0$", r"$\tfrac12$", "$1$"])
+        ax.set_xlabel(r"$t/T_\Omega$")
+        ax.set_title(rf"$\Omega/\omega_0 = {eta:g}$", fontsize=10)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        ax.tick_params(length=3, width=0.6)
+    axs[0].set_ylabel(r"Kraft$/F_0$")
+    axs[0].set_yticks([-3, 0, 3])
+    axs[2].legend(loc="upper right", fontsize=8, frameon=False,
+                  bbox_to_anchor=(1.32, 1.05), handlelength=1.8)
+    speichern(fig, "terme-erzwungen")
+
+
+def multiplizitaet():
+    """Binomialverteilung der Teilchen auf zwei Hälften, N = 20 und N = 10000."""
+    from math import lgamma
+    fig, axs = plt.subplots(1, 2, figsize=(14.0 * CM, 4.4 * CM), sharey=True)
+    fig.subplots_adjust(wspace=0.12)
+    for ax, N in zip(axs, (20, 10000)):
+        n = np.arange(N + 1)
+        lg = np.array([lgamma(N + 1) - lgamma(k + 1) - lgamma(N - k + 1)
+                       for k in n])
+        w = np.exp(lg - lg.max())
+        if N <= 100:
+            ax.bar(n / N, w, width=0.8 / N, color=mische_hell(ORT, 0.25),
+                   edgecolor=ORT, lw=0.5)
+        else:
+            ax.fill_between(n / N, w, color=mische_hell(ORT, 0.25), lw=0)
+            ax.plot(n / N, w, color=ORT, lw=1.0)
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1.1)
+        ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
+        ax.set_xticklabels(["$0$", "$0{,}25$", "$0{,}5$", "$0{,}75$", "$1$"])
+        ax.set_xlabel(r"Anteil links $n/N$")
+        ax.text(0.04, 1.0, rf"$N = {N}$" if N < 1000 else r"$N = 10\,000$",
+                ha="left", va="top")
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        ax.tick_params(length=3, width=0.6)
+    axs[0].set_ylabel(r"$\Omega(n)/\Omega_\tx{max}$")
+    axs[0].set_yticks([0, 0.5, 1])
+    axs[0].set_yticklabels(["$0$", "$0{,}5$", "$1$"])
+    speichern(fig, "multiplizitaet")
+
+
 def mische_hell(c, f=0.45):
     return tuple(1 - (1 - x) * (1 - f) for x in c)
 
@@ -1405,6 +1473,8 @@ ALLE = {
     "fluidreibung": fluidreibung,
     "potential-erde": potential_erde,
     "potential-sonne": potential_sonne,
+    "terme-erzwungen": terme_erzwungen,
+    "multiplizitaet": multiplizitaet,
     "potential-erde-mond": potential_erde_mond,
     "potentialkurve": potentialkurve,
     "veff": veff,

@@ -569,9 +569,18 @@ Reale Schwingungen klingen ab. Je nach \emph{Dämpfungsgrad}\index{Dämpfungsgra
 \end{tabular}
 \end{center}
 
+Eine Tür mit Rückstellfeder und Dämpfer ist ein gedämpfter harmonischer
+Oszillator, an dem sich die drei Fälle unterscheiden lassen. Eine
+Saloon-Tür ohne nennenswerte Dämpfung pendelt nach dem Aufstossen mehrmals
+hin und her (Schwingfall). Eine zu stark gedämpfte Treppenhaustür braucht
+dagegen sehr lange, bis sie zufällt (Kriechfall). Die ideale Tür schliesst
+so schnell wie möglich, ohne über die Ruhelage hinauszuschwingen: Sie ist
+auf den aperiodischen Grenzfall eingestellt (\cref{sec:gedaempft-loesung}).
+
 \experiment{Saloon-Tür; Pohlsches Rad.}
 
 \subsection{Allgemeine Lösung}
+\label{sec:gedaempft-loesung}
 
 Wir nehmen eine geschwindigkeitsproportionale Reibung $F_\tx{Reib} = -b\dot x$
 an (laminare Reibung, \cref{eq:reibung-laminar}); sie wirkt stets entgegen der
@@ -924,10 +933,16 @@ Ein periodisch angeregter Oszillator kann sich aufschaukeln: Für $\Omega$ in de
 Eigenfrequenz wird die Amplitude sehr gross (\emph{Resonanz}\index{Resonanz}),
 im Grenzfall verschwindender Dämpfung unbeschränkt
 (\emph{Resonanzkatastrophe}\index{Resonanzkatastrophe}).
-Oft genannt wird der
-Einsturz der Tacoma Narrows Bridge 1940; genau genommen handelte es sich dort
-um eine durch den Wind selbst erregte Schwingung (Flattern), die Folgen
-grosser Amplituden zeigt das Beispiel aber eindrücklich.
+Oft genannt wird der Einsturz der Tacoma Narrows Bridge im US-Bundesstaat
+Washington im Jahr 1940. Nach den statischen Berechnungen hätte die Brücke
+auch extremen Windgeschwindigkeiten standgehalten. Der Wind erzeugte aber
+hinter dem Brückenquerschnitt sich periodisch ablösende Wirbel, und deren
+Frequenz lag nahe bei einer Eigenfrequenz der Brücke; die Schwingungen
+schaukelten sich bis zum Bruch auf. Genau genommen handelte es sich um eine
+durch den Wind selbst erregte Schwingung (Flattern), bei der die Bewegung der
+Brücke ihre eigene Anregung verstärkt; die Folgen grosser Amplituden zeigt
+das Beispiel aber eindrücklich. Seither werden Modelle grosser Brücken
+standardmässig im Windkanal getestet.
 
 \experiment{Schwingwagen.}
 
@@ -1074,6 +1089,20 @@ Term der Bewegungsgleichung jeweils überwiegt:
         ausgleichen. Er ist dann in Phase mit der \emph{Geschwindigkeit}, also
         um eine Viertelperiode der Auslenkung voraus.
 \end{description}
+\Cref{fig:terme-erzwungen} zeigt die vier Terme
+$m\ddot x$, $b\dot x$, $Dx$ und $F_\tx{ext}$ im stationären Zustand für die
+drei Bereiche. Bei $\Omega/\omega_0 = 0{,}2$ fallen $Dx$ und $F_\tx{ext}$ fast
+zusammen, bei $\Omega/\omega_0 = 3$ die Kurven $m\ddot x$ und
+$F_\tx{ext}$. In der Resonanz sind Feder- und Trägheitsterm viel grösser als
+der Antrieb, heben sich aber gegenseitig auf; die äussere Kraft deckt sich
+genau mit dem Reibungsterm.
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/terme-erzwungen}
+\caption{Die Terme der Bewegungsgleichung $m\ddot x + b\dot x + Dx = F_\tx{ext}$ im stationären Zustand über eine Antriebsperiode, für $\delta = 0{,}2\,\omega_0$. Links: Die äussere Kraft hält vor allem der Federkraft das Gleichgewicht (quasistatisch). Mitte: In der Resonanz liefert die Feder die nötige Beschleunigung, die äussere Kraft kompensiert die Reibung ($F_\tx{ext}$ und $b\dot x$ liegen aufeinander). Rechts: Die äussere Kraft liefert vor allem die Beschleunigung, Auslenkung und Geschwindigkeit bleiben klein.}
+\label{fig:terme-erzwungen}
+\end{figure}
 
 \schritt{Kontrolle}Für $\Omega\to0$ wird $A_\tx{os}\to F_0/(m\omega_0^2) = F_0/D$,
 die statische Auslenkung der Feder unter der Kraft $F_0$; für $\Omega\to\infty$
@@ -1272,6 +1301,16 @@ Eigenfrequenz:
 Bei $\Omega = \omega_0$ gilt für die stationäre Lösung zudem $m\ddot x + Dx = 0$: Trägheits- und Federkraft heben sich in
 jedem Augenblick auf, der Antrieb hält allein der Reibung die Waage, und
 es gilt sogar $P_\tx{ext}(t) = -P_\tx{Reib}(t)$ zu jeder Zeit.
+
+Warum liegt das Amplitudenmaximum dann nicht ebenfalls bei $\omega_0$,
+sondern etwas tiefer, bei $\Omega^2 = \omega_0^2 - 2\delta^2$? Die
+eingekoppelte Leistung bestimmt die Amplitude der \emph{Geschwindigkeit},
+$A_\tx{os}\Omega$, und diese ist bei $\Omega = \omega_0$ maximal. Die
+Auslenkung ist aber $A_\tx{os} = (A_\tx{os}\Omega)/\Omega$: Bei etwas
+kleinerer Treiberfrequenz ist die Geschwindigkeit zwar etwas kleiner, der
+Oszillator hat aber pro Halbperiode mehr Zeit, sich zu bewegen, und die
+Auslenkung wird grösser. Für schwache Dämpfung fallen beide Resonanzen
+praktisch zusammen.
 
 \paragraph{Breite der Resonanz.}
 Auch die Breite der Resonanz ist durch die Dämpfung bestimmt. Die Leistung
