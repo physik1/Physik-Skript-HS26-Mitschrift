@@ -88,14 +88,15 @@ def physikachsen(ax, xlabel=None, ylabel=None, ursprung=False):
     yb = 0 if ursprung else ax.get_ylim()[0]
     ax.plot(1, yb, ">k", ms=4, transform=ax.get_yaxis_transform(),
             clip_on=False)
-    ax.plot(0, 1, "^k", ms=4, transform=ax.get_xaxis_transform(),
+    xl = ax.get_xlim()[0]
+    ax.plot(xl, 1, "^k", ms=4, transform=ax.get_xaxis_transform(),
             clip_on=False)
     if xlabel:
         ax.annotate(xlabel, xy=(1, yb), xycoords=ax.get_yaxis_transform(),
                     xytext=(6, 0), textcoords="offset points",
                     ha="left", va="center")
     if ylabel:
-        ax.annotate(ylabel, xy=(0, 1), xycoords=ax.get_xaxis_transform(),
+        ax.annotate(ylabel, xy=(xl, 1), xycoords=ax.get_xaxis_transform(),
                     xytext=(0, 6), textcoords="offset points",
                     ha="center", va="bottom")
 
@@ -1461,6 +1462,156 @@ def multiplizitaet():
     speichern(fig, "multiplizitaet")
 
 
+def phasendiagramm():
+    """Schematisches pT-Phasendiagramm eines reinen Stoffs."""
+    fig, ax = plt.subplots(figsize=(10.0 * CM, 6.4 * CM))
+    Ttr, ptr = 1.0, 0.55
+    Tkr, pkr = 2.6, 2.7
+    # Sublimationskurve (exponentiell bis zum Tripelpunkt)
+    T = np.linspace(0.35, Ttr, 100)
+    ps = ptr * np.exp(4.5 * (T - Ttr))
+    # Dampfdruckkurve vom Tripelpunkt zum kritischen Punkt
+    T2 = np.linspace(Ttr, Tkr, 200)
+    k = np.log(pkr / ptr) / (Tkr - Ttr)
+    pd = ptr * np.exp(k * (T2 - Ttr))
+    # Schmelzkurve: steil nach oben
+    p3 = np.linspace(ptr, 3.3, 50)
+    T3 = Ttr + 0.06 * (p3 - ptr)
+    for x, y in ((T, ps), (T2, pd), (T3, p3)):
+        ax.plot(x, y, color=ORT, lw=1.3)
+    ax.plot([Ttr], [ptr], "o", color="black", ms=3.5, zorder=5)
+    ax.plot([Tkr], [pkr], "o", color="black", ms=3.5, zorder=5)
+    ax.annotate("Tripelpunkt", xy=(Ttr, ptr), xytext=(Ttr + 0.75, 0.2),
+                ha="left", va="center", fontsize=8,
+                arrowprops=dict(arrowstyle="-", color=HILF, lw=0.6,
+                                shrinkA=1, shrinkB=2))
+    ax.text(Tkr + 0.07, pkr - 0.05, "kritischer\nPunkt", ha="left",
+            va="top", fontsize=8, linespacing=1.0)
+    ax.text(0.55, 2.2, "fest", ha="center", va="center")
+    ax.text(1.75, 2.75, "flüssig", ha="center", va="center")
+    ax.text(2.55, 0.9, "gasförmig", ha="center", va="center")
+    # Isobare bei p0
+    p0 = 1.6
+    Tsch = Ttr + 0.06 * (p0 - ptr)
+    Tsied = Ttr + np.log(p0 / ptr) / k
+    ax.annotate("", xy=(3.05, p0), xytext=(0.25, p0),
+                arrowprops=dict(arrowstyle="-|>", color=GESCHW, lw=1.0,
+                                shrinkA=0, shrinkB=0, mutation_scale=7))
+    ax.text(0.12, p0, r"$p_0$", ha="right", va="center")
+    for Tx, lab in ((Tsch, r"$T_\mathrm{s}$"), (Tsied, r"$T_\mathrm{v}$")):
+        ax.plot([Tx], [p0], "o", color=GESCHW, ms=3, zorder=5)
+        hilfslinie(ax, [Tx, Tx], [0, p0])
+        ax.text(Tx, -0.08, lab, ha="center", va="top")
+    # Druck senken bei fester Temperatur
+    Tr = 1.45
+    pr = ptr * np.exp(k * (Tr - Ttr))
+    ax.annotate("", xy=(Tr, 0.55), xytext=(Tr, 2.35),
+                arrowprops=dict(arrowstyle="-|>", color=KRAFT, lw=1.0,
+                                shrinkA=0, shrinkB=0, mutation_scale=7))
+    ax.plot([Tr], [pr], "o", color=KRAFT, ms=3, zorder=5)
+    ax.text(Tr + 0.06, 2.2, "Druck\nsenken", color=KRAFT, ha="left",
+            va="center", fontsize=8, linespacing=1.0)
+    ax.set_xlim(0, 3.4)
+    ax.set_ylim(0, 3.4)
+    physikachsen(ax, r"$T$", r"$p$")
+    speichern(fig, "phasendiagramm")
+
+
+def van_der_waals():
+    """Van-der-Waals-Isothermen in reduzierten Grössen mit
+    Maxwell-Konstruktion und Koexistenzgebiet."""
+    def bisektion(f, a, b, n=80):
+        fa = f(a)
+        for _ in range(n):
+            c = 0.5 * (a + b)
+            fc = f(c)
+            if (fc > 0) == (fa > 0):
+                a, fa = c, fc
+            else:
+                b = c
+        return 0.5 * (a + b)
+
+    def p(v, t):
+        return 8 * t / (3 * v - 1) - 3 / v**2
+
+    def maxwell(t):
+        # Extremwerte der Schleife
+        vs = np.linspace(0.36, 8, 40000)
+        dp = np.gradient(p(vs, t), vs)
+        i_min = np.where((dp[:-1] < 0) & (dp[1:] > 0))[0][0]
+        i_max = np.where((dp[:-1] > 0) & (dp[1:] < 0))[0][0]
+        pmin, pmax = max(p(vs[i_min], t), 1e-3), p(vs[i_max], t)
+
+        def wurzeln(ps):
+            r = np.roots([3 * ps, -(ps + 8 * t), 9, -3])
+            r = np.sort(r[np.abs(r.imag) < 1e-9].real)
+            return r[0], r[-1], r[1]
+
+        def flaeche(ps):
+            vl, vg, _ = wurzeln(ps)
+            vv = np.linspace(vl, vg, 4001)
+            return np.trapezoid(p(vv, t) - ps, vv)
+
+        ps = bisektion(flaeche, pmin + 1e-6, pmax - 1e-6)
+        vl, vg, vm = wurzeln(ps)
+        return ps, vl, vg, vm
+
+    fig, ax = plt.subplots(figsize=(10.5 * CM, 6.6 * CM))
+    vmax = 4.6
+    # Koexistenzgebiet (Binodale)
+    ts = np.linspace(0.85, 0.9999, 60)
+    bl, bg, bp = [], [], []
+    for t in ts:
+        ps, vl, vg, _ = maxwell(t)
+        bl.append(vl)
+        bg.append(vg)
+        bp.append(ps)
+    xb = np.concatenate([bl, [1.0], bg[::-1]])
+    yb = np.concatenate([bp, [1.0], bp[::-1]])
+    m = xb < vmax
+    ax.plot(xb[m], yb[m], color=HILF, lw=LW_HILF, ls=DASH_HILF, zorder=1)
+    farben = {1.25: KRAFT, 1.0: DREH, 0.85: ORT}
+    for t, farbe in farben.items():
+        v = np.linspace(0.45, vmax, 600)
+        pv = p(v, t)
+        m = pv < 2.6
+        if t < 1:
+            ps, vl, vg, vm = maxwell(t)
+            ax.plot(v[m], pv[m], color=farbe, lw=0.8, ls=(0, (2, 1.5)),
+                    alpha=0.8)
+            # reale Isotherme
+            vr = v[m]
+            pr = np.where((vr > vl) & (vr < vg), ps, p(vr, t))
+            ax.plot(vr, pr, color=farbe, lw=1.4)
+            vv = np.linspace(vl, vg, 400)
+            ax.fill_between(vv, p(vv, t), ps, where=p(vv, t) < ps,
+                            facecolor="none", edgecolor=KRAFT, hatch="////",
+                            lw=0, interpolate=True)
+            ax.fill_between(vv, p(vv, t), ps, where=p(vv, t) > ps,
+                            facecolor="none", edgecolor=KRAFT, hatch="////",
+                            lw=0, interpolate=True)
+        else:
+            ax.plot(v[m], pv[m], color=farbe, lw=1.4)
+    ax.plot([1.0], [1.0], "o", color="black", ms=3.5, zorder=5)
+    ax.text(1.08, 1.06, "K", ha="left", va="bottom")
+    for t, lab, dy in ((1.25, r"$T > T_\mathrm{krit}$", 0.06),
+                       (1.0, r"$T = T_\mathrm{krit}$", 0.0),
+                       (0.85, r"$T < T_\mathrm{krit}$", -0.08)):
+        ax.text(vmax + 0.08, p(vmax, t) + dy, lab, color=farben[t],
+                ha="left", va="center", fontsize=8)
+    ax.annotate("flüssig", xy=(0.56, 1.45), xytext=(0.05, 1.75),
+                ha="center", va="bottom", fontsize=8,
+                arrowprops=dict(arrowstyle="-", color=HILF, lw=0.6,
+                                shrinkA=1, shrinkB=1))
+    ax.text(1.75, 0.3, "Flüssigkeit\n+ Dampf", ha="center", va="center",
+            fontsize=8, linespacing=1.0, color=HILF)
+    ax.text(3.6, 1.35, "Gas", ha="center", va="center", fontsize=8)
+    ax.set_xlim(-0.45, vmax + 0.1)
+    ax.set_ylim(0, 2.6)
+    physikachsen(ax, r"$V$", r"$p$")
+    speichern(fig, "van-der-waals")
+
+
 def mische_hell(c, f=0.45):
     return tuple(1 - (1 - x) * (1 - f) for x in c)
 
@@ -1475,6 +1626,8 @@ ALLE = {
     "potential-sonne": potential_sonne,
     "terme-erzwungen": terme_erzwungen,
     "multiplizitaet": multiplizitaet,
+    "phasendiagramm": phasendiagramm,
+    "van-der-waals": van_der_waals,
     "potential-erde-mond": potential_erde_mond,
     "potentialkurve": potentialkurve,
     "veff": veff,

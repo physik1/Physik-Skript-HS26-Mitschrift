@@ -10,7 +10,7 @@ ETH Zürich · Herbstsemester 2026 · Physik, Mathematik und Interdisziplinäre 
 [![Vorschlag machen](https://img.shields.io/badge/Vorschlag-machen-27AE60?style=for-the-badge&logo=github&logoColor=white)](https://github.com/physik1/Physik-Skript-HS26-Mitschrift/issues/new?template=2-vorschlag.yml)
 [![Diskutieren](https://img.shields.io/badge/Fragen-%26%20Diskussion-8E44AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/physik1/Physik-Skript-HS26-Mitschrift/discussions)
 
-![Stand](https://img.shields.io/badge/Stand-Vorlesung%2027%20(15.12.2026)-555)
+![Stand](https://img.shields.io/badge/Stand-Vorlesung%2028%20(17.12.2026)-555)
 [![Build](https://github.com/physik1/Physik-Skript-HS26-Mitschrift/actions/workflows/skript.yml/badge.svg)](https://github.com/physik1/Physik-Skript-HS26-Mitschrift/actions/workflows/skript.yml)
 ![Sprache](https://img.shields.io/badge/Sprache-Deutsch%20(CH)-555)
 
@@ -69,11 +69,10 @@ Was das Skript zum Lernen bietet:
 | 4 Erhaltungsgrössen | Energie, Impuls, Stösse, Raketen, Drehimpuls, Keplersche Gesetze |
 | 5 Starre Körper | Schwerpunkt, Statik, Trägheitsmoment, Satz von Steiner, Kreisel, Rollen |
 | 6 Schwingungen | Harmonischer Oszillator, Pendel, gedämpfte und erzwungene Schwingungen, Resonanz, Schwebung, gekoppelte Oszillatoren |
-| 7 Thermodynamik | Zustände und Prozesse, Temperatur, Wärmekapazität, ideales Gas, kinetische Gastheorie, erster Hauptsatz, Zustandsänderungen idealer Gase, Kreisprozesse |
+| 7 Thermodynamik | Zustände und Prozesse, Temperatur, Wärmekapazität, ideales Gas, kinetische Gastheorie, erster Hauptsatz, Zustandsänderungen idealer Gase, Kreisprozesse, zweiter Hauptsatz, Entropie, Phasenübergänge, reale Gase |
 | Anhang A–D | Mathematische Hilfsmittel (inkl. Mathematik-Crashkurs), Vorlesungsübersicht, Bezeichnungen der Formelsammlung, Lösungen der Verständnisfragen |
 
-Das Skript wird während des Semesters laufend ergänzt. Aktuell sind die
-**Vorlesungen 1 bis 27** eingearbeitet.
+Alle **28 Vorlesungen** des Semesters sind eingearbeitet.
 
 ## PDF erhalten
 

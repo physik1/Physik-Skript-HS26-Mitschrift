@@ -778,3 +778,83 @@ $\Delta S = Q_\tx{rev}/T = \nu R\ln(V_2/V_1)$, für eine Verdopplung
 $\nu R\ln2$. Statistisch: Jedes Teilchen hat doppelt so viel Platz, $\Omega$
 wächst um den Faktor $2^N$, und $\Delta S = Nk_\tx B\ln2$.
 
+
+\loesung{k7-17}
+$\delta Q$ hängt vom Weg ab: Zwischen denselben Zuständen eines idealen Gases
+nimmt das Gas auf einer Isotherme eine andere Wärme auf als auf einem Umweg
+über eine Isochore und eine Isobare. Über einen Kreisprozess ist
+$\oint\delta Q = -\oint\delta W$ gleich der umschlossenen Fläche im
+$pV$-Diagramm und im Allgemeinen nicht null; $Q$ ist eine Prozessgrösse. Für
+$\delta Q_\tx{rev}/T$ dagegen zeigt der Carnot-Prozess
+$Q_{12}/T_\tx h + Q_{34}/T_\tx k = 0$, und weil sich jeder reversible
+Kreisprozess in schmale Carnot-Prozesse zerlegen lässt, ist
+$\oint\delta Q_\tx{rev}/T = 0$ für jeden reversiblen Kreisprozess. Damit ist
+$\int_1^2\delta Q_\tx{rev}/T$ wegunabhängig und definiert eine Zustandsgrösse,
+die Entropie; $1/T$ ist ein integrierender Faktor. Es gilt $\oint\dd S = 0$.
+
+\loesung{k7-18}
+Nach $\Delta S = \nu C_{V,\tx{mol}}\ln(T_2/T_1) + \nu R\ln(V_2/V_1)$ mit
+$C_{V,\tx{mol}} = \frac32R$:
+\begin{itemize}
+  \item isochor: $\Delta S = \frac32R\ln2 = \SI{8.64}{J/K}$;
+  \item isobar: Das Volumen verdoppelt sich mit der Temperatur,
+        $\Delta S = \frac32R\ln2 + R\ln2 = \frac52R\ln2 = C_{p,\tx{mol}}\ln2
+        = \SI{14.41}{J/K}$.
+\end{itemize}
+Bei konstantem Druck kommt zum Temperaturbeitrag der Volumenbeitrag
+$R\ln2 = \SI{5.76}{J/K}$ hinzu. Thermodynamisch: Es muss mehr Wärme zugeführt
+werden, weil das Gas zusätzlich Volumenarbeit verrichtet, und mit dieser Wärme
+fliesst mehr Entropie ins Gas.
+
+\loesung{k7-19}
+Arbeit transportiert keine Entropie, Wärme die Entropie $\delta Q/T$. Wird
+Arbeit durch Reibung in Wärme verwandelt, so erhält der Körper bei der
+Temperatur $T$ die Entropie $Q/T>0$, die produziert wird; das erlaubt der
+zweite Hauptsatz. Soll umgekehrt eine zyklische Maschine einem Reservoir die
+Wärme $Q$ entziehen und vollständig als Arbeit abgeben, so verliert das
+Reservoir die Entropie $Q/T$, die Arbeit trägt keine fort, und die Maschine
+selbst ist nach dem Umlauf unverändert. Die Gesamtentropie nähme um $Q/T$ ab,
+was verboten ist. Die Maschine muss die aufgenommene Entropie mit Wärme an ein
+kälteres Reservoir abgeben; bei tieferer Temperatur genügt dafür weniger
+Wärme, und nur die Differenz steht als Arbeit zur Verfügung.
+
+\loesung{k7-20}
+Die Multiplizität zählt Mikrozustände im Phasenraum, also Orte \emph{und}
+Impulse. Die Volumenabnahme verkleinert den Ortsraum, $\Omega\propto V^N$. Die
+am Gas verrichtete Arbeit erhöht aber die Temperatur, und die Impulsverteilung
+wird breiter, $\Omega\propto T^{3N/2}$. Auf der reversiblen Adiabate
+($TV^{2/3} = \text{const}$ für $\kappa = \frac53$) ist $V^NT^{3N/2} =
+(TV^{2/3})^{3N/2}$ konstant: Beide Effekte heben sich genau auf, $\Delta S =
+0$. Beim zweiatomigen Gas tragen auch die zwei Rotationsfreiheitsgrade bei;
+nach dem Gleichverteilungssatz wächst ihr zugänglicher Bereich ebenfalls mit
+$\sqrt T$, also $\Omega\propto V^NT^{5N/2}$ bzw.\ $C_{V,\tx{mol}} = \frac52R$.
+Mit $\kappa = \frac75$ ist $TV^{2/5}$ konstant und wieder $V^NT^{5N/2} =
+(TV^{2/5})^{5N/2} = \text{const}$.
+
+\loesung{k7-21}
+Mit $\Delta S = mL/T$ ist die Schmelzentropie $\SI{1.22}{kJ/K}$ und die
+Verdampfungsentropie $\SI{6.05}{kJ/K}$ pro Kilogramm. Pro Molekül sind das
+etwa $2.6\,k_\tx B$ beziehungsweise $13\,k_\tx B$. Beim Schmelzen bleibt das
+Volumen fast gleich; es fällt nur die feste Anordnung im Gitter weg. Beim
+Verdampfen wächst dagegen das Volumen gewaltig: Ein Mol Wasser hat flüssig
+etwa $\SI{18}{cm^3}$, als Dampf bei $\SI{373}{K}$ und $\SI{1}{bar}$
+$V = RT/p\approx\SI{31}{l}$, also rund $1700$-mal mehr. Jedes Molekül gewinnt
+damit den Faktor $1700$ an Ortsmöglichkeiten, was nach
+$\Delta S = Nk_\tx B\ln(V_2/V_1)$ etwa $\ln1700\approx7.4\,k_\tx B$ pro
+Molekül ausmacht, mehr als die Hälfte der Verdampfungsentropie. Der Rest
+stammt aus dem Wegfall der Bindungen, die in der Flüssigkeit die Lage und
+Orientierung der Nachbarn einschränken.
+
+\loesung{k7-22}
+Verflüssigen durch Kompression ist nur unterhalb der kritischen Temperatur
+möglich; nur dort hat die Isotherme das waagrechte Koexistenzstück. Für
+Kohlendioxid ist $T_\tx{krit} = \SI{304}{K}$, also oberhalb der
+Raumtemperatur: Bei der Kompression erreicht man den Dampfdruck (bei
+$\SI{20}{\celsius}$ etwa $\SI{5.7}{MPa}$), und das Gas kondensiert. Für
+Stickstoff ist $T_\tx{krit} = \SI{126}{K}$; bei Raumtemperatur steigt die
+Dichte bei der Kompression stetig, ohne Phasentrennung, und man muss das Gas
+zuerst unter $\SI{126}{K}$ abkühlen. Der Binnendruck ist die Verringerung des
+Wanddrucks durch die Anziehung: Die Zahl der Teilchen, die pro Zeit auf die
+Wand treffen, ist proportional zur Dichte $\nu/V$, und die Kraft, mit der jedes
+von seinen Nachbarn zurückgezogen wird, ebenfalls; das Produkt gibt
+$a\,(\nu/V)^2$.
