@@ -154,7 +154,7 @@ Abbildungen, knapp 60 Verständnisfragen.
 | Anhang B | `b_vorlesungsuebersicht.tex` | welche Vorlesung zu welchem Abschnitt (longtable) |
 | Anhang C | `c_formelsammlung.tex` | Symbole, die von der offiziellen Formelsammlung abweichen |
 | Anhang D | `d_loesungen.tex` | Lösungen der Verständnisfragen, ein `\section` pro Kapitel |
-| Vorspann | `anhang/notationsverzeichnis.tex` | Notation und Symbolverzeichnis |
+| Anhang E | `anhang/notationsverzeichnis.tex` | Notation und Symbole (Schreibweisen, Symbole nach Kapiteln) |
 
 Neuer Stoff der Mathematik-Übungen gehört in Anhang A; die Kapitel verweisen
 mit `\cref` dorthin. Ein neues Semester mit derselben Vorlesung: Stand,
