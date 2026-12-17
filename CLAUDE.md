@@ -134,6 +134,120 @@ Begleitseite https://physik1.github.io (separates Repository
   der Skizze der Mitschrift vergleichen (Pfeilrichtungen, fehlende Elemente),
   danach nochmals im fertigen PDF.
 
+## Inhalt und Stand
+
+Stand: alle 28 Vorlesungen des HS26 und der Mathematik-Crashkurs (UE1–UE7)
+sind eingearbeitet (Stand-Angabe in `main.tex`). Rund 336 Seiten, gut 150
+Abbildungen, knapp 60 Verständnisfragen.
+
+| Kapitel | Datei | Abschnitte |
+|---|---|---|
+| Vorwort | `kapitel/00_vorwort.tex` | Zweck, Aufbau, Dank |
+| 1 Einführung | `01_einfuehrung.tex` | Methoden der Physik; Grössen und Einheiten (SI-Tabelle `tab:si`, Vorsätze `tab:vorsaetze`); Aufbau der Mechanik |
+| 2 Kinematik | `02_kinematik.tex` | Ort/Bahn; Geschwindigkeit; Beschleunigung; einfache Bewegungen (Würfe, Kreisbewegung) |
+| 3 Dynamik | `03_dynamik.tex` | Newtonsche Axiome; beschleunigte Bezugssysteme (Schein-, Coriolis-, Zentrifugalkraft); Gravitation |
+| 4 Erhaltungsgrössen | `04_erhaltungsgroessen.tex` | Energie; Impuls; Drehimpuls; Zweikörperproblem und Kepler |
+| 5 Starre Körper | `05_starre_koerper.tex` | Schwerpunkt; Statik; Bewegung, Trägheitstensor; Kreisel; Rollen |
+| 6 Schwingungen | `06_schwingungen.tex` | harmonisch; gedämpft; erzwungen (Resonanz); Überlagerung/Schwebung; gekoppelt (mit Ausblick Chaos) |
+| 7 Thermodynamik | `07_thermodynamik.tex` | Zustände/Prozesse; Temperatur, Wärme (0. HS); ideales Gas, kinetische Gastheorie; 1. HS; Zustandsänderungen und Kreisprozesse (Carnot, Stirling, Wärmepumpe, Kältemaschine); Entropie (statistisch und nach Clausius, 2. HS); Phasenübergänge; reale Gase (Van der Waals) |
+| Anhang A | `anhang/a_mathematische_hilfsmittel.tex` | ganzer Mathematik-Crashkurs, thematisch: Vektoren, Analysis, Taylor, Matrizen, krummlinige Koordinaten, Mehrfachintegrale, Vektoranalysis, Kegelschnitte, komplexe Zahlen, DGL (inkl. `sec:dgl-vorgehen`, `sec:federkette`) |
+| Anhang B | `b_vorlesungsuebersicht.tex` | welche Vorlesung zu welchem Abschnitt (longtable) |
+| Anhang C | `c_formelsammlung.tex` | Symbole, die von der offiziellen Formelsammlung abweichen |
+| Anhang D | `d_loesungen.tex` | Lösungen der Verständnisfragen, ein `\section` pro Kapitel |
+| Vorspann | `anhang/notationsverzeichnis.tex` | Notation und Symbolverzeichnis |
+
+Neuer Stoff der Mathematik-Übungen gehört in Anhang A; die Kapitel verweisen
+mit `\cref` dorthin. Ein neues Semester mit derselben Vorlesung: Stand,
+Vorlesungsübersicht und Titel nur nach Absprache mit der Herausgeberin
+anpassen.
+
+## Notation im Detail
+
+- Makros nur aus `praeambel/notation.tex`: `\vec`, `\uv`, `\dd`, `\dv`, `\tx`,
+  Einheiten mit `siunitx` (`\SI{9.81}{m/s^2}`).
+- Mechanik: kinetische Energie `T` (Kap. 6: `E_kin`, dort `T` = Periode),
+  potentielle Energie `U`, Federkonstante `D`, Schwerpunkt `\vec r_S`,
+  Inertialsystem `S`, bewegtes System `S'` mit `\vec R, \vec V, \vec A`.
+- Schwingungen: Abklingkonstante `δ`, Dämpfungsgrad `ξ = δ/ω_0`,
+  Frequenzverhältnis `η = Ω/ω_0`, Amplitude `A_0`, Anfangsauslenkung `x_0`,
+  laminare Reibung `F_R = -b v` (Kugel `b = 6πηR` als Spezialfall). Bei
+  gekoppelten Pendeln `D/m`; `κ` nur im Kriechfall.
+- Thermodynamik: Stoffmenge `ν`, erster Hauptsatz `ΔU = ΔQ + ΔW` (am System
+  verrichtete Arbeit positiv), Adiabatenexponent `κ`, Reservoirs `T_h`
+  (heiss) und `T_k` (kalt), Wirkungsgrad `η`, Leistungszahl `ε`,
+  Multiplizität `Ω`, `S = k ln Ω`.
+- Weicht ein Symbol von der offiziellen Formelsammlung ab (z. B. dort `J`
+  statt `I` für das Trägheitsmoment, `ρ` statt `δ` für die
+  Abklingkonstante), Zeile in Anhang C ergänzen.
+- Labels: `kap:`, `sec:`, `def:`, `satz:`, `ax:`, `bsp:`, `bem:`, `eq:`,
+  `fig:`, `tab:`; Fragen `kX-n`. Verweise immer mit `\cref`.
+
+## Technische Hinweise
+
+- Abbildungen erzeugen braucht Python 3 mit numpy, matplotlib (mit `usetex`,
+  also LaTeX), shapely. Graphen: `python3 grafiken/plots.py <name>`, Skizzen:
+  `python3 grafiken/figuren.py <name>`. Ohne Namen werden alle erzeugt (dauert).
+- In `grafiken/abb/skizze.py` ist die automatische Labelplatzierung bewusst
+  abgeschaltet. Meldungen der Überlappungsprüfung sind oft Fehlalarme: visuell
+  beurteilen. `halo=True` für Labels, die bewusst auf feinen Linien stehen.
+  Beim Anker gibt die Richtung an, wo der Text vom Punkt aus liegt («ne» =
+  oben rechts). `mass()` setzt die Beschriftung in Ankerrichtung vom
+  Masspfeil weg.
+- `formeluebersicht` nutzt `\Needspace*`, damit kein leerer Tabellenkopf
+  stehen bleibt; in `03_dynamik.tex` steht vor dem Beispiel Federkarussell
+  bewusst ein `\pagebreak`.
+- Steht eine Kernformel direkt am Anfang eines Satzes, vorher `\leavevmode\par`.
+- `werkzeuge/gliederung.py` (Gliederung als JSON für das Rückmeldeformular)
+  und `werkzeuge/kapitel_pdf.py` (Kapitel-PDFs mit angehängten Lösungen)
+  laufen im Workflow; neue Kapitel brauchen dort nichts Zusätzliches.
+- Cloud-Sitzungen können Repository-Einstellungen, Secrets, Releases und
+  Actions nicht direkt ändern; das erledigt eine Person mit Owner-Rechten auf
+  github.com. Releases entstehen ausschliesslich durch den Workflow.
+- Wird der Push an die neue Repository-URL abgelehnt, funktioniert die alte
+  URL `https://github.com/physik1/skript` (leitet auf dieses Repository um).
+
+## Rückmeldungen und Issues
+
+- Fehler und Vorschläge kommen als Issues (Formulare `1-fehler`,
+  `2-vorschlag`, Labels `fehler`/`vorschlag`) oder über das
+  Rückmeldeformular der Begleitseite (Label `rückmeldung`, enthält Kapitel
+  und Abschnitt aus der Gliederung).
+- Bearbeiten: Stelle prüfen, korrigieren, kompilieren, pushen, im Issue kurz
+  sachlich antworten und schliessen. Inhaltliche Diskussionen in den GitHub
+  Discussions.
+- Nicht jede Meldung ist richtig: physikalisch prüfen, bei Zweifel nachfragen.
+
+## Begleitseite physik1.github.io (separates Repository)
+
+Arbeitet eine Sitzung auch im Repository `physik1/physik1.github.io`, gelten
+dort zusätzlich:
+
+- Statische Seite aus `main` (GitHub Pages). Inhalte in `seiten/*.html`,
+  Generator `werkzeuge/bauen.py` (nummeriert Abbildungen, baut
+  Formelsammlung, Übungen, Zusammenfassungen). Vor jedem Push pullen: der
+  Skript-Workflow committet dort selbst (Ordner `skript/`).
+- Inhalte eigenständig formulieren, semesterneutral (kein «HS26»), kein
+  Hinweis auf «offiziell», keine Skizzen der Dozentin übernehmen, keine
+  Mitschriften, Übungsserien oder die offizielle Formelsammlung hochladen.
+  Notation wie im Skript.
+- Kurzformate (DSL) je Kapitel `kN`: `seiten/kernideen/`, `seiten/genauer/`
+  («Genauer erklärt»-Overlays), `seiten/uebungen/` (Aufgaben mit Zahl- bzw.
+  Auswahl-Eingabe, `werkzeuge/uebungen.py`), `seiten/zusammenfassung/`,
+  `seiten/formeln.txt` (Formelsammlung). Mathematik-Teil als Kapitel `M`
+  (`seiten/mathematik.html`, Dateien `kM.*`).
+- Abbildungen als Canvas-Funktionen in `assets/abb/kN.js`, Simulationen in
+  `assets/sims/<name>.js` (Standardwiedergabe Zeitlupe 0,5×). Farbcode wie
+  im Skript.
+- Stil: sachliche Überschriften (Fachbegriffe), keine Werbe- oder
+  Slogan-Texte, keine rhetorischen Fragen; Infoboxen formal mit
+  Grössenordnungen, keine Alltagsanalogien.
+- KaTeX-Fallen: kein `\,'` und kein `\,^\circ` (stattdessen `^{\,\prime}`,
+  `\,{}^\circ`).
+- Wird das Skript um neuen Stoff erweitert, die entsprechenden Abschnitte,
+  Übungen, Zusammenfassung und Formelsammlung der Begleitseite nachführen.
+- Vor einer Meldung lokal prüfen (`python3 -m http.server`), bei 1440, 1920
+  und 2560 px Breite sowie auf Handybreite.
+
 ## Was nicht ins Repository gehört
 
 - Mitschriften, Folien, Übungsserien, offizielle Formelsammlung (siehe oben).
