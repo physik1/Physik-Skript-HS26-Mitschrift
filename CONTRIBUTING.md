@@ -44,6 +44,16 @@ Overleaf; für Abbildungen zusätzlich Python 3 mit matplotlib und numpy.
 4. Pull Request mit kurzer Beschreibung öffnen. Der automatische Build
    prüft, ob das Skript kompiliert.
 
+## Lizenz der Beiträge
+
+Mit einem Beitrag (Pull Request, Text oder Abbildung in einem Issue oder in
+den Discussions) erklärst du dich einverstanden, dass er unter den Lizenzen
+des Repositorys steht: Inhalte unter
+[CC BY-NC-SA 4.0](LICENSE), Quellcode unter der [MIT-Lizenz](LICENSE-CODE)
+(siehe [README → Lizenz](README.md#lizenz)). Bitte nur eigene Texte und
+Abbildungen einreichen, keine Inhalte aus Büchern, Folien oder anderen
+geschützten Quellen.
+
 ## Neue Vorlesung einarbeiten
 
 Ablauf siehe [KONVENTIONEN.md → Neue Vorlesungen einarbeiten](KONVENTIONEN.md#neue-vorlesungen-einarbeiten).

@@ -19,6 +19,16 @@ das Release `stand-vlNN` und kopiert das PDF samt Kapitel-PDFs auf die
 Begleitseite https://physik1.github.io (separates Repository
 `physik1/physik1.github.io`).
 
+## Lizenz
+
+- Inhalt (Text, Abbildungen, PDF; auch die Texte der Begleitseite):
+  CC BY-NC-SA 4.0, Volltext in `LICENSE`. Quellcode (`praeambel/`,
+  `grafiken/`, `werkzeuge/`, `.github/`; Website-Code): MIT, `LICENSE-CODE`.
+- Rechteinhaberin: «Prof. Dr. Daniela Rupp und Mitwirkende». Lizenzhinweis
+  auf der Seite nach der Titelseite (`main.tex`), im README (Abschnitt
+  «Lizenz»), in CONTRIBUTING und in der Fusszeile der Begleitseite. Ändert
+  sich die Lizenz, alle diese Stellen gemeinsam nachführen.
+
 ## Arbeitsablauf
 
 1. Vor jeder Änderung den neusten Stand holen: `git fetch origin main` und

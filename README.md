@@ -13,6 +13,7 @@ ETH Zürich · Herbstsemester 2026 · Physik, Mathematik und Interdisziplinäre 
 ![Stand](https://img.shields.io/badge/Stand-Vorlesung%2028%20(17.12.2026)-555)
 [![Build](https://github.com/physik1/Physik-Skript-HS26-Mitschrift/actions/workflows/skript.yml/badge.svg)](https://github.com/physik1/Physik-Skript-HS26-Mitschrift/actions/workflows/skript.yml)
 ![Sprache](https://img.shields.io/badge/Sprache-Deutsch%20(CH)-555)
+[![Lizenz: CC BY-NC-SA 4.0](https://img.shields.io/badge/Lizenz-CC%20BY--NC--SA%204.0-555)](LICENSE)
 
 <img src="docs/vorschau.png" alt="Vorschau: Titelseite, Kapitelanfang und zwei Inhaltsseiten" width="100%">
 
@@ -32,6 +33,7 @@ ETH Zürich · Herbstsemester 2026 · Physik, Mathematik und Interdisziplinäre 
 - [Aufbau des Repositorys](#aufbau-des-repositorys)
 - [Weiterarbeiten: neue Vorlesungen einarbeiten](#weiterarbeiten-neue-vorlesungen-einarbeiten)
 - [Automatischer Build und Releases](#automatischer-build-und-releases)
+- [Lizenz](#lizenz)
 - [Hinweis](#hinweis)
 
 ## Worum es geht
@@ -159,6 +161,8 @@ grafiken/                      Python-Quellen der Abbildungen (Bibliothek abb, k
 docs/                          Vorschaubild für diese Seite
 .github/                       automatischer Build, Formulare für Rückmeldungen
 Physik1_Skript_HS26.pdf        aktuelle Fassung
+LICENSE                        Lizenz für Text und Abbildungen (CC BY-NC-SA 4.0)
+LICENSE-CODE                   Lizenz für den Quellcode (MIT)
 KONVENTIONEN.md                verbindliche Schreib- und Satzregeln
 CONTRIBUTING.md                Anleitung zum Mitarbeiten
 ```
@@ -201,6 +205,26 @@ Zusammenführen sichtbar, ob die Änderung fehlerfrei baut. Release und Website
 bleiben dabei unverändert.
 
 Von Hand starten: **Actions → Skript kompilieren → Run workflow**.
+
+## Lizenz
+
+© 2026 Prof. Dr. Daniela Rupp und Mitwirkende.
+
+| Teil | Lizenz |
+|---|---|
+| **Inhalt:** Text des Skripts, Abbildungen, PDF (`kapitel/`, `anhang/`, `abbildungen/`, `main.tex`, `docs/`, `Physik1_Skript_HS26.pdf`) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de) – Volltext in [LICENSE](LICENSE) |
+| **Quellcode:** LaTeX-Vorlagen und Makros, Python-Quellen der Abbildungen, Werkzeuge, Workflows (`praeambel/`, `grafiken/`, `werkzeuge/`, `.github/`) | [MIT](LICENSE-CODE) |
+
+Das Skript darf geteilt und bearbeitet werden, solange es **nicht kommerziell**
+geschieht, die **Quelle genannt** wird und Bearbeitungen **unter derselben
+Lizenz** weitergegeben werden. Vorgeschlagene Namensnennung:
+
+> *Physik I – Klassische Mechanik und Thermodynamik.* Skript zur Vorlesung von
+> Prof. Dr. Daniela Rupp, ETH Zürich. https://github.com/physik1/Physik-Skript-HS26-Mitschrift,
+> CC BY-NC-SA 4.0.
+
+Wer einen Beitrag einreicht (Pull Request, Text in einem Issue), stellt ihn
+unter dieselben Lizenzen.
 
 ## Hinweis
 
