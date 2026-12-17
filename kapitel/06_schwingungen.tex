@@ -1366,6 +1366,129 @@ Bereiche $\Omega\ll\omega_0$, $\Omega\approx\omega_0$ und
 $\Omega\gg\omega_0$.}
 
 % ----------------------------------------------------------------------
+\subsection{Einschwingen in der Resonanz}
+\label{sec:einschwingen}
+% ----------------------------------------------------------------------
+
+Die Amplitude $A_\tx{os}$ beschreibt den Endzustand. Wie wächst die
+Schwingung an, wenn ein ruhender Oszillator zur Zeit $t = 0$ eingeschaltet
+wird, und wie lange dauert es, bis die Amplitude $A_\tx{os}$ erreicht ist?
+Wir beantworten das für den wichtigsten Fall, den Antrieb genau mit der
+Eigenfrequenz, $\Omega = \omega_0$, im Schwingfall $\delta<\omega_0$.
+
+\schritt{Gesucht}Die Lösung von \cref{eq:erzwungen} mit $\Omega = \omega_0$
+zu den Anfangsbedingungen $x(0) = 0$, $\dot x(0) = 0$.
+
+\schritt{Partikuläre Lösung}Bei $\Omega = \omega_0$ ist $\varphi_0 =
+-\pi/2$ und nach \cref{eq:amplitude-erzwungen}
+$A_\tx{os} = F_0/(2m\delta\omega_0)$, also
+\begin{equation*}
+  x_\tx p(t) = A_\tx{os}\cos\bigl(\omega_0t - \tfrac\pi2\bigr)
+  = A_\tx{os}\sin(\omega_0t) ,
+  \qquad
+  A_\tx{os} = \frac{F_0}{2m\delta\omega_0} = \frac{F_0}{b\,\omega_0} .
+\end{equation*}
+
+\schritt{Allgemeine Lösung}Dazu kommt die homogene Lösung mit der
+Kreisfrequenz $\omega = \sqrt{\omega_0^2-\delta^2}$ des gedämpften
+Oszillators,
+\begin{equation*}
+  x(t) = e^{-\delta t}\bigl(K_1\cos\omega t + K_2\sin\omega t\bigr)
+       + A_\tx{os}\sin(\omega_0t) .
+\end{equation*}
+
+\schritt{Anfangsbedingungen}Bei $t = 0$ sind alle Sinusterme null, also
+$x(0) = K_1 = 0$. Mit $K_1 = 0$ ist die Ableitung
+\begin{equation*}
+  \dot x(t) = K_2\,e^{-\delta t}\bigl(\omega\cos\omega t - \delta\sin\omega t\bigr)
+            + A_\tx{os}\,\omega_0\cos(\omega_0t) ,
+\end{equation*}
+und $\dot x(0) = K_2\,\omega + A_\tx{os}\,\omega_0 = 0$ ergibt
+$K_2 = -A_\tx{os}\,\omega_0/\omega$. Die exakte Lösung lautet damit
+\begin{equation}
+  x(t) = A_\tx{os}\Bigl[\sin(\omega_0t)
+         - \frac{\omega_0}{\omega}\,e^{-\delta t}\sin(\omega t)\Bigr] .
+  \label{eq:einschwingen-exakt}
+\end{equation}
+
+\schritt{Schwache Dämpfung}Für $\delta\ll\omega_0$ ist
+$\omega = \omega_0\sqrt{1-\delta^2/\omega_0^2}\approx\omega_0\bigl(1 -
+\delta^2/(2\omega_0^2)\bigr)$. Die beiden Sinusfunktionen laufen erst nach
+der Zeit $t\approx2\omega_0/\delta^2$ merklich auseinander; diese Zeit ist
+um den Faktor $2\omega_0/\delta = 4Q$ länger als die Abklingzeit $1/\delta$.
+Solange die homogene Lösung nicht abgeklungen ist, dürfen wir also
+$\omega$ durch $\omega_0$ ersetzen und $\sin(\omega_0t)$ ausklammern:
+\begin{kernformel}
+\begin{equation}
+  x(t) = A(t)\sin(\omega_0t),
+  \qquad
+  A(t) = A_\tx{os}\bigl(1 - e^{-\delta t}\bigr)
+       = \frac{F_0}{2m\delta\omega_0}\bigl(1 - e^{-\delta t}\bigr) .
+  \label{eq:einschwingen}
+\end{equation}
+\end{kernformel}
+Der Oszillator schwingt vom ersten Augenblick an mit der Antriebsfrequenz;
+nur seine Amplitude $A(t)$ ändert sich, und zwar auf der Zeitskala $1/\delta$
+(\cref{fig:einschwingen}).
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/einschwingen}
+\caption{Einschwingen eines ruhenden Oszillators, der ab $t = 0$ mit
+$\Omega = \omega_0$ angetrieben wird, für $\delta = 0.04\,\omega_0$
+(exakte Lösung \cref{eq:einschwingen-exakt}). Die Hüllkurve
+$A(t) = A_\tx{os}(1 - e^{-\delta t})$ beginnt mit der Steigung
+$F_0/(2m\omega_0)$ (graue Tangente) und nähert sich der stationären
+Amplitude $A_\tx{os}$.}
+\label{fig:einschwingen}
+\end{figure}
+
+\paragraph{Grenzfälle.}
+\begin{description}
+  \item[Kurze Zeiten, $\delta t\ll1$.] Mit der Taylorentwicklung
+        $e^{-\delta t} = 1 - \delta t + \mathcal O\bigl((\delta t)^2\bigr)$ ist
+        \begin{equation*}
+          A(t)\approx A_\tx{os}\,\delta t = \frac{F_0}{2m\omega_0}\,t .
+        \end{equation*}
+        Die Amplitude wächst linear, und die Anfangssteigung hängt nicht von
+        der Dämpfung ab. Solange Amplitude und Geschwindigkeit klein sind, ist
+        die Reibungskraft $-b\dot x$ vernachlässigbar, und die ganze
+        zugeführte Energie bleibt im Oszillator.
+  \item[Lange Zeiten, $\delta t\gg1$.] Es gilt $e^{-\delta t}\to0$ und
+        $A(t)\to A_\tx{os}$: der stationäre Zustand. Nach $t = 1/\delta$ sind
+        $63\,\%$, nach $3/\delta$ rund $95\,\%$ der Endamplitude erreicht.
+  \item[Ungedämpfter Oszillator, $\delta\to0$.] Bei festem $t$ geht
+        $A(t)\to F_0t/(2m\omega_0)$ für alle Zeiten: Die Amplitude wächst
+        ohne Grenze linear an. Das ist die Resonanzkatastrophe aus
+        \cref{sec:amplitudenresonanz} als zeitlicher Vorgang; ein realer
+        Körper bricht, bevor sie eintritt.
+\end{description}
+
+\schritt{Kontrolle mit der Energiebilanz}Für $\delta t\ll1$ ist
+$x\approx A(t)\sin\omega_0t$ mit langsam veränderlichem $A$, also
+$\dot x\approx A\,\omega_0\cos\omega_0t$ und
+$E_\tx{os}\approx\tfrac12m\omega_0^2A^2$. Die über eine Periode gemittelte
+Leistung des Antriebs ist
+$\mittel{F_0\cos(\omega_0t)\,\dot x} = \tfrac12F_0\omega_0A$. Ohne Reibung
+gilt daher
+\begin{equation*}
+  \dv{E_\tx{os}}{t} = m\omega_0^2A\,\dot A = \tfrac12F_0\,\omega_0A
+  \quad\Longrightarrow\quad
+  \dot A = \frac{F_0}{2m\omega_0} ,
+\end{equation*}
+in Übereinstimmung mit der Anfangssteigung von \cref{eq:einschwingen}.
+Später wächst die dissipierte Leistung $m\delta\omega_0^2A^2$ quadratisch mit
+$A$, die zugeführte nur linear; beide werden bei $A = A_\tx{os}$ gleich.
+
+\schritt{Deutung}Die Einschwingzeit $1/\delta = 2Q/\omega_0$ wächst mit der
+Güte. Ein Oszillator hoher Güte erreicht eine grosse Endamplitude
+$A_\tx{os} = Q\,F_0/D$, braucht dafür aber entsprechend viele Perioden. Ist
+die Belastbarkeit eines Körpers begrenzt, so entscheidet die lineare
+Anfangsphase, ob und wann die Grenze erreicht wird: Ein Glas mit sehr
+kleiner innerer Reibung bricht unter Beschallung mit seiner Eigenfrequenz
+oft lange bevor $A_\tx{os}$ erreicht ist.
+
+% ----------------------------------------------------------------------
 \section{Überlagerung von Schwingungen}
 \label{sec:ueberlagerung}
 % ----------------------------------------------------------------------
@@ -1761,7 +1884,9 @@ vom Verhältnis $\Omega/\omega_0$ und von der Dämpfung ab: Nahe $\omega_0$
 wird die Amplitude gross, die Phasenverschiebung wächst von $0$ über $\pi/2$
 bei $\Omega = \omega_0$ gegen $\pi$, und im
 stationären Zustand liefert die äussere Kraft genau die dissipierte Energie
-nach.
+nach. Wird ein ruhender Oszillator genau mit $\omega_0$ angetrieben, so
+wächst die Amplitude zuerst linear und unabhängig von der Dämpfung und
+erreicht ihren Endwert auf der Zeitskala $1/\delta = 2Q/\omega_0$.
 
 Alle diese Ergebnisse beruhen auf der Linearität der Gleichungen, die das
 Superpositionsprinzip erlaubt. Schwingungen verschiedener Frequenz überlagern
@@ -1805,6 +1930,8 @@ Volumen und Temperatur. Das ist der Gegenstand der Thermodynamik
   {nur für $\delta<\omega_0/\sqrt2$}{sec:amplitudenresonanz}
 \fu{Leistungsresonanz}{$\mittel{P_\tx{ext}}_\tx{max} = \dfrac{F_0^2}{4m\delta}$ bei $\Omega = \omega_0$, Halbwertsbreite $2\delta$}
   {stationär; Breite für schwache Dämpfung}{sec:erzwungen-energie}
+\fu{Einschwingen in der Resonanz}{$x = A(t)\sin\omega_0t$, \ $A(t) = A_\tx{os}\bigl(1 - e^{-\delta t}\bigr)$, \ anfangs $\dot A = \dfrac{F_0}{2m\omega_0}$}
+  {$\Omega = \omega_0$, Start aus der Ruhe, $\delta\ll\omega_0$}{eq:einschwingen}
 \fu{Überlagerung, gleiche Frequenz}{$A = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos(\varphi_1-\varphi_2)}$}
   {lineare DGL (Superposition)}{eq:ueberlagerung}
 \fu{Schwebung}{$x = 2A\cos\bigl(\tfrac{\omega_1-\omega_2}2t\bigr)\cos\bigl(\tfrac{\omega_1+\omega_2}2t\bigr)$, \ $f_\tx S = \abs{f_1-f_2}$}
@@ -1835,4 +1962,8 @@ Volumen und Temperatur. Das ist der Gegenstand der Thermodynamik
   der gegenphasigen Mode um \SI{10}{\percent} höher als die der gleichphasigen.
   Wird nur ein Pendel angestossen, nach wie vielen Perioden ist die Energie
   vollständig beim anderen? Warum ist die gegenphasige Mode die schnellere?}
+\frage{k6-7}{Ein ruhender Oszillator der Güte $Q = 500$ wird ab $t = 0$ genau
+  mit seiner Eigenfrequenz angetrieben. Nach wie vielen Perioden hat die
+  Amplitude \SI{95}{\percent} ihres Endwerts erreicht? Warum hängt die
+  anfängliche Wachstumsrate der Amplitude nicht von der Dämpfung ab?}
 \end{fragen}

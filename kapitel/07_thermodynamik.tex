@@ -1294,6 +1294,77 @@ Arbeit.}
 \label{fig:stirling}
 \end{figure}
 
+\begin{beispiel}[Idealisierter Ericsson-Prozess]\label{bsp:ericsson}
+\index{Ericsson-Prozess}\index{Regenerator}
+Der Stirling-Prozess verbindet die beiden Isothermen durch Isochoren. Ersetzt
+man diese durch Isobaren, entsteht der \emph{Ericsson-Prozess}
+(\cref{fig:ericsson}):
+\begin{enumerate}[leftmargin=3.6em,labelwidth=2.8em,labelsep=0.8em]
+  \item[$1\to2$] isotherme Expansion bei $T_\tx h$ von $V_1$ auf $V_2$,
+  \item[$2\to3$] isobare Kompression beim Druck $p_2$, Abkühlung von $T_\tx h$
+        auf $T_\tx k$,
+  \item[$3\to4$] isotherme Kompression bei $T_\tx k$ von $V_3$ auf $V_4$,
+  \item[$4\to1$] isobare Expansion beim Druck $p_1$, Erwärmung von $T_\tx k$
+        auf $T_\tx h$.
+\end{enumerate}
+\schritt{Gesucht}Arbeit pro Umlauf und Wirkungsgrad mit und ohne
+Regenerator.
+
+\schritt{Volumina}Auf einer Isobare ist $V\propto T$ (Gay-Lussac). Also gilt
+$V_3 = V_2\,T_\tx k/T_\tx h$ und $V_4 = V_1\,T_\tx k/T_\tx h$, und daraus
+\begin{equation*}
+  \frac{V_3}{V_4} = \frac{V_2}{V_1} = r .
+\end{equation*}
+Die beiden Isothermen haben dasselbe Volumenverhältnis, wie beim Stirling-
+und beim Carnot-Prozess.
+
+\schritt{Wärme der Teilschritte}Auf den Isothermen gilt
+\cref{eq:q-isotherm}, auf den Isobaren $Q = \nu C_{p,\tx{mol}}\Delta T$:
+\begin{align*}
+  Q_{12} &= \nu RT_\tx h\ln r > 0 , &
+  Q_{23} &= -\nu C_{p,\tx{mol}}(T_\tx h - T_\tx k) < 0 ,\\
+  Q_{34} &= \nu RT_\tx k\ln\frac{V_4}{V_3} = -\nu RT_\tx k\ln r < 0 , &
+  Q_{41} &= +\nu C_{p,\tx{mol}}(T_\tx h - T_\tx k) > 0 .
+\end{align*}
+\schritt{Arbeit}Die isobaren Wärmen heben sich auf, und
+\begin{equation*}
+  W = Q_{12} + Q_{23} + Q_{34} + Q_{41} = \nu R\,(T_\tx h - T_\tx k)\ln r ,
+\end{equation*}
+dieselbe Arbeit wie beim Stirling-Prozess. Auf den Isobaren gibt das Gas zwar
+die Arbeit $p_2(V_3 - V_2) = -\nu R(T_\tx h - T_\tx k)$ und
+$p_1(V_1 - V_4) = +\nu R(T_\tx h - T_\tx k)$ ab, aber die beiden Beiträge
+kompensieren sich.
+
+\schritt{Wirkungsgrad}Ohne Regenerator wird Wärme auf $1\to2$ und $4\to1$
+zugeführt:
+\begin{equation*}
+  \eta = \frac{R\,(T_\tx h - T_\tx k)\ln r}
+         {RT_\tx h\ln r + C_{p,\tx{mol}}(T_\tx h - T_\tx k)} .
+\end{equation*}
+Weil $C_{p,\tx{mol}}>C_{V,\tx{mol}}$, ist das weniger als beim Stirling-Prozess
+ohne Regenerator. Nimmt ein Regenerator die Wärme $\abs{Q_{23}}$ auf und gibt
+sie auf $4\to1$ zurück, so bleibt $Q_\tx{zu} = \nu RT_\tx h\ln r$ und
+\begin{equation*}
+  \eta = 1 - \frac{T_\tx k}{T_\tx h} .
+\end{equation*}
+
+\schritt{Deutung}Ob die Isothermen durch Isochoren, Isobaren oder (beim
+Carnot-Prozess, \cref{sec:carnot}) durch Adiabaten verbunden werden, ändert
+den Wirkungsgrad nicht, sofern mit den Reservoirs Wärme nur bei $T_\tx h$
+und $T_\tx k$ ausgetauscht wird. Beim Stirling- und beim Ericsson-Prozess
+leistet das der Regenerator, beim Carnot-Prozess die Adiabate, auf der gar
+keine Wärme fliesst.
+\end{beispiel}
+
+\begin{figure}[htbp]
+\centering
+\input{abbildungen/ericsson}
+\caption{Idealisierter Ericsson-Prozess: zwei Isothermen bei $T_\tx h$ und
+$T_\tx k$, verbunden durch zwei Isobaren. Die blaue Fläche ist die pro Umlauf
+abgegebene Arbeit.}
+\label{fig:ericsson}
+\end{figure}
+
 Ob sich $Q_\tx{ab}$ bei einer
 Wärmekraftmaschine beliebig klein machen lässt, beantwortet der erste
 Hauptsatz nicht; das ist die Frage des zweiten Hauptsatzes.
@@ -1303,8 +1374,8 @@ Hauptsatz nicht; das ist die Frage des zweiten Hauptsatzes.
 \label{sec:carnot}
 % ----------------------------------------------------------------------
 
-Der Stirling-Prozess mit Regenerator erreicht $\eta = 1 - T_\tx k/T_\tx h$,
-ohne Regenerator weniger. Was unterscheidet die beiden Varianten, und gibt es
+Der Stirling- und der Ericsson-Prozess mit Regenerator erreichen
+$\eta = 1 - T_\tx k/T_\tx h$, ohne Regenerator weniger. Was unterscheidet die beiden Varianten, und gibt es
 für eine Wärmekraftmaschine zwischen zwei Reservoirs eine obere Grenze des
 Wirkungsgrads? Die Antwort hängt an der Frage, ob ein Prozess umkehrbar ist.
 
@@ -2088,6 +2159,53 @@ für reversible Prozesse.
         Entropie.
 \end{itemize}
 
+\paragraph{Wirkungsgrad einer irreversiblen Wärmekraftmaschine.}
+Die vierte Folgerung lässt sich quantitativ fassen.
+\schritt{Ziel}Wir bestimmen den Wirkungsgrad einer Maschine, die zwischen
+$T_\tx h$ und $T_\tx k$ arbeitet und dabei pro Umlauf die Entropie
+$\Delta S_\tx{produziert}>0$ erzeugt.
+
+\schritt{Bilanzen}Das Arbeitsmittel nimmt bei $T_\tx h$ die Wärme
+$Q_\tx{zu}$ auf, gibt bei $T_\tx k$ die Wärme $Q_\tx{ab}$ und die Arbeit $W$
+ab. Nach einem Umlauf ist es im Anfangszustand, und weil $U$ und $S$
+Zustandsgrössen sind, gilt für einen Umlauf mit \cref{eq:entropiebilanz}
+\begin{equation*}
+  0 = Q_\tx{zu} - Q_\tx{ab} - W ,
+  \qquad
+  0 = \frac{Q_\tx{zu}}{T_\tx h} - \frac{Q_\tx{ab}}{T_\tx k} + \Delta S_\tx{produziert} .
+\end{equation*}
+
+\schritt{Abwärme}Die Entropiebilanz nach $Q_\tx{ab}$ aufgelöst:
+\begin{equation*}
+  Q_\tx{ab} = \frac{T_\tx k}{T_\tx h}\,Q_\tx{zu} + T_\tx k\,\Delta S_\tx{produziert} .
+\end{equation*}
+Mit der Abwärme muss nicht nur die aufgenommene, sondern auch die erzeugte
+Entropie das Arbeitsmittel verlassen.
+
+\schritt{Wirkungsgrad}Eingesetzt in $\eta = W/Q_\tx{zu} = 1 - Q_\tx{ab}/Q_\tx{zu}$:
+\begin{kernformel}
+\begin{equation}
+  \eta = 1 - \frac{T_\tx k}{T_\tx h} - \frac{T_\tx k\,\Delta S_\tx{produziert}}{Q_\tx{zu}}
+       = \eta_\tx C - \frac{T_\tx k\,\Delta S_\tx{produziert}}{Q_\tx{zu}} .
+  \label{eq:eta-irreversibel}
+\end{equation}
+\end{kernformel}
+
+\schritt{Deutung}
+\begin{itemize}
+  \item Jede pro Umlauf erzeugte Entropie kostet die Arbeit
+        $T_\tx k\,\Delta S_\tx{produziert}$: So viel Wärme muss zusätzlich an das
+        kalte Reservoir gehen, um sie abzuführen. Der Verlust ist mit der
+        Temperatur gewichtet, bei der die Entropie die Maschine verlässt.
+  \item Für $\Delta S_\tx{produziert} = 0$ folgt der Carnot-Wirkungsgrad, für
+        $\Delta S_\tx{produziert}>0$ ist $\eta<\eta_\tx C$. Das ist
+        \cref{eq:eta-max} mit dem Abstand zur Grenze als Gleichung statt als
+        Ungleichung.
+  \item Beispiel: $T_\tx h = \SI{600}{K}$, $T_\tx k = \SI{300}{K}$,
+        $Q_\tx{zu} = \SI{3.0}{kJ}$ und $\Delta S_\tx{produziert} = \SI{0.50}{J/K}$
+        geben $\eta = 0.50 - 300\cdot0.50/3000 = 0.45$.
+\end{itemize}
+
 \paragraph{Entropie bei der reversiblen adiabatischen Kompression.}
 Bei der reversiblen adiabatischen Kompression wird Arbeit am Gas verrichtet,
 das Gas erwärmt sich, aber es fliesst keine Wärme, $\delta Q = 0$. Nach
@@ -2440,6 +2558,59 @@ $p_\tx{krit}V_\tx{m,krit}/(RT_\tx{krit}) = \frac38 = 0.375$, das für reale
 Gase bei etwa $0.23$ bis $0.31$ liegt: Die Van-der-Waals-Gleichung ist ein
 qualitatives Modell.
 
+\paragraph{Innere Energie.}
+Beim idealen Gas hängt $U$ nur von $T$ ab, weil die Teilchen nicht
+wechselwirken. Die Anziehung, die der Binnendruck beschreibt, bringt eine
+potentielle Energie hinzu, die vom mittleren Abstand der Teilchen und damit
+vom Volumen abhängt.
+\schritt{Ziel}Wir bestimmen $U(T,V)$ des Van-der-Waals-Gases.
+\schritt{Potentielle Energie}Die Anziehung wirkt auf das Gas wie ein nach
+innen gerichteter zusätzlicher Druck $a\nu^2/V^2$. Dehnt sich das Gas um
+$\dd V$ aus, so wird gegen diesen Binnendruck die Arbeit
+$(a\nu^2/V^2)\,\dd V$ verrichtet; sie wird als potentielle Energie der
+Wechselwirkung gespeichert. Integriert von $V$ bis $V\to\infty$, wo die
+Teilchen unendlich weit voneinander entfernt sind und die Wechselwirkung
+verschwindet:
+\begin{equation*}
+  U_\tx{pot}(\infty) - U_\tx{pot}(V) = \int_V^\infty\frac{a\nu^2}{V'^2}\,\dd V'
+  = \frac{a\nu^2}{V}
+  \quad\Longrightarrow\quad
+  U_\tx{pot}(V) = -\frac{a\nu^2}{V} .
+\end{equation*}
+\schritt{Kinetische Energie}Die Anziehung ändert die Verteilung der
+Geschwindigkeiten nicht; der Gleichverteilungssatz gibt weiterhin
+$\frac f2\nu RT$. Zusammen:
+\begin{kernformel}
+\begin{equation}
+  U(T,V) = \frac f2\,\nu RT - \frac{a\nu^2}{V} .
+  \label{eq:vdw-energie}
+\end{equation}
+\end{kernformel}
+\schritt{Deutung}
+\begin{itemize}
+  \item Das Kovolumen $b$ kommt in $U$ nicht vor: Es beschränkt den Raum,
+        trägt aber keine Energie.
+  \item Bei der \emph{isothermen Expansion} von $V_1$ auf $V_2$ ist
+        $\Delta U = a\nu^2\,(1/V_1 - 1/V_2)>0$. Das Gas muss mehr Wärme
+        aufnehmen, als es Arbeit abgibt; beim idealen Gas sind beide gleich.
+  \item Bei der \emph{freien Expansion} in ein Vakuum
+        (\cref{bsp:freie-expansion}) ist $\delta Q = 0$ und $\delta W = 0$,
+        also $\Delta U = 0$. Die potentielle Energie steigt auf Kosten der
+        kinetischen, und das Gas kühlt sich ab:
+        \begin{equation*}
+          \Delta T = -\frac{2a\nu}{fR}\Bigl(\frac1{V_1} - \frac1{V_2}\Bigr) .
+        \end{equation*}
+        Für ein Mol Stickstoff ($f = 5$), das sich von $\SI{1}{L}$ auf
+        $\SI{2}{L}$ ausdehnt, ist
+        \begin{equation*}
+          \Delta T = -\frac{2\cdot\SI{0.137}{Pa.m^6/mol^2}\cdot\SI{1}{mol}}
+                            {5\cdot\SI{8.314}{J/(mol.K)}}
+                      \bigl(\SI{1000}{m^{-3}} - \SI{500}{m^{-3}}\bigr)
+                    = \SI{-3.3}{K} ;
+        \end{equation*}
+        das ideale Gas behielte seine Temperatur.
+\end{itemize}
+
 \paragraph{Ausströmen aus einer Druckflasche.}
 Strömt Helium aus einer Druckflasche durch ein Ventil, so erwärmt es sich bei
 der Druckabnahme leicht; Stickstoff kühlt sich unter denselben Bedingungen ab.
@@ -2523,7 +2694,10 @@ Energie; deshalb gilt $pV^\kappa = \text{const}$, die Adiabate ist steiler als
 die Isotherme, und der Rüchardt-Versuch misst $\kappa$ und damit die Zahl der
 Freiheitsgrade. Ein Kreisprozess kehrt in den Anfangszustand zurück; die
 umschlossene Fläche ist die Nettoarbeit, und Wärmekraftmaschine, Wärmepumpe
-und Kühlschrank unterscheiden sich nur im Umlaufsinn.
+und Kühlschrank unterscheiden sich nur im Umlaufsinn. Stirling- und
+Ericsson-Prozess verbinden zwei Isothermen durch Isochoren bzw.\ Isobaren und
+geben dieselbe Arbeit; mit einem Regenerator tauschen beide Wärme mit den
+Reservoirs nur auf den Isothermen aus.
 
 Welche Grenze für $Q_\tx{ab}$ gilt, beantwortet die Reversibilität. Ein
 reversibler Prozess lässt sich so umkehren, dass System und Umgebung in den
@@ -2559,7 +2733,9 @@ Entropie ist eine Zustandsgrösse, aber keine Erhaltungsgrösse: Sie wird mit
 der Wärme transportiert, $\delta Q/T$, und kann produziert, aber nicht
 vernichtet werden. Arbeit trägt keine Entropie; deshalb muss jede zyklische
 Wärmekraftmaschine Wärme abgeben, und bei tieferer Temperatur genügt dafür
-weniger Wärme.
+weniger Wärme. Erzeugt sie selbst Entropie, so muss sie auch diese bei
+$T_\tx k$ abführen, und ihr Wirkungsgrad sinkt um
+$T_\tx k\,\Delta S_\tx{produziert}/Q_\tx{zu}$ unter $\eta_\tx C$.
 
 Bei Phasenübergängen fliesst latente Wärme bei konstanter Temperatur, und
 $\Delta S = Q_\tx{latent}/T_\tx{Ph}$. Das Phasendiagramm zeigt, bei welchem
@@ -2569,7 +2745,8 @@ Punkts verschwindet der Unterschied zwischen Flüssigkeit und Gas. Die
 Van-der-Waals-Gleichung ergänzt das ideale Gas um Eigenvolumen und Anziehung
 der Teilchen. Sie beschreibt qualitativ die Kondensation, den kritischen Punkt
 mit $T_\tx{krit} = 8a/(27Rb)$ und die Temperaturänderung realer Gase beim
-Ausströmen.
+Ausströmen. Die Anziehung macht die innere Energie volumenabhängig,
+$U = \frac f2\nu RT - a\nu^2/V$.
 
 \begin{formeluebersicht}
 \fu{Absolute Temperatur}{$T/\si{K} = \vartheta/\si{\celsius} + 273.15$}
@@ -2602,6 +2779,8 @@ Ausströmen.
   {Beträge pro Umlauf; $\varepsilon_\tx{WP} = \varepsilon_\tx{KS} + 1$}{eq:wirkungsgrad}
 \fu{Stirling-Prozess}{$W = \nu R\,(T_\tx h - T_\tx k)\ln\dfrac{V_2}{V_1}$}
   {zwei Isothermen, zwei Isochoren; mit Regenerator $\eta = \eta_\tx C$}{bsp:stirling}
+\fu{Ericsson-Prozess}{$W = \nu R\,(T_\tx h - T_\tx k)\ln\dfrac{V_2}{V_1}$}
+  {zwei Isothermen, zwei Isobaren; mit Regenerator $\eta = \eta_\tx C$}{bsp:ericsson}
 \fu{Carnot-Wirkungsgrad}{$\eta_\tx C = 1 - \dfrac{T_\tx k}{T_\tx h}$, \ $\dfrac{Q_\tx{zu}}{T_\tx h} = \dfrac{Q_\tx{ab}}{T_\tx k}$}
   {reversibel, zwei Reservoirs, jeder Arbeitsstoff}{eq:carnot}
 \fu{Carnot-Leistungszahlen}{$\varepsilon_\tx{WP,C} = \dfrac{T_\tx h}{T_\tx h - T_\tx k}$, \ $\varepsilon_\tx{KS,C} = \dfrac{T_\tx k}{T_\tx h - T_\tx k}$}
@@ -2622,12 +2801,16 @@ Ausströmen.
   {$C$ konstant, Volumenänderung vernachlässigt}{eq:entropie-erwaermung}
 \fu{Maximaler Wirkungsgrad}{$\dfrac{Q_\tx{ab}}{T_\tx k} - \dfrac{Q_\tx{zu}}{T_\tx h}\ge0 \ \Leftrightarrow\ \eta\le\eta_\tx C$}
   {jede Wärmekraftmaschine}{eq:eta-max}
+\fu{Irreversible Maschine}{$\eta = \eta_\tx C - \dfrac{T_\tx k\,\Delta S_\tx{produziert}}{Q_\tx{zu}}$}
+  {$\Delta S_\tx{produziert}$ pro Umlauf erzeugt}{eq:eta-irreversibel}
 \fu{Entropiebilanz}{$\dd S = \dfrac{\delta Q}{T_\tx{Kontakt}} + \dd S_\tx{produziert}$, \ $\dd S_\tx{produziert}\ge0$}
   {Arbeit transportiert keine Entropie}{eq:entropiebilanz}
 \fu{Latente Wärme}{$Q_\tx{latent} = mL$, \ $\Delta S = \dfrac{mL}{T_\tx{Ph}}$}
   {$T_\tx{Ph}$ konstant während des Übergangs}{eq:entropie-phasenuebergang}
 \fu{Van-der-Waals-Gleichung}{$\Bigl(p + a\dfrac{\nu^2}{V^2}\Bigr)(V - \nu b) = \nu RT$}
   {reales Gas, qualitativ; $a$: Anziehung, $b$: Kovolumen}{eq:van-der-waals}
+\fu{Innere Energie (Van der Waals)}{$U = \tfrac f2\,\nu RT - \dfrac{a\nu^2}{V}$}
+  {$U$ hängt auch von $V$ ab; freie Expansion kühlt}{eq:vdw-energie}
 \fu{Kritischer Punkt}{$V_\tx{m,krit} = 3b$, \ $T_\tx{krit} = \dfrac{8a}{27Rb}$, \ $p_\tx{krit} = \dfrac{a}{27b^2}$}
   {Van-der-Waals-Gas}{eq:vdw-kritisch}
 \end{formeluebersicht}
@@ -2704,4 +2887,8 @@ Ausströmen.
 \frage{k7-22}{Warum kann man Kohlendioxid bei Raumtemperatur durch
   Kompression verflüssigen, Stickstoff dagegen nicht? Warum hängt der
   Binnendruck quadratisch von $\nu/V$ ab?}
+\frage{k7-23}{Eine Wärmekraftmaschine zwischen \SI{500}{K} und \SI{300}{K}
+  nimmt pro Umlauf \SI{1.0}{kJ} auf und erzeugt dabei \SI{0.20}{J/K}
+  Entropie. Wie gross ist ihr Wirkungsgrad? Warum ist der Verlust mit der
+  Temperatur des kalten und nicht des heissen Reservoirs gewichtet?}
 \end{fragen}

@@ -1269,6 +1269,79 @@ def stirling():
     speichern(fig, "stirling")
 
 
+def einschwingen():
+    """Einschwingen bei Antrieb mit der Eigenfrequenz aus der Ruhe:
+    exakte Lösung, Hüllkurve A(t) = A_os (1 - e^{-delta t}) und Tangente."""
+    d = 0.04                                   # delta/omega_0
+    w = np.sqrt(1 - d**2)
+    fig, ax = plt.subplots(figsize=(12.0 * CM, 5.0 * CM))
+    t = np.linspace(0, 100, 4000)              # omega_0 t
+    x = np.sin(t) - (1 / w) * np.exp(-d * t) * np.sin(w * t)   # x/A_os
+    A = 1 - np.exp(-d * t)
+    ax.set_xlim(0, 104)
+    ax.set_ylim(-1.18, 1.42)
+    hilfslinie(ax, [0, 100], [1, 1])
+    hilfslinie(ax, [0, 100], [-1, -1])
+    ax.plot(t, x, color=ORT, lw=0.9)
+    for sg in (1, -1):
+        ax.plot(t, sg * A, color=KRAFT, lw=1.1, ls=(0, (4, 2.5)))
+    tt = np.linspace(0, 1.15 / d, 2)
+    ax.plot(tt, d * tt, color=HILF, lw=0.8)
+    ax.text(101, 1, r"$A_\tx{os}$", ha="left", va="center")
+    ax.text(101, -1, r"$-A_\tx{os}$", ha="left", va="center")
+    ax.text(62, 1.06, r"$A(t) = A_\tx{os}\bigl(1-e^{-\delta t}\bigr)$",
+            color=KRAFT, ha="left", va="bottom")
+    ax.text(30.5, 1.2, r"$F_0t/(2m\omega_0)$", color=HILF,
+            ha="left", va="center")
+    hilfslinie(ax, [1 / d, 1 / d], [-1.0, 1 - np.exp(-1)])
+    ax.text(1 / d, -1.08, r"$t = 1/\delta$", ha="center", va="top")
+    physikachsen(ax, r"$\omega_0t$", r"$x$", ursprung=True)
+    speichern(fig, "einschwingen")
+
+
+def ericsson():
+    """Idealisierter Ericsson-Prozess im pV-Diagramm: zwei Isothermen und
+    zwei Isobaren, rechtsläufig (Wärmekraftmaschine)."""
+    fig, ax = plt.subplots(figsize=(8.0 * CM, 5.6 * CM))
+    Th, Tk, V1, V2 = 2.2, 1.1, 0.95, 1.9
+    V4, V3 = V1 * Tk / Th, V2 * Tk / Th
+    p1, p2 = Th / V1, Th / V2
+    Va = np.linspace(V1, V2, 200)
+    Vb = np.linspace(V3, V4, 200)
+    ax.fill(np.concatenate([Va, [V3], Vb, [V1]]),
+            np.concatenate([Th / Va, [p2], Tk / Vb, [p1]]), color=ORT,
+            alpha=0.14, lw=0)
+    ax.plot(Va, Th / Va, color=KRAFT, lw=1.3)
+    ax.plot(Vb, Tk / Vb, color=ORT, lw=1.3)
+    ax.plot([V2, V3], [p2, p2], color=BESCHL, lw=1.3)
+    ax.plot([V4, V1], [p1, p1], color=BESCHL, lw=1.3)
+    _kreis_pfeile(ax, Va, Th / Va, KRAFT)
+    _kreis_pfeile(ax, Vb, Tk / Vb, ORT)
+    n = 50
+    pfeil_auf_kurve(ax, np.linspace(V2, V3, n), np.full(n, p2), 25, BESCHL)
+    pfeil_auf_kurve(ax, np.linspace(V4, V1, n), np.full(n, p1), 25, BESCHL)
+    pts = {"1": (V1, p1), "2": (V2, p2), "3": (V3, p2), "4": (V4, p1)}
+    off = {"1": (5, 3, "left", "bottom"), "2": (5, 2, "left", "bottom"),
+           "3": (-4, -4, "right", "top"), "4": (-5, 2, "right", "bottom")}
+    for k, (x, y) in pts.items():
+        ax.plot([x], [y], "o", color="black", ms=3)
+        dx, dy, ha, va = off[k]
+        ax.annotate(k, (x, y), xytext=(dx, dy), textcoords="offset points",
+                    ha=ha, va=va)
+    ax.text(1.55, Th / 1.55 + 0.1, r"$T_\mathrm{h}$", color=KRAFT,
+            ha="left", va="bottom")
+    ax.text(0.62, Tk / 0.62 - 0.12, r"$T_\mathrm{k}$", color=ORT,
+            ha="right", va="top")
+    ax.text((V4 + V1) / 2, p1 + 0.1, r"isobar", color=BESCHL,
+            ha="center", va="bottom", fontsize=8)
+    ax.text((V2 + V3) / 2, p2 + 0.1, r"isobar", color=BESCHL,
+            ha="center", va="bottom", fontsize=8)
+    ax.set_xlim(0, 2.4)
+    ax.set_ylim(0, 2.8)
+    physikachsen(ax, r"$V$", r"$p$")
+    speichern(fig, "ericsson")
+
+
 def carnot():
     """Carnot-Prozess im pV-Diagramm: Isothermen bei T_h und T_k, dazwischen
     Adiabaten (kappa = 5/3), rechtsläufig."""
@@ -1655,6 +1728,8 @@ ALLE = {
     "zustandsflaeche": zustandsflaeche,
     "stirling": stirling,
     "carnot": carnot,
+    "einschwingen": einschwingen,
+    "ericsson": ericsson,
 }
 
 if __name__ == "__main__":

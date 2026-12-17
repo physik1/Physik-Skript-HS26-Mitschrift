@@ -571,6 +571,21 @@ gedehnt, und zur Rückstellkraft $m\omega_0^2x$ jedes Pendels kommt die
 Federkraft $2Dx$ hinzu. Grössere Rückstellkraft bei gleicher Masse bedeutet
 grössere Frequenz, $\omega_1^2 = \omega_0^2 + 2D/m$.
 
+\loesung{k6-7}
+Nach \cref{eq:einschwingen} ist $A(t) = A_\tx{os}(1 - e^{-\delta t})$
+(\cref{sec:einschwingen}). \SI{95}{\percent} sind erreicht bei
+$e^{-\delta t} = 0.05$, also $t = \ln20/\delta\approx3/\delta$. Mit
+$Q = \omega_0/(2\delta)$ ist $1/\delta = 2Q/\omega_0 = QT_0/\pi$, und
+\begin{equation*}
+  \frac{t}{T_0} = \frac{3Q}{\pi} = \frac{3\cdot500}{\pi}\approx480 .
+\end{equation*}
+Die Endamplitude $A_\tx{os} = Q\,F_0/D$ ist gross, braucht aber
+entsprechend lange. Zu Beginn ist die Amplitude und damit die
+Geschwindigkeit klein, die Reibungsleistung $b\dot x^2$ also vernachlässigbar
+gegen die zugeführte Leistung $\tfrac12F_0\omega_0A$. Die ganze Energie
+bleibt im Oszillator, und $\dot A = F_0/(2m\omega_0)$ enthält $\delta$
+nicht. Die Dämpfung begrenzt erst später, wenn die quadratisch mit $A$
+wachsende Reibungsleistung die linear wachsende zugeführte Leistung einholt.
 
 % ----------------------------------------------------------------------
 \section{Thermodynamik}
@@ -858,3 +873,17 @@ Wanddrucks durch die Anziehung: Die Zahl der Teilchen, die pro Zeit auf die
 Wand treffen, ist proportional zur Dichte $\nu/V$, und die Kraft, mit der jedes
 von seinen Nachbarn zurückgezogen wird, ebenfalls; das Produkt gibt
 $a\,(\nu/V)^2$.
+
+\loesung{k7-23}
+Nach \cref{eq:eta-irreversibel} ist
+\begin{equation*}
+  \eta = 1 - \frac{300}{500} - \frac{\SI{300}{K}\cdot\SI{0.20}{J/K}}{\SI{1000}{J}}
+       = 0.40 - 0.06 = 0.34 .
+\end{equation*}
+Die Maschine gibt $\SI{340}{J}$ Arbeit ab statt $\SI{400}{J}$. Die
+erzeugte Entropie verbleibt nicht im Arbeitsmittel, das nach jedem Umlauf
+wieder im Anfangszustand ist; sie kann es nur mit Wärme verlassen, und Wärme
+gibt die Maschine nur an das kalte Reservoir ab. Um die Entropie
+$\Delta S_\tx{produziert}$ bei $T_\tx k$ abzuführen, braucht es die
+zusätzliche Wärme $T_\tx k\,\Delta S_\tx{produziert} = \SI{60}{J}$, die
+als Arbeit fehlt.
