@@ -435,12 +435,21 @@ $\mittel{v_x^2} = \frac1N\sum_iv_{i,x}^2$ ist die Kraft auf die Wand
 \end{equation*}
 
 \emph{Isotropie.} Hat die Bewegung keine Vorzugsrichtung, so ist
-$\mittel{v_x^2} = \mittel{v_y^2} = \mittel{v_z^2}$, und wegen
-$v^2 = v_x^2 + v_y^2 + v_z^2$ folgt $\mittel{v_x^2} = \frac13\mittel{v^2}$.
-Damit ist
+$\mittel{v_x^2} = \mittel{v_y^2} = \mittel{v_z^2}$. Mitteln von
+$v^2 = v_x^2 + v_y^2 + v_z^2$ ergibt daher
 \begin{equation*}
-  pV = \tfrac13Nm\,\mittel{v^2} = \tfrac23N\,\mittel{E_\tx{kin}},
-  \qquad \mittel{E_\tx{kin}} = \tfrac12m\,\mittel{v^2} .
+  \mittel{v^2} = \mittel{v_x^2} + \mittel{v_y^2} + \mittel{v_z^2}
+  = 3\,\mittel{v_x^2}
+  \quad\Longrightarrow\quad
+  \mittel{v_x^2} = \tfrac13\mittel{v^2} .
+\end{equation*}
+\emph{Druck und kinetische Energie.} Wir multiplizieren den Druck mit $V$,
+setzen $\mittel{v_x^2} = \frac13\mittel{v^2}$ ein und schreiben den Faktor
+$\frac13 = \frac23\cdot\frac12$, um die mittlere kinetische Energie
+$\mittel{E_\tx{kin}} = \tfrac12m\,\mittel{v^2}$ eines Teilchens abzuspalten:
+\begin{equation*}
+  pV = Nm\,\mittel{v_x^2} = \tfrac13Nm\,\mittel{v^2}
+  = \tfrac23N\cdot\tfrac12m\,\mittel{v^2} = \tfrac23N\,\mittel{E_\tx{kin}} .
 \end{equation*}
 \emph{Vergleich} mit der empirischen Zustandsgleichung $pV = Nk_\tx BT$
 ergibt $\frac23\mittel{E_\tx{kin}} = k_\tx BT$. \qedhere
@@ -912,20 +921,26 @@ $\nu\,C_{V,\tx{mol}}\,T$ ergibt
 denn mit $C_{p,\tx{mol}} - C_{V,\tx{mol}} = R$ ist
 $\kappa - 1 = (C_{p,\tx{mol}} - C_{V,\tx{mol}})/C_{V,\tx{mol}} = R/C_{V,\tx{mol}}$.
 \schritt{Integration}Von $(T_1,V_1)$ bis $(T_2,V_2)$ liefert sie
-\begin{equation*}
+\begin{align*}
   \int_{T_1}^{T_2}\frac{\dd T}{T} = -(\kappa-1)\int_{V_1}^{V_2}\frac{\dd V}{V}
-  \quad\Longleftrightarrow\quad
+  \quad&\Longleftrightarrow\quad
   \ln\frac{T_2}{T_1} = -(\kappa-1)\ln\frac{V_2}{V_1}
-  \quad\Longleftrightarrow\quad
-  \frac{T_2}{T_1} = \Bigl(\frac{V_1}{V_2}\Bigr)^{\kappa-1} ,
-\end{equation*}
-also $TV^{\kappa-1} = \text{const}$.
+  = (\kappa-1)\ln\frac{V_1}{V_2} \\
+  &\Longleftrightarrow\quad
+  \frac{T_2}{T_1} = \Bigl(\frac{V_1}{V_2}\Bigr)^{\kappa-1} ;
+\end{align*}
+im mittleren Schritt wurde $-\ln x = \ln(1/x)$ benutzt, im letzten beide
+Seiten exponenziert, mit $e^{c\ln x} = x^c$. Multiplikation mit
+$T_1V_2^{\kappa-1}$ ergibt $T_2V_2^{\kappa-1} = T_1V_1^{\kappa-1}$; da die
+Endpunkte beliebig sind, gilt längs der ganzen Adiabate
+$TV^{\kappa-1} = \text{const}$.
 
 \schritt{Andere Variablen}Mit der Zustandsgleichung lassen sich $T$ oder $V$
 ersetzen (konstante Faktoren werden in die Konstante gezogen):
 \begin{align*}
   T = \frac{pV}{\nu R}:&\qquad pV\cdot V^{\kappa-1} = pV^\kappa = \text{const} ,\\
-  V = \frac{\nu RT}{p}:&\qquad T\Bigl(\frac{\nu RT}{p}\Bigr)^{\kappa-1} = \text{const}
+  V = \frac{\nu RT}{p}:&\qquad T\Bigl(\frac{\nu RT}{p}\Bigr)^{\kappa-1}
+  = (\nu R)^{\kappa-1}\,T^{1+(\kappa-1)}\,p^{-(\kappa-1)} = \text{const}
   \quad\Longrightarrow\quad T^\kappa p^{1-\kappa} = \text{const} .
 \end{align*}
 
@@ -1892,10 +1907,12 @@ Für das ideale Gas gilt $\dd U = \nu C_{V,\tx{mol}}\dd T$ nach \cref{eq:cv-idea
 und $p = \nu RT/V$. Division durch $T$ ergibt
 \begin{equation*}
   \dd S = \frac{\dd U + p\,\dd V}{T}
-  = \nu C_{V,\tx{mol}}\frac{\dd T}{T} + \nu R\,\frac{\dd V}{V} .
+  = \frac{\nu C_{V,\tx{mol}}\,\dd T}{T} + \frac{\nu RT}{V}\,\frac{\dd V}{T}
+  = \nu C_{V,\tx{mol}}\frac{\dd T}{T} + \nu R\,\frac{\dd V}{V} ;
 \end{equation*}
-Jeder Term hängt nur von einer Variablen ab und lässt sich einzeln
-integrieren ($C_{V,\tx{mol}}$ konstant):
+im zweiten Term kürzt sich $T$. Jeder Term hängt nur von einer Variablen ab
+und lässt sich einzeln integrieren ($C_{V,\tx{mol}}$ konstant), mit
+$\int_{T_1}^{T_2}\dd T/T = \ln T_2 - \ln T_1 = \ln(T_2/T_1)$ und ebenso für $V$:
 \begin{kernformel}
 \begin{equation}
   \Delta S = \nu C_{V,\tx{mol}}\ln\frac{T_2}{T_1} + \nu R\ln\frac{V_2}{V_1} .

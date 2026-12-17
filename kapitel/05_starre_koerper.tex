@@ -984,7 +984,9 @@ $(\vec r_\perp'+\vec a)^2 = r_\perp'^2 + 2\,\vec a\cdot\vec r_\perp' + a^2$
 ($\vec a$ ist für alle Massenelemente gleich und darf vor das Integral)
 \begin{align*}
   I_A = \int_\tx{Körper} r_{\perp,A}^2\,\dd m
-  &= \int(\vec r_\perp'+\vec a)^2\,\dd m \\
+  &= \int(\vec r_\perp'+\vec a)^2\,\dd m
+   = \int r_\perp'^2\,\dd m + \int 2\,\vec a\cdot\vec r_\perp'\,\dd m
+   + \int a^2\,\dd m \\
   &= a^2\underbrace{\int\dd m}_{=\,m}
    + 2\vec a\cdot\underbrace{\int\vec r_\perp'\,\dd m}_{=\,0}
    + \underbrace{\int r_\perp'^2\,\dd m}_{=\,I_S}

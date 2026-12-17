@@ -1137,7 +1137,11 @@ ein; $\eta<1$, $\eta=1$, $\eta>1$ entspricht $\Omega<\omega_0$,
 $\Omega=\omega_0$, $\Omega>\omega_0$, und $\xi\ll1$ ist der Fall schwacher
 Dämpfung.
 
-Aus \eqref{eq:amplitude-erzwungen} wird
+Setzt man $\Omega = \eta\,\omega_0$ und $\delta = \xi\,\omega_0$ in
+\eqref{eq:amplitude-erzwungen} ein, so wird
+$\omega_0^2-\Omega^2 = \omega_0^2(1-\eta^2)$ und
+$4\delta^2\Omega^2 = 4\omega_0^4\xi^2\eta^2$; nach Ausklammern von
+$\omega_0^4$ aus der Wurzel ist
 \begin{equation*}
   A_\tx{os}(\eta,\xi)
   = \frac{F_0}{m}\Bigl[\omega_0^4(1-\eta^2)^2 + 4\omega_0^4\xi^2\eta^2\Bigr]^{-1/2}
@@ -1151,7 +1155,15 @@ Ableitung nach $\eta$ muss verschwinden:
   = 2(1-\eta^2)(-2\eta) + 8\xi^2\eta
   = -4\eta + 4\eta^3 + 8\xi^2\eta = 0 .
 \end{equation*}
-Division durch $4\eta$ ergibt $\eta^2 = 1 - 2\xi^2$, also
+Die Lösung $\eta = 0$ gehört zum statischen Grenzfall und ist kein Maximum
+(dort ist die Klammer für $\xi<1/\sqrt2$ lokal maximal). Für $\eta\neq0$
+ergibt die Division durch $4\eta$
+\begin{equation*}
+  -1 + \eta^2 + 2\xi^2 = 0
+  \quad\Longrightarrow\quad
+  \eta^2 = 1 - 2\xi^2 ,
+\end{equation*}
+also
 \begin{kernformel}
 \begin{equation}
   \eta_\tx{res} = \sqrt{1-2\xi^2}
@@ -1171,7 +1183,8 @@ $\omega_0^2 - \Omega_\tx{res}^2 = 2\delta^2$ ist
   A_\tx{os}(\Omega_\tx{res})
   &= \frac{F_0}{m}\Bigl[(2\delta^2)^2 + 4\delta^2\bigl(\omega_0^2-2\delta^2\bigr)\Bigr]^{-1/2}
    = \frac{F_0}{m}\Bigl[4\delta^2\omega_0^2 - 4\delta^4\Bigr]^{-1/2} \\
-  &= \frac{F_0}{2m\delta}\,\bigl(\omega_0^2-\delta^2\bigr)^{-1/2}
+  &= \frac{F_0}{m}\Bigl[4\delta^2\bigl(\omega_0^2-\delta^2\bigr)\Bigr]^{-1/2}
+   = \frac{F_0}{2m\delta}\,\bigl(\omega_0^2-\delta^2\bigr)^{-1/2}
    = \frac{F_0}{b\,\omega} ,
 \end{align*}
 mit $2m\delta = b$ und der Kreisfrequenz $\omega$ des gedämpften Oszillators.
