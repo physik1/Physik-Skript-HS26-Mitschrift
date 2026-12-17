@@ -1,12 +1,17 @@
-\chapter*{Notation und Symbolverzeichnis}
-\addcontentsline{toc}{chapter}{Notation und Symbolverzeichnis}
-\markboth{Notation und Symbolverzeichnis}{Notation und Symbolverzeichnis}
+% ======================================================================
+\chapter{Notation und Symbole}
+\label{anh:notation}
+% ======================================================================
 
-\section*{Schreibweisen}
+Dieser Anhang stellt zuerst die allgemeinen Schreibweisen zusammen und dann
+die Symbole, nach Kapiteln geordnet und innerhalb eines Kapitels in der
+Reihenfolge ihrer Einführung.
+
+\section{Schreibweisen}
 
 {\small\singlespacing
-\renewcommand{\arraystretch}{1.0}
-\begin{longtable}{@{}>{$}l<{$}p{0.66\linewidth}@{}}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}>{$}p{0.24\linewidth}<{$}p{0.72\linewidth}@{}}
 \toprule
 \text{Zeichen} & Bedeutung \\
 \midrule
@@ -26,7 +31,7 @@ X_A,\ X_E & Wert vor (Anfang) und nach (Ende) einem Vorgang, z.\,B.\ $v_{1,A}$ \
 \bottomrule
 \end{longtable}}
 
-\section*{Symbole}
+\section{Symbole}
 
 Die Tabelle nennt zu jedem Symbol seine Bedeutung, die SI-Einheit und den
 Abschnitt, in dem es eingeführt wird. Einige Buchstaben stehen in
@@ -36,10 +41,10 @@ Zusammenhang hervor. Abweichende Bezeichnungen der offiziellen Formelsammlung
 stehen in \cref{anh:formelsammlung}.
 
 {\small\singlespacing
-\renewcommand{\arraystretch}{1.05}
+\renewcommand{\arraystretch}{1.3}
 \newcommand{\sym}[4]{$#1$ & #2 & #3 & \ref{#4} \\}
-\newcommand{\symgruppe}[1]{\midrule\multicolumn{4}{@{}l}{\textbf{#1}} \\*[2pt]}
-\begin{longtable}{@{}p{0.2\linewidth}p{0.47\linewidth}p{0.16\linewidth}r@{}}
+\newcommand{\symgruppe}[1]{\midrule\multicolumn{4}{@{}l}{\rule{0pt}{14pt}\bfseries #1} \\*[3pt]}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.49\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}r@{}}
 \toprule
 Symbol & Bedeutung & SI-Einheit & Abschn. \\
 \endfirsthead
@@ -48,7 +53,7 @@ Symbol & Bedeutung & SI-Einheit & Abschn. \\
 \endhead
 \bottomrule
 \endlastfoot
-\symgruppe{Kinematik}
+\symgruppe{Kapitel~\ref{kap:kinematik}: Kinematik}
 \sym{\vec r,\ x,\ y,\ z}{Ortsvektor, kartesische Koordinaten}{\si{m}}{sec:ort}
 \sym{\Delta\vec r,\ s}{Verschiebung, Bogenlänge (zurückgelegter Weg)}{\si{m}}{sec:ort}
 \sym{t}{Zeit}{\si{s}}{sec:ort}
@@ -61,7 +66,7 @@ Symbol & Bedeutung & SI-Einheit & Abschn. \\
 \sym{T,\ f}{Umlaufdauer, Frequenz}{\si{s}, \si{Hz}}{sec:kreis-gleichfoermig}
 \sym{\alpha}{Winkelbeschleunigung $\dot\omega$}{\si{rad/s^2}}{sec:kreis-beschleunigt}
 \sym{r,\ \varphi}{Polarkoordinaten}{\si{m}, \si{rad}}{sec:polar-allgemein}
-\symgruppe{Dynamik}
+\symgruppe{Kapitel~\ref{kap:dynamik}: Dynamik}
 \sym{m}{Masse}{\si{kg}}{sec:newton2}
 \sym{\vec F,\ \vec F_\tx{res}}{Kraft, resultierende Kraft}{\si{N}}{sec:newton2}
 \sym{\vec F_{1\to2}}{Kraft, die Körper~1 auf Körper~2 ausübt}{\si{N}}{sec:newton3}
@@ -85,7 +90,7 @@ Symbol & Bedeutung & SI-Einheit & Abschn. \\
 \sym{m_E,\ r_E}{Erdmasse, Erdradius}{\si{kg}, \si{m}}{sec:gravitation}
 \sym{\vec g(\vec r)}{Gravitationsfeld}{\si{N/kg}}{sec:gravitation}
 \sym{\vec F_\tx{Gez}}{Gezeitenkraft}{\si{N}}{sec:gezeiten}
-\symgruppe{Erhaltungsgrössen}
+\symgruppe{Kapitel~\ref{kap:erhaltung}: Erhaltungsgrössen}
 \sym{E}{Energie (Gesamtenergie)}{\si{J}}{sec:energie}
 \sym{W,\ W_{12}}{Arbeit (längs des Wegs von 1 nach 2)}{\si{J}}{sec:arbeit}
 \sym{P}{Leistung}{\si{W}}{sec:arbeit}
@@ -100,7 +105,7 @@ Symbol & Bedeutung & SI-Einheit & Abschn. \\
 \sym{a,\ b,\ p}{grosse, kleine Halbachse, Halbparameter}{\si{m}}{sec:kepler}
 \sym{\varepsilon}{numerische Exzentrizität}{1}{sec:kepler}
 \sym{V_\tx{eff}}{effektives Potential}{\si{J}}{sec:veff}
-\symgruppe{Starre Körper}
+\symgruppe{Kapitel~\ref{kap:starr}: Starre Körper}
 \sym{\vec M}{Drehmoment; Kräftepaar}{\si{N.m}}{sec:kraefte-drehmomente}
 \sym{I,\ I_A,\ I_S}{Trägheitsmoment (bezüglich Achse $A$, Schwerpunktsachse)}{\si{kg.m^2}}{sec:rot-energie}
 \sym{r_\perp}{Abstand von der Drehachse}{\si{m}}{sec:rot-energie}
@@ -109,7 +114,7 @@ Symbol & Bedeutung & SI-Einheit & Abschn. \\
 \sym{\omega_\tx P}{Präzessionskreisfrequenz}{\si{rad/s}}{sec:kreisel-bewegung}
 \sym{v_S,\ a_S}{Geschwindigkeit, Beschleunigung des Schwerpunkts}{\si{m/s}, \si{m/s^2}}{sec:rollen}
 \sym{\mu_\tx{Roll}}{Rollreibungskoeffizient}{1}{sec:rollreibung}
-\symgruppe{Schwingungen}
+\symgruppe{Kapitel~\ref{kap:schwingungen}: Schwingungen}
 \sym{\omega_0}{Eigenkreisfrequenz des ungedämpften Oszillators}{\si{rad/s}}{sec:ho}
 \sym{A_0,\ \varphi_0}{Amplitude, Nullphase}{\si{m}, \si{rad}}{sec:ho-allg-loesung}
 \sym{x_0,\ v_0}{Anfangsauslenkung, Anfangsgeschwindigkeit}{\si{m}, \si{m/s}}{sec:ho-allg-loesung}
@@ -128,7 +133,7 @@ Symbol & Bedeutung & SI-Einheit & Abschn. \\
 \sym{f_\tx S}{Schwebungsfrequenz}{\si{Hz}}{sec:schwebung}
 \sym{z_1,\ z_2}{Normalkoordinaten gekoppelter Pendel}{\si{m}}{sec:gekoppelt}
 \sym{\omega_1,\ \omega_2}{Normalkreisfrequenzen}{\si{rad/s}}{sec:gekoppelt}
-\symgruppe{Thermodynamik}
+\symgruppe{Kapitel~\ref{kap:thermo}: Thermodynamik}
 \sym{p,\ V}{Druck, Volumen}{\si{Pa}, \si{m^3}}{sec:thermo-zustaende}
 \sym{N,\ \nu}{Teilchenzahl, Stoffmenge}{1, \si{mol}}{sec:thermo-zustaende}
 \sym{\vartheta}{Celsius-Temperatur}{\si{\celsius}}{sec:gasthermometer}

@@ -3,44 +3,69 @@
 \label{anh:formelsammlung}
 % ======================================================================
 
-Zur Vorlesung gehört eine Formelsammlung (Physik~I, HS~2026), die an der
-Prüfung verwendet wird. Inhaltlich deckt sie sich mit diesem Skript, sie
-verwendet aber teilweise andere Symbole. Die folgende Tabelle stellt die
-abweichenden Bezeichnungen gegenüber; alle übrigen Symbole stimmen überein.
+Zur Vorlesung gehört eine Formelsammlung, die an der Prüfung verwendet wird.
+Inhaltlich deckt sie sich mit diesem Skript, sie verwendet aber für einige
+Grössen andere Symbole. Die folgende Tabelle stellt diese Bezeichnungen
+gegenüber, geordnet nach Kapiteln; alle übrigen Symbole stimmen überein.
 
-\begin{center}
-\small
-\begin{tabular}{@{}l>{$}l<{$}>{$}l<{$}l@{}}
+{\small
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\fsgruppe}[1]{\midrule\multicolumn{4}{@{}l}{\textbf{#1}} \\*}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}>{$}l<{$}>{$}l<{$}l@{}}
 \toprule
 Grösse & \text{Skript} & \text{Formelsammlung} & Verweis \\
-\midrule
-Kinetische, potentielle Energie & T,\ U & E_\tx{kin},\ E_\tx{pot}\ (\text{auch } T,\ U) & \cref{sec:ekin} \\
-Gesamtmasse eines Systems & M & m_\tx{tot} & \cref{sec:schwerpunkt} \\
-Schwerpunktsystem & S' & SPS' & \cref{sec:sps} \\
-Äussere Kraft & \vec F_\text{äussere} & \vec F_\tx{ext} & \cref{satz:impulssatz} \\
+\endfirsthead
+\toprule
+Grösse & \text{Skript} & \text{Formelsammlung} & Verweis \\
+\endhead
+\bottomrule
+\endfoot
+\fsgruppe{Dynamik}
+Federkraft & \vec F_\tx{Feder} & \vec F_R & \cref{sec:gewicht-feder} \\
+Haft-, Gleitreibungskraft & \vec F_\tx H,\ \vec F_\tx{Gl} & \vec F_R & \cref{sec:reibung} \\
 Haft-, Gleit-, Rollreibungskoeffizient & \mu_\tx{H},\ \mu_\tx{G},\ \mu_\tx{Roll} & \mu_0,\ \mu,\ \mu_R & \cref{sec:reibung} \\
-Ausströmgeschwindigkeit (Rakete) & v_\tx{rel} & u & \cref{satz:rakete} \\
+Widerstandsbeiwert & c_w & c_\tx W & \cref{sec:reibung} \\
+Äussere Kraft & \vec F_\text{äussere} & \vec F_\tx{ext} & \cref{satz:impulssatz} \\
 Corioliskraft & \vec F_\tx{Cor} & \vec F_C & \cref{sec:rotierende-bs} \\
+\fsgruppe{Erhaltungsgrössen}
+Kinetische, potentielle Energie & T,\ U\ (\text{Kap.~6: } E_\tx{kin}) & T,\ U \text{ bzw.\ } E_\tx{kin},\ E_\tx{pot} & \cref{sec:ekin} \\
+Gesamtmasse eines Systems & M & m_\tx{tot} & \cref{sec:schwerpunkt} \\
+Ortsvektor des Schwerpunkts & \vec r_S & \vec r_s & \cref{sec:schwerpunkt} \\
+Schwerpunktsystem & S' & SPS' & \cref{sec:sps} \\
+Ausströmgeschwindigkeit (Rakete) & v_\tx{rel} & u & \cref{satz:rakete} \\
 Effektives Potential & V_\tx{eff} & E_p^\tx{eff} & \cref{sec:veff} \\
-\midrule
-Trägheitsmoment & I_A,\ I_S & J_A,\ J_Z & \cref{def:traegheitsmoment} \\
+\fsgruppe{Starre Körper}
+Trägheitsmoment (Achse $A$, Schwerpunktsachse) & I_A,\ I_S & J_A,\ J_Z & \cref{def:traegheitsmoment} \\
 Abstand der Achsen (Steiner) & a & d & \cref{satz:steiner} \\
-\midrule
-Eigenkreisfrequenz & \omega_0 & \omega & \cref{sec:ho} \\
+\fsgruppe{Schwingungen}
+Eigenkreisfrequenz (ungedämpft) & \omega_0 & \omega,\ \omega_0 & \cref{sec:ho} \\
 Amplitude, Phase & A_0,\ \varphi_0 & A,\ \delta & \cref{satz:ho-loesung} \\
 Abklingkonstante & \delta & \rho & \cref{sec:gedaempft} \\
 Kreisfrequenz bei Dämpfung & \omega = \sqrt{\omega_0^2-\delta^2} & \omega = \sqrt{\omega_0^2-\rho^2} & \cref{sec:gedaempft} \\
 Energie-Abklingzeit & \tau_E = 1/(2\delta) & \tau = 1/(2\rho) & \cref{sec:energie-gedaempft} \\
-\bottomrule
-\end{tabular}
-\end{center}
+Stationäre Amplitude, Phase (erzwungen) & A_\tx{os},\ \varphi_0 & C_2,\ \phi & \cref{sec:erzwungen-loesung} \\
+\fsgruppe{Thermodynamik}
+Stoffmenge & \nu & n & \cref{sec:thermo-zustaende} \\
+Spezifische, molare Wärmekapazität & c,\ C_\tx{mol} & c_m,\ c_M & \cref{sec:waermekapazitaet} \\
+Molare Wärmekapazität bei konstantem $V$, $p$ & C_{V,\tx{mol}},\ C_{p,\tx{mol}} & C_{M,V},\ C_{M,p} & \cref{sec:waermezufuhr} \\
+Zugeführte Arbeit, Wärme & W,\ Q & W^{\swarrow},\ Q^{\swarrow} & \cref{sec:erster-hs} \\
+Temperatur des heissen, kalten Reservoirs & T_\tx h,\ T_\tx k & T_W,\ T_K & \cref{sec:kreisprozesse} \\
+Leistungszahl von Wärmepumpe, Kühlschrank & \varepsilon_\tx{WP},\ \varepsilon_\tx{KS} & \eta_W,\ \eta_K & \cref{sec:kreisprozesse} \\
+Multiplizität & \Omega & \mathcal W & \cref{sec:entropie-statistisch} \\
+Spezifische Umwandlungswärme & L & L_m & \cref{sec:entropie-phasenuebergang} \\
+\end{longtable}}
 
-Zu beachten ist insbesondere, dass $\delta$ im Skript die Abklingkonstante
-bezeichnet, in der Formelsammlung dagegen die Phasenverschiebung. In
-\cref{kap:schwingungen} wird die kinetische Energie wie in der Formelsammlung mit
-$E_\tx{kin}$ bezeichnet, weil $T$ dort die Periodendauer ist. Die
-Formelsammlung enthält ausserdem Themen, die im Skript noch nicht oder erst
-teilweise behandelt sind (Fourieranalyse, Teile der Wärmelehre wie der zweite
-Hauptsatz) sowie eine ausführliche Sammlung mathematischer
-Formeln (Trigonometrie, Integrale, Vektoranalysis in krummlinigen
-Koordinaten), die über \cref{anh:mathe} hinausgeht.
+\paragraph{Mehrfach belegte Symbole.}
+Im Skript bezeichnet $\delta$ die Abklingkonstante, in der Formelsammlung
+dagegen die Phase des harmonischen Oszillators. Die Formelsammlung
+verwendet $\vec F_R$ sowohl für die Federkraft als auch für Reibungskräfte;
+das Skript unterscheidet beide. In \cref{kap:schwingungen} wird die
+kinetische Energie wie in der Formelsammlung mit $E_\tx{kin}$ bezeichnet, weil
+$T$ dort die Periodendauer ist.
+
+\paragraph{Zusätzliche Inhalte der Formelsammlung.}
+Die Formelsammlung enthält einige Formeln, die über das Skript hinausgehen,
+etwa das Fourierintegral, die Clausius-Clapeyron-Gleichung und die
+spezifische Gaskonstante $R_S$, sowie eine ausführliche Sammlung
+mathematischer Formeln (Trigonometrie, Rechenregeln, Vektoranalysis in
+krummlinigen Koordinaten), die über \cref{anh:mathe} hinausgeht.

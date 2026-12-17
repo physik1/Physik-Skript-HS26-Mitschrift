@@ -21,7 +21,7 @@ grafiken/abb/                  Python-Bibliothek für Skizzen (Stil, Geometrie)
 grafiken/kapN.py, anhang.py    Skizzen je Kapitel; Aufruf über grafiken/figuren.py
 grafiken/plots.py              Funktionsgraphen mit matplotlib
 kapitel/NN_<thema>.tex         ein File pro Kapitel
-anhang/                        Notation, Anhänge A–D
+anhang/                        Anhänge A–E (E: Notation und Symbole)
 docs/                          Vorschaubild für das README
 .github/workflows/skript.yml   automatischer Build und Releases
 .github/ISSUE_TEMPLATE/        Formulare für Fehlermeldungen und Vorschläge

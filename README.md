@@ -70,7 +70,7 @@ Was das Skript zum Lernen bietet:
 | 5 Starre Körper | Schwerpunkt, Statik, Trägheitsmoment, Satz von Steiner, Kreisel, Rollen |
 | 6 Schwingungen | Harmonischer Oszillator, Pendel, gedämpfte und erzwungene Schwingungen, Resonanz, Schwebung, gekoppelte Oszillatoren |
 | 7 Thermodynamik | Zustände und Prozesse, Temperatur, Wärmekapazität, ideales Gas, kinetische Gastheorie, erster Hauptsatz, Zustandsänderungen idealer Gase, Kreisprozesse, zweiter Hauptsatz, Entropie, Phasenübergänge, reale Gase |
-| Anhang A–D | Mathematische Hilfsmittel (inkl. Mathematik-Crashkurs), Vorlesungsübersicht, Bezeichnungen der Formelsammlung, Lösungen der Verständnisfragen |
+| Anhang A–E | Mathematische Hilfsmittel (inkl. Mathematik-Crashkurs), Vorlesungsübersicht, Bezeichnungen der Formelsammlung, Lösungen der Verständnisfragen, Notation und Symbole |
 
 Alle **28 Vorlesungen** des Semesters sind eingearbeitet.
 
@@ -151,7 +151,7 @@ mitcommittet.
 ```
 main.tex                       Hauptdatei: Titelseite, Reihenfolge der Kapitel, Stand (\date)
 kapitel/NN_<thema>.tex         ein File pro Kapitel (00 = Vorwort)
-anhang/                        Notationsverzeichnis, Anhänge A–D
+anhang/                        Notationsverzeichnis, Anhänge A–E (E: Notation und Symbole)
 praeambel/                     Pakete, Layout, Kästen, Farben, Notationsmakros
 abbildungen/<name>.tex         eine Abbildung pro Datei (bindet das PDF ein)
 abbildungen/pdf/, plots/       fertige Abbildungen als Vektor-PDF
