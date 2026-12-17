@@ -11,7 +11,7 @@ main.tex                       Hauptdatei: Titelseite, Reihenfolge der Kapitel,
 praeambel/pakete.tex           Pakete, Satzspiegel, Kopf- und Fusszeile
 praeambel/umgebungen.tex       Definition, Satz, Axiom, Bemerkung, Beispiel,
                                Herleitung, \experiment{...}, \zentral{...},
-                               kernformel, zusammenfassung, \kapiteluebersicht
+                               kernformel, formeluebersicht, \kapiteluebersicht
 praeambel/farben.tex           Farbcode
 praeambel/notation.tex         verbindliche Makros (\vec, \uv, \dd, \dv, \tx, ...)
 abbildungen/<name>.tex         eine Abbildung pro Datei (nur \includegraphics)
@@ -41,8 +41,9 @@ Physik1_Skript_HS26.pdf        aktuelle Fassung (nach jeder Änderung neu kompil
 4. Neue Symbole im Symbolverzeichnis (`anhang/notationsverzeichnis.tex`) mit
    Bedeutung, SI-Einheit und Abschnitt der Einführung eintragen, neue
    mathematische Werkzeuge im Anhang A.
-5. Die `zusammenfassung` am Kapitelende nachführen und neue Begriffe mit
-   `\index{...}` ins Stichwortverzeichnis aufnehmen.
+5. Am Kapitelende `\rueckblick`, `formeluebersicht` und die
+   Verständnisfragen (Lösungen in `anhang/d_loesungen.tex`) nachführen und
+   neue Begriffe mit `\index{...}` ins Stichwortverzeichnis aufnehmen.
 6. Jede neue Abbildung einzeln und im fertigen PDF auf Überlappungen prüfen.
 
 ## Konventionen
@@ -88,8 +89,10 @@ Physik1_Skript_HS26.pdf        aktuelle Fassung (nach jeder Änderung neu kompil
   gerahmt, Beispiele mit dünnem Balken; Kernresultate mit `\zentral{...}` bzw.
   der Umgebung `kernformel` (mit Gleichungsnummer). Steht eine Kernformel direkt
   am Anfang eines Satzes, vorher `\leavevmode\par` setzen.
-- Jedes Kapitel beginnt mit `\kapiteluebersicht` und endet mit einer
-  `zusammenfassung` (Einträge `\item[Begriff] Formel \zfref{label}`).
+- Jedes Kapitel beginnt mit `\kapiteluebersicht` und endet mit
+  `\rueckblick`, einer `formeluebersicht` (Zeilen
+  `\fu{Name}{Formel}{Gültigkeit}{label}`) und `\verstaendnisfragen`
+  (`\frage{kX-n}{...}`, Lösung `\loesung{kX-n}` in Anhang D).
 - Funktionsgraphen (berechnete Kurven) nicht in pgfplots, sondern in
   `grafiken/plots.py` als eigene Funktion anlegen; Farben aus dem Farbcode
   oben, Achsen mit `physikachsen(...)`, Grösse in Endgrösse (keine
