@@ -165,6 +165,7 @@ LICENSE                        Lizenz für Text und Abbildungen (CC BY-NC-SA 4.0
 LICENSE-CODE                   Lizenz für den Quellcode (MIT)
 KONVENTIONEN.md                verbindliche Schreib- und Satzregeln
 CLAUDE.md                      vollständige Arbeitsregeln (auch für Claude-Sitzungen)
+AGENTS.md                      Kurzfassung und Verweis für andere KI-Agenten (Codex u. a.)
 CONTRIBUTING.md                Anleitung zum Mitarbeiten
 ```
 
