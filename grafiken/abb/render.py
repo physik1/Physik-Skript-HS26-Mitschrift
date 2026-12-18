@@ -296,7 +296,7 @@ class Szene:
             rest = alle[~treffer & ok]
             alpha[rest] = np.clip(a[rest], 0, 1)
             farbe[rest] = np.asarray(self.schattenfarbe, float)
-        # Konturen aus Kennung und Tiefe
+        # Konturen aus Objektnummer und Tiefe
         ident = ident.reshape(H, W)
         tiefe = tiefe.reshape(H, W)
         kante = np.zeros((H, W), bool)

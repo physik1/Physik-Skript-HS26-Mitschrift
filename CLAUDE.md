@@ -53,8 +53,8 @@ Begleitseite https://physik1.github.io (separates Repository
    Auch keine Personennamen aus Folien übernehmen (Assistierende,
    Rekordhalter, Preisträger); historische Namen wie Galilei oder Newton sind
    in Ordnung.
-7. Dateien in `praeambel/` nur gezielt ändern: bestehende Blöcke nicht
-   entfernen, umordnen oder «aufräumen».
+7. Bestehende Definitionen in den Präambel-Dateien (`praeambel/`) nie
+   entfernen, umbenennen, umordnen oder kommentieren; nur gezielt ergänzen.
 
 ## Neue Vorlesung einarbeiten (Checkliste)
 
