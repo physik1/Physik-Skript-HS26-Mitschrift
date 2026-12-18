@@ -12,6 +12,12 @@ Kurz das Wichtigste:
 - Vor jeder Änderung den neusten Stand von `main` holen. Änderungen gehen
   direkt auf `main`; erlaubt die Umgebung nur Pull Requests, einen Pull
   Request gegen `main` öffnen. Nie force-pushen.
+- Pull Requests übernimmt der Workflow `automerge.yml` automatisch: Er
+  kompiliert, legt das neue PDF dazu und führt per Squash in `main`
+  zusammen; Release und Begleitseite folgen von selbst. Ein PDF muss also
+  nicht selbst erzeugt werden. Bei einem Kompilierfehler bleibt der Pull
+  Request offen (Log unter «Checks»). Label `nicht-mergen` verhindert die
+  Übernahme.
 - Vor dem Push kompilieren (`latexmk -pdf main.tex`, warnungsfrei) und das PDF
   prüfen; `Physik1_Skript_HS26.pdf` im Root ersetzen. Der Workflow baut danach
   Release und Begleitseite automatisch.
