@@ -1,0 +1,73 @@
+name: Pull Requests automatisch übernehmen
+
+# Pull Requests aus Branches dieses Repositorys (z. B. von Codex/ChatGPT oder
+# anderen Werkzeugen, die nur Pull Requests erstellen) werden automatisch
+# übernommen, sobald das Skript kompiliert:
+#   1. PR-Branch auschecken und main.tex kompilieren,
+#   2. das neue PDF als Physik1_Skript_HS26.pdf in den PR-Branch committen,
+#   3. den PR per Squash in main übernehmen und den Branch löschen,
+#   4. den Workflow «Skript kompilieren» auf main starten (Release, Website).
+# Nur Personen mit Schreibrecht können Branches in diesem Repository anlegen;
+# Pull Requests aus Forks werden nicht automatisch übernommen.
+# Ausnahme: PRs mit dem Label «nicht-mergen» bleiben offen.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review, labeled, unlabeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: automerge-skript
+  cancel-in-progress: false
+
+jobs:
+  uebernehmen:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == 'main' &&
+      !contains(github.event.pull_request.labels.*.name, 'nicht-mergen')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - name: PR-Branch auschecken
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+
+      - name: Mit dem neusten main zusammenführen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin main
+          git merge --no-edit origin/main || { echo "::error::Konflikt mit main. Bitte den Branch auf den neusten Stand von main bringen."; exit 1; }
+
+      - name: Skript kompilieren (pdfLaTeX, latexmk)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          latexmk_use_pdflatex: true
+
+      - name: PDF in den PR-Branch übernehmen
+        run: |
+          cp main.pdf Physik1_Skript_HS26.pdf
+          git add Physik1_Skript_HS26.pdf
+          if ! git diff --cached --quiet || [ "$(git rev-parse HEAD)" != "${{ github.event.pull_request.head.sha }}" ]; then
+            git diff --cached --quiet || git commit -q -m "PDF neu kompiliert"
+            git push -q origin "HEAD:${{ github.event.pull_request.head.ref }}"
+          fi
+
+      - name: Pull Request übernehmen (Squash)
+        run: |
+          gh pr ready "$PR" --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
+          sleep 3
+          gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --delete-branch
+
+      - name: Release und Website aktualisieren
+        run: gh workflow run skript.yml --repo "$GITHUB_REPOSITORY" --ref main
