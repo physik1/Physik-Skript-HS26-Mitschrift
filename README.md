@@ -164,19 +164,22 @@ Physik1_Skript_HS26.pdf        aktuelle Fassung
 LICENSE                        Lizenz für Text und Abbildungen (CC BY-NC-SA 4.0)
 LICENSE-CODE                   Lizenz für den Quellcode (MIT)
 KONVENTIONEN.md                verbindliche Schreib- und Satzregeln
+CLAUDE.md                      vollständige Arbeitsregeln (auch für Claude-Sitzungen)
 CONTRIBUTING.md                Anleitung zum Mitarbeiten
 ```
 
 ## Weiterarbeiten: neue Vorlesungen einarbeiten
 
-Kurzfassung (Details in [KONVENTIONEN.md](KONVENTIONEN.md) und
-[CONTRIBUTING.md](CONTRIBUTING.md)):
+Kurzfassung (Details in [KONVENTIONEN.md](KONVENTIONEN.md),
+[CONTRIBUTING.md](CONTRIBUTING.md) und [CLAUDE.md](CLAUDE.md), den
+vollständigen Arbeitsregeln für Sitzungen mit Claude):
 
 1. Stoff dem passenden Kapitel und Abschnitt zuordnen; Wiederholungen nicht
    doppelt aufnehmen, Nachträge an der systematisch richtigen Stelle einfügen.
 2. Neue Abbildungen in `grafiken/` anlegen, erzeugen und im PDF prüfen.
-3. Zeile in `anhang/b_vorlesungsuebersicht.tex` ergänzen, Kapitelzusammenfassung,
-   Stichwortverzeichnis und Notationsverzeichnis nachführen.
+3. Zeile in `anhang/b_vorlesungsuebersicht.tex` ergänzen; Rückblick,
+   Formelübersicht, Verständnisfragen (Lösungen in Anhang D),
+   Stichwortverzeichnis und Symbolverzeichnis (Anhang E) nachführen.
 4. Stand in `main.tex` (`\date{Stand: Vorlesung NN (...)}`) und im README
    (Stand-Badge, «Vorlesungen 1 bis NN») nachführen.
 5. Kompilieren (warnungsfrei), `Physik1_Skript_HS26.pdf` ersetzen, auf `main`

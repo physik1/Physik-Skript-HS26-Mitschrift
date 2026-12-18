@@ -109,6 +109,13 @@ Begleitseite https://physik1.github.io (separates Repository
 - Formelabstände: global über `\formelabstaende` (15 pt, kurz 12 pt), in
   Kästen 11 pt; in `kernformel`-Boxen alle vier Display-Skips (auch die
   «short»-Varianten) explizit 3 pt, sonst entsteht Leerraum in der Box.
+- Tabellenbeschriftungen stehen **unter** den Tabellen (`captionsetup` in
+  `pakete.tex`). Keine Aufzählung direkt am Kopf eines Kastens, sonst rutscht
+  der erste Punkt in die Kopfzeile: einen Einleitungssatz davor setzen.
+- Vektoren mit Pfeil (`\vec`); ob künftig fett gesetzt wird, entscheidet die
+  Herausgeberin. Kapitelübersichten am Kapitelanfang bleiben.
+- Anhang B ohne Daten (semesterneutral), Anhang C nach Kapiteln gegliedert.
+- Herleitungen lieber zu ausführlich als zu knapp.
 - Boxen dürfen umbrechen; gegen leere Tabellenköpfe bzw. Boxfragmente
   `\Needspace*` oder gezielt `\pagebreak` verwenden.
 - Titelseite nennt die Vorlesung von Prof. Dr. Daniela Rupp; keine
@@ -225,12 +232,16 @@ anpassen.
 - Bearbeiten: Stelle prüfen, korrigieren, kompilieren, pushen, im Issue kurz
   sachlich antworten und schliessen. Inhaltliche Diskussionen in den GitHub
   Discussions.
+- Meldungen von der Begleitseite enthalten oft markierte Stellen: zitierten
+  Text, Seite und Kapitel aus dem Skript-Viewer und teils einen eingebetteten
+  Bildausschnitt der Seite. Die gedruckte Seitenzahl kann sich seit der
+  Meldung verschoben haben; die Stelle über Text bzw. Abschnitt suchen.
 - Nicht jede Meldung ist richtig: physikalisch prüfen, bei Zweifel nachfragen.
 
 ## Begleitseite physik1.github.io (separates Repository)
 
-Arbeitet eine Sitzung auch im Repository `physik1/physik1.github.io`, gelten
-dort zusätzlich:
+Das Repository `physik1/physik1.github.io` hat eine eigene, ausführliche
+`CLAUDE.md` (Aufbau, Formate, Worker, Forum, Verwaltung). Kurzfassung:
 
 - Statische Seite aus `main` (GitHub Pages). Inhalte in `seiten/*.html`,
   Generator `werkzeuge/bauen.py` (nummeriert Abbildungen, baut
