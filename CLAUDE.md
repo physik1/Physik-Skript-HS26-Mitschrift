@@ -269,6 +269,41 @@ Das Repository `physik1/physik1.github.io` hat eine eigene, ausführliche
 - Vor einer Meldung lokal prüfen (`python3 -m http.server`), bei 1440, 1920
   und 2560 px Breite sowie auf Handybreite.
 
+## Versionsverlauf und Rückgängigmachen
+
+- Jede Änderung ist ein Commit auf `main`. Bei Pull Requests fasst die
+  Squash-Übernahme alles zu **einem** Commit mit dem Titel des Pull Requests
+  zusammen. Titel und Commit-Nachrichten deshalb auf Deutsch und so, dass
+  man später versteht, was geändert wurde.
+- Verlauf ansehen: auf GitHub «Commits» (Startseite des Repositorys) oder
+  der Verlauf einer einzelnen Datei («History»). Da `Physik1_Skript_HS26.pdf`
+  bei jeder Änderung mitkommt, lässt sich das PDF jedes früheren Stands dort
+  herunterladen. Zusätzlich je Vorlesungsstand ein Release.
+- Eine Änderung zurücknehmen:
+  - im übernommenen Pull Request auf **«Revert»** klicken: GitHub erstellt
+    einen Pull Request, der die Änderung rückgängig macht; er wird wie jeder
+    andere automatisch übernommen;
+  - oder dem KI-Agenten auftragen, z. B. «Nimm die Änderung ‹…› vom 18.12.
+    zurück». Der Agent sucht den Commit und verwendet `git revert <commit>`
+    (neuer Commit, der Verlauf bleibt erhalten), nie `git reset` oder
+    force-push.
+- Nichts wird endgültig gelöscht: Jeder frühere Stand bleibt im Verlauf
+  abrufbar.
+
+## Pull Requests und automatische Übernahme
+
+- Werkzeuge, die nur Pull Requests erstellen (z. B. Codex/ChatGPT), oder
+  Sitzungen, die nicht direkt pushen dürfen, öffnen einen Pull Request gegen
+  `main`. Der Workflow `.github/workflows/automerge.yml` übernimmt jeden
+  Pull Request aus einem Branch dieses Repositorys automatisch, sobald der
+  Build gelingt (Squash, Branch wird gelöscht), und stösst danach Release
+  bzw. Veröffentlichung an. Das gilt unabhängig vom Werkzeug (Codex, Claude
+  oder von Hand).
+- Schlägt der Build fehl, bleibt der Pull Request offen; der Fehler steht
+  unter «Checks». Mit dem Label `nicht-mergen` bleibt ein Pull Request
+  bewusst offen (z. B. zum Durchsehen).
+- Pull Requests aus Forks werden nie automatisch übernommen.
+
 ## Was nicht ins Repository gehört
 
 - Mitschriften, Folien, Übungsserien, offizielle Formelsammlung (siehe oben).
