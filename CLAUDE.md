@@ -99,8 +99,26 @@ Begleitseite https://physik1.github.io (separates Repository
 - Allgemeines Gesetz zuerst, Spezialfall als Beispiel.
 - **Keine Achtung-/Fehler-/Warnkästen** (bewusst entfernt, nicht wieder
   einführen).
-- Kernresultate mit `\zentral{…}` bzw. `kernformel`; Definitionen, Sätze und
-  Beispiele in den vorhandenen Umgebungen (`praeambel/umgebungen.tex`).
+- Definitionen, Sätze und Beispiele in den vorhandenen Umgebungen
+  (`praeambel/umgebungen.tex`).
+- **Blaue Kästen (`kernformel`) nach fester Regel.** Gekastet wird genau die
+  *Grundgleichung*, und zwar einmal, an der Stelle ihrer allgemeinen Form:
+  1. Naturgesetze, Axiome und Hauptsätze (Newtonsche Axiome,
+     Gravitationsgesetz, Erhaltungssätze, Drallsatz, Hauptsätze der
+     Thermodynamik, Zustandsgleichungen);
+  2. Definitionen der Grundgrössen, mit denen das weitere Skript rechnet
+     (z. B. $\vec v$, $\vec a$, Arbeit, Schwerpunkt, Trägheitsmoment,
+     Wärmekapazität, Entropie);
+  3. das allgemeine Ergebnis eines Abschnitts, auf das später ohne neue
+     Herleitung zurückgegriffen wird (z. B. Bewegungsgleichung und Lösung
+     jedes Oszillatortyps, Poisson-Gleichungen, Carnot-Wirkungsgrad).
+
+  Nicht gekastet: Spezialfälle und Anwendungen (Wurf, Rakete, Präzession,
+  Einschwingen, irreversible Maschine), Umformungen oder Wiederholungen einer
+  bereits gekasteten Formel, Zwischenschritte, Beispielresultate, Zahlenwerte
+  und reine Textaussagen. Immer `kernformel` mit nummerierter Gleichung;
+  `\zentral{…}` wird nicht mehr verwendet (Definition bleibt bestehen). Jede
+  gekastete Formel erscheint auch in der `formeluebersicht` des Kapitels.
 
 ## Layout (nicht ändern ohne Auftrag)
 

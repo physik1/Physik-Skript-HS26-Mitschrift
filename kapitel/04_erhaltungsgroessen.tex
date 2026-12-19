@@ -89,11 +89,13 @@ $U$ bezeichnet.
 \subsection{Energieerhaltung im abgeschlossenen System}
 
 Für ein abgeschlossenes System gilt
+\begin{kernformel}
 \begin{equation}
   \dv{E_\tx{ges}}{t} = 0
   \qquad\iff\qquad
   \sum_i E_i(t_1) = \sum_i E_i(t_2) .
 \end{equation}
+\end{kernformel}
 Es finden lediglich Umwandlungen zwischen den Energieformen statt.
 
 \begin{beispiel}[Stabhochsprung]
@@ -169,11 +171,13 @@ $\Delta\vec r_{12}$ ist
 \end{equation}
 im allgemeinen Fall (ortsabhängige Kraft, gekrümmter Weg) das
 \emph{Linienintegral}\index{Linienintegral} (Wegintegral)
+\begin{kernformel}
 \begin{equation}
   W_{12} = \int_{\vec r_1}^{\vec r_2}\vec F(\vec r)\cdot\dd\vec r
   = \int_A^B F_\parallel\,\dd s \qquad (\text{\cref{sec:wegintegral}}).
   \label{eq:arbeit}
 \end{equation}
+\end{kernformel}
 Die Einheit ist $\einh{W} = \si{N.m} = \si{J}$.
 \end{definition}
 
@@ -288,10 +292,12 @@ Arbeit? Die Antwort folgt allein aus $\vec F = m\dot{\vec v}$:
 \label{satz:arbeitssatz}
 Die an einem Massenpunkt verrichtete Arbeit ist gleich der Änderung seiner
 kinetischen Energie:
+\begin{kernformel}
 \begin{equation}
   W_{12} = \int_{\vec r_1}^{\vec r_2}\vec F\cdot\dd\vec r
   = \tfrac12 m v_2^2 - \tfrac12 m v_1^2 .
 \end{equation}
+\end{kernformel}
 \end{satz}
 
 \begin{herleitung}
@@ -426,11 +432,13 @@ zu jedem Ort einen eindeutigen Wert $U(\vec r)$.
 \label{satz:gradient}
 Die konservative Kraft ergibt sich aus ihrer Potentialfunktion als negativer
 Gradient (\cref{sec:nabla}):
+\begin{kernformel}
 \begin{equation}
   \vec F(\vec r) = -\grad U(\vec r),
   \qquad
   \grad = \spv{\partial/\partial x}{\partial/\partial y}{\partial/\partial z}.
 \end{equation}
+\end{kernformel}
 \end{satz}
 
 \begin{herleitung}
@@ -766,9 +774,12 @@ $\vec F = \vec F_\tx{K} + \vec F_\tx{NK}$:
 \end{equation*}
 
 \begin{satz}[Energiesatz mit nicht-konservativen Kräften]\index{Energiesatz mit nicht-konservativen Kräften}
-\leavevmode\par\zentral{$\displaystyle
+\leavevmode\par\begin{kernformel}
+\begin{equation}
   \int_{\vec r_1}^{\vec r_2}\vec F_\tx{NK}\cdot\dd\vec r
-  = \Delta T + \Delta U = \Delta E_\tx{mech}$}
+  = \Delta T + \Delta U = \Delta E_\tx{mech} .
+\end{equation}
+\end{kernformel}
 Die Arbeit der nicht-konservativen Kräfte ist gleich der Änderung der
 mechanischen Energie $E_\tx{mech} = T + U$.
 \end{satz}
@@ -870,9 +881,12 @@ welche Körper zum System gehören.
 \begin{satz}[Schwerpunktsatz, Impulssatz]\index{Schwerpunktsatz}\index{Impulssatz}
 \label{satz:impulssatz}
 Für ein System von Massenpunkten gilt
-\zentral{$\displaystyle
+\begin{kernformel}
+\begin{equation}
   \vec F_\tx{res} = \sum\vec F_{\text{äussere}} = M\,\ddot{\vec r}_S
-  = \dot{\vec p}_\tx{ges}$}
+  = \dot{\vec p}_\tx{ges} .
+\end{equation}
+\end{kernformel}
 (Impulssatz für offene Systeme). Wirken keine äusseren Kräfte, so ist
 \begin{equation}
   \dot{\vec p}_\tx{ges} = 0 \iff \vec p_\tx{ges} = \mathrm{const}
@@ -1427,9 +1441,10 @@ $\dd\mu = \dot\mu\,\dd t > 0$ ausstösst,
 \end{equation}
 und bei Abnahme der Masse von $m_0$ auf $m_1$ ändert sich die Geschwindigkeit
 um
-\zentral{$\displaystyle
+\begin{equation}
   \Delta v_\tx{R} = v_\tx{rel}\,\ln\frac{m_0}{m_1},
-  \qquad v_\tx{rel} = \abs{\vec v_\tx{rel}} .$}
+  \qquad v_\tx{rel} = \abs{\vec v_\tx{rel}} .
+\end{equation}
 \end{satz}
 
 \begin{herleitung}
@@ -1991,6 +2006,7 @@ Brahe, ohne Kenntnis der Gravitation. Mit der reduzierten Bewegungsgleichung
 lassen sich alle drei herleiten: das zweite aus der Drehimpulserhaltung, das
 erste aus der Bahngleichung und das dritte aus beiden zusammen.
 
+\Needspace*{16\baselineskip}
 \begin{satz}[Keplersche Gesetze]\index{Keplersche Gesetze}
 \label{satz:kepler}
 Für die Bewegung der Planeten um die Sonne gilt:
@@ -2001,10 +2017,12 @@ Für die Bewegung der Planeten um die Sonne gilt:
         Zeiten gleiche Flächen.
   \item Das Verhältnis aus dem Quadrat der Umlaufzeit und der dritten Potenz
         der grossen Halbachse ist für alle Planeten gleich:
+        \begin{kernformel}
         \begin{equation}
           \frac{T^2}{a^3} = \frac{4\pi^2}{G\,(m_1+m_2)}
           \approx \frac{4\pi^2}{G\,M_\odot} .
         \end{equation}
+        \end{kernformel}
 \end{enumerate}
 \end{satz}
 

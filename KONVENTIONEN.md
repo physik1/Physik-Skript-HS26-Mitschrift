@@ -86,8 +86,9 @@ Physik1_Skript_HS26.pdf        aktuelle Fassung (nach jeder Änderung neu kompil
   Geschwindigkeit grün, Beschleunigung orange, Kraft rot, Drehgrössen violett,
   Energie türkis, Hilfslinien grau.
 - Gliederung im Satz: Definitionen und Axiome mit blauem Balken, Sätze grau
-  gerahmt, Beispiele mit dünnem Balken; Kernresultate mit `\zentral{...}` bzw.
-  der Umgebung `kernformel` (mit Gleichungsnummer). Steht eine Kernformel direkt
+  gerahmt, Beispiele mit dünnem Balken; Grundgleichungen in der Umgebung
+  `kernformel` (mit Gleichungsnummer), ausgewählt nach der Regel in
+  `CLAUDE.md` (Abschnitt «Stil und Didaktik»). Steht eine Kernformel direkt
   am Anfang eines Satzes, vorher `\leavevmode\par` setzen.
 - Jedes Kapitel beginnt mit `\kapiteluebersicht` und endet mit
   `\rueckblick`, einer `formeluebersicht` (Zeilen

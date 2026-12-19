@@ -246,11 +246,13 @@ einem \emph{Zeitpunkt} gehört.
 \begin{definition}[Momentangeschwindigkeit]\index{Momentangeschwindigkeit}
 Die \emph{(Momentan-)Geschwindigkeit} ist die infinitesimale Verschiebung pro
 infinitesimalem Zeitintervall:
+\begin{kernformel}
 \begin{equation}
   \vec v(t) = \lim_{\Delta t\to0}\frac{\Delta\vec r}{\Delta t}
   = \dv{\vec r}{t} = \dot{\vec r}(t)
   = \spv{\dot x(t)}{\dot y(t)}{\dot z(t)} .
 \end{equation}
+\end{kernformel}
 Die Ableitung erfolgt komponentenweise. $\vec v$ ist stets tangential zur
 Bahnkurve, und es gilt $\abs{\vec v} = \dv{s}{t}$.
 \end{definition}
@@ -289,11 +291,13 @@ dann die gesamte Bewegung bestimmt.
 
 \begin{definition}[Beschleunigung]\index{Beschleunigung}
 Die \emph{Beschleunigung} ist die zeitliche Änderung der Geschwindigkeit:
+\begin{kernformel}
 \begin{equation}
   \vec a(t) = \lim_{\Delta t\to0}\frac{\vec v(t+\Delta t)-\vec v(t)}{\Delta t}
   = \dv{\vec v}{t} = \dot{\vec v}(t) = \ddot{\vec r}(t) = \ddv{\vec r}{t}
   = \spv{\ddot x(t)}{\ddot y(t)}{\ddot z(t)} .
 \end{equation}
+\end{kernformel}
 \end{definition}
 
 \begin{figure}[htbp]
@@ -390,11 +394,13 @@ alle Körper ohne Luftreibung dieselbe konstante Beschleunigung $g$ nach unten
 \label{satz:gleichm-beschl}
 Aus $\ddot z(t) = a_0 = \mathrm{const}$ mit den Anfangsbedingungen
 $\dot z(0) = v_0$ und $z(0) = z_0$ folgt
+\begin{kernformel}
 \begin{align}
   v_z(t) &= v_0 + a_0\,t, \\
   z(t)   &= z_0 + v_0\,t + \tfrac12 a_0\,t^2 .
   \label{eq:gleichm-beschl}
 \end{align}
+\end{kernformel}
 \end{satz}
 
 \begin{herleitung}
@@ -909,8 +915,11 @@ ihre Richtung (Tangential- und Zentripetalbeschleunigung,
 
 Für die gleichförmige Kreisbewegung ($\dot\varphi = \omega_0$,
 $\ddot\varphi = 0$) folgt
-\zentral{$\displaystyle
-  \vec v = \omega_0 R\,\uv\varphi, \qquad \vec a = -\omega_0^2 R\,\uv r .$}
+\begin{kernformel}
+\begin{equation}
+  \vec v = \omega_0 R\,\uv\varphi, \qquad \vec a = -\omega_0^2 R\,\uv r .
+\end{equation}
+\end{kernformel}
 
 \experiment{Messung der Kreisbeschleunigung.}
 
@@ -1223,9 +1232,11 @@ Diese Beobachtung gilt allgemein.
 Dreht sich ein Koordinatensystem mit den Basisvektoren $\uv e_1,\uv e_2,\uv e_3$
 mit der momentanen Winkelgeschwindigkeit $\vec\omega$ (momentane Drehachse
 $\uv\omega$), so gilt
+\begin{kernformel}
 \begin{equation}
   \dot{\uv e}_i = \vec\omega\times\uv e_i, \qquad i = 1,2,3 .
 \end{equation}
+\end{kernformel}
 \end{satz}
 
 \begin{herleitung}

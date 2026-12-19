@@ -120,8 +120,12 @@ langsamer. Einheit: $\sqrt{(\si{N/m})/\si{kg}} = \si{1/s}$.
 \end{beispiel}
 
 Damit lautet die Bewegungsgleichung des harmonischen Oszillators ohne Dämpfung
-\zentral{$\displaystyle \ddot x + \omega_0^2\,x = 0,\qquad
-  \omega_0 = \sqrt{\frac Dm}$}
+\begin{kernformel}
+\begin{equation}
+  \ddot x + \omega_0^2\,x = 0,\qquad
+  \omega_0 = \sqrt{\frac Dm} .
+\end{equation}
+\end{kernformel}
 Die \emph{Eigenkreisfrequenz}\index{Eigenkreisfrequenz} $\omega_0$ ist eine Eigenschaft des Oszillators
 allein; sie hängt nicht von der Amplitude ab. Die Periode und die
 Frequenz sind
@@ -365,9 +369,11 @@ Kraft
 \end{equation}
 ist proportional zur Auslenkung wie beim Hookeschen Gesetz, mit
 $D = U''(x_\tx{G})$. Die Eigenkreisfrequenz ist also
+\begin{kernformel}
 \begin{equation}
   \omega_0 = \sqrt{\frac{U''(x_\tx G)}{m}} :
 \end{equation}
+\end{kernformel}
 Sie misst die Krümmung des Potentials im Minimum.
 
 \paragraph{Gültigkeit.}
@@ -398,8 +404,8 @@ Symmetriegründen ($U$ ist gerade in $\varphi$), und die erste Korrektur ist
 von vierter Ordnung; deshalb ist die Kleinwinkelnäherung so gut.
 \end{beispiel}
 
-\zentral{Der harmonische Oszillator ist die universelle Näherung für kleine
-Schwingungen um eine stabile Gleichgewichtslage.}
+Der harmonische Oszillator ist damit die universelle Näherung für kleine
+Schwingungen um eine stabile Gleichgewichtslage.
 
 \begin{figure}[htbp]
 \centering
@@ -419,10 +425,12 @@ Anfangsgeschwindigkeit festgelegt werden. Gesucht ist ihre explizite Form.
 \label{satz:ho-loesung}
 Die allgemeine Lösung von $\ddot x + \omega_0^2x = 0$ mit den
 Anfangsbedingungen $x(0) = x_0$, $\dot x(0) = v_0$ ist
+\begin{kernformel}
 \begin{equation}
   x(t) = x_0\cos(\omega_0t) + \frac{v_0}{\omega_0}\sin(\omega_0t)
        = A_0\sin(\omega_0t + \varphi_0) .
 \end{equation}
+\end{kernformel}
 Dabei ist $A_0$ die maximale Amplitude und $\varphi_0$ die Phasenlage; die
 Anfangsauslenkung $x_0$ ist im Allgemeinen nicht gleich $A_0$.
 \end{satz}
@@ -539,7 +547,9 @@ und wegen $\sin^2+\cos^2 = 1$
   = \tfrac12E ,
 \end{equation*}
 gilt
-\zentral{$\displaystyle \mittel{E_\tx{kin}} = \mittel U = \tfrac12E$}
+\begin{equation}
+  \mittel{E_\tx{kin}} = \mittel U = \tfrac12E .
+\end{equation}
 
 \begin{figure}[htbp]
 \centering
@@ -592,11 +602,13 @@ Geschwindigkeit, und $b$ ist ein Reibungskoeffizient. Der Kräfteansatz lautet
 \end{equation*}
 wieder eine lineare Differentialgleichung zweiter Ordnung. Mit den Abkürzungen
 $\delta = b/(2m)$ und $\omega_0^2 = D/m$ wird daraus
+\begin{kernformel}
 \begin{equation}
   \ddot x + 2\delta\,\dot x + \omega_0^2\,x = 0,\qquad
   \delta = \frac{b}{2m},\quad \omega_0 = \sqrt{\frac Dm} .
   \label{eq:gedaempft}
 \end{equation}
+\end{kernformel}
 Die Grösse $\delta$ heisst \emph{Abklingkonstante}\index{Abklingkonstante}
 (in der Vorlesung auch \enquote{Dämpfungsgrad}).
 
@@ -702,7 +714,11 @@ $\tilde A_2 = \frac A2e^{-i\varphi_0}$ mit $A,\varphi_0\in\mathbb R$, folgt
 Die Schwingung ist also der Realteil eines rotierenden komplexen Zeigers,
 dessen Länge exponentiell abnimmt. Die Anfangsbedingungen legen $A = A_0$ und
 $C = \varphi_0$ fest; für $\varphi_0 = 0$ ist $A_0 = x_0$:
-\zentral{$\displaystyle x(t) = A_0\,e^{-\delta t}\cos(\omega t + \varphi_0)$}
+\begin{kernformel}
+\begin{equation}
+  x(t) = A_0\,e^{-\delta t}\cos(\omega t + \varphi_0) .
+\end{equation}
+\end{kernformel}
 Die Amplitude fällt in der Zeit $\tau_A = 1/\delta$ auf $1/e$ ab
 (\cref{fig:schwingfall}).
 
@@ -973,10 +989,12 @@ Physikalisch relevant ist nur die Phasendifferenz zwischen Antrieb und
 Schwingung; wir dürfen daher ohne Beschränkung der Allgemeinheit $\Phi_0 = 0$
 setzen. Mit $\delta = b/(2m)$ und $\omega_0^2 = D/m$ wie in \cref{eq:gedaempft}
 wird daraus die inhomogene lineare DGL
+\begin{kernformel}
 \begin{equation}
   \ddot x + 2\delta\,\dot x + \omega_0^2\,x = \frac{F_0}{m}\cos(\Omega t) .
   \label{eq:erzwungen}
 \end{equation}
+\end{kernformel}
 \schritt{Lösungsstruktur}Ihre allgemeine Lösung ist die allgemeine Lösung der homogenen DGL plus eine
 partikuläre Lösung (\cref{sec:lineare-dgl}),
 \begin{equation*}
@@ -1041,11 +1059,13 @@ ab:
         Erweitern: Der Betrag eines Quotienten ist der Quotient der Beträge,
         und $\abs{a+ib} = \sqrt{a^2+b^2}$ mit $a = \omega_0^2-\Omega^2$,
         $b = 2\delta\Omega$. Also
+        \begin{kernformel}
         \begin{equation}
           A_\tx{os}(\Omega) = \frac{F_0}{m}\,
           \frac{1}{\sqrt{(\omega_0^2-\Omega^2)^2 + 4\delta^2\Omega^2}} .
           \label{eq:amplitude-erzwungen}
         \end{equation}
+        \end{kernformel}
   \item Da $F_0$, $m$, $\delta$ und $\Omega$ positiv sind, ist der
         Imaginärteil $-2\delta\Omega\,F_0/m\,/(\dots)$ negativ, also
         $\sin\varphi_0<0$: Die Phase liegt zwischen $-\pi$ und $0$ (oder,
@@ -1418,7 +1438,6 @@ der Zeit $t\approx2\omega_0/\delta^2$ merklich auseinander; diese Zeit ist
 um den Faktor $2\omega_0/\delta = 4Q$ länger als die Abklingzeit $1/\delta$.
 Solange die homogene Lösung nicht abgeklungen ist, dürfen wir also
 $\omega$ durch $\omega_0$ ersetzen und $\sin(\omega_0t)$ ausklammern:
-\begin{kernformel}
 \begin{equation}
   x(t) = A(t)\sin(\omega_0t),
   \qquad
@@ -1426,7 +1445,6 @@ $\omega$ durch $\omega_0$ ersetzen und $\sin(\omega_0t)$ ausklammern:
        = \frac{F_0}{2m\delta\omega_0}\bigl(1 - e^{-\delta t}\bigr) .
   \label{eq:einschwingen}
 \end{equation}
-\end{kernformel}
 Der Oszillator schwingt vom ersten Augenblick an mit der Antriebsfrequenz;
 nur seine Amplitude $A(t)$ ändert sich, und zwar auf der Zeitskala $1/\delta$
 (\cref{fig:einschwingen}).
@@ -1620,12 +1638,14 @@ $u = \frac{\alpha+\beta}2$, $v = \frac{\alpha-\beta}2$ (Summe der beiden
 Vorzeichenfälle).
 
 \schritt{Rechnung}Damit wird
+\begin{kernformel}
 \begin{equation}
   x(t) = A\bigl(\cos\omega_1t + \cos\omega_2t\bigr)
   = \underbrace{2A\cos\Bigl(\frac{\omega_1-\omega_2}2\,t\Bigr)}_{A(t)}
     \cos\Bigl(\frac{\omega_1+\omega_2}2\,t\Bigr) .
   \label{eq:schwebung}
 \end{equation}
+\end{kernformel}
 \schritt{Deutung}Mathematisch ist das eine exakte Umformung. Physikalisch
 aufschlussreich wird sie, wenn die Frequenzen nahe beieinander liegen,
 $\abs{\omega_1-\omega_2}\ll\omega_1+\omega_2$. Dann schwingt $x$ schnell mit

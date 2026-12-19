@@ -41,10 +41,13 @@ besteht aus kontinuierlich verteilter Masse; die Summe über die Massenpunkte
 wird zum Integral über die Massenelemente $\dd m = \rho\,\dd V$.
 
 \begin{definition}[Schwerpunkt eines starren Körpers]\index{Schwerpunkt eines starren Körpers}
+Der Schwerpunkt eines Körpers der Masse $M$ und des Volumens $V$ ist
+\begin{kernformel}
 \begin{equation}
   \vec r_S = \frac1M\int\vec r\,\dd m
   \;\overset{\rho\,=\,\mathrm{const}}{\vphantom{\big|}=}\; \frac1V\int\vec r\,\dd V .
 \end{equation}
+\end{kernformel}
 \end{definition}
 
 Bezüglich des Schwerpunkts gilt $\int\vec r\,'\,\dd m = 0$ mit
@@ -121,9 +124,11 @@ entgegengesetzt gleiche Kräfte auf verschiedenen Wirkungslinien drehen ihn
 \begin{satz}[Gleichgewichtsbedingungen]\index{Gleichgewichtsbedingungen}
 \label{satz:statik}
 Ein starrer Körper ist genau dann im \emph{statischen Gleichgewicht}\index{Gleichgewicht!statisches}, wenn
+\begin{kernformel}
 \begin{equation}
   \sum_i\vec F_i = 0 \qquad\text{und}\qquad \sum_i\vec M_i = 0 .
 \end{equation}
+\end{kernformel}
 \end{satz}
 
 Die erste Bedingung bedeutet nach dem Schwerpunktsatz (\cref{satz:impulssatz}),
@@ -642,10 +647,12 @@ kontinuierlich
 \begin{definition}[Trägheitsmoment]\index{Trägheitsmoment}
 \label{def:traegheitsmoment}
 Das \emph{Trägheitsmoment} eines Körpers bezüglich der Achse $A$ ist
+\begin{kernformel}
 \begin{equation}
   I_A = \sum_i m_i\,r_{i\perp}^2 = \int r_\perp^2\,\dd m
   = \int\rho\,r_\perp^2\,\dd V ,
 \end{equation}
+\end{kernformel}
 wobei $r_\perp$ der Abstand von der Drehachse ist. Es hängt von der Wahl der
 Achse ab.
 \end{definition}
@@ -674,9 +681,11 @@ Bei reiner Rotation um die Achse $A$ ist
   T_\tx{rot} = \tfrac12\int\omega^2r_\perp^2\,\dd m = \tfrac12 I_A\,\omega^2 .
 \end{equation}
 Allgemein gilt
+\begin{kernformel}
 \begin{equation}
   T = \tfrac12 M v_S^2 + \tfrac12 I_S\,\omega^2
 \end{equation}
+\end{kernformel}
 mit dem Trägheitsmoment $I_S$ bezüglich der Achse durch den Schwerpunkt.
 \end{satz}
 
@@ -711,7 +720,11 @@ die folgende Bemerkung)
   = I_z\,\dot\varphi\,\uv z .
 \end{equation}
 Der Drallsatz wird damit zu
-\zentral{$\displaystyle M_z = \dot L_z = I_z\,\ddot\varphi = I_z\,\alpha$}
+\begin{kernformel}
+\begin{equation}
+  M_z = \dot L_z = I_z\,\ddot\varphi = I_z\,\alpha .
+\end{equation}
+\end{kernformel}
 in Analogie zu $F_x = m\ddot x$ (\cref{sec:analogie}).
 
 \begin{bemerkung}
@@ -1145,6 +1158,7 @@ $\uv\omega$ festgehalten wird, läuft $\vec L$ mit dem Körper um und ist nicht
 konstant; die Lager müssen das Drehmoment $\vec M = \dot{\vec L}$ aufbringen.
 Allgemein hängen $\vec L$ und $\vec\omega$ über den \emph{Trägheitstensor}\index{Trägheitstensor}
 zusammen, eine symmetrische $3\times3$-Matrix:
+\begin{kernformel}
 \begin{equation}
   \vec L = \mathsf I\,\vec\omega,\qquad
   \mathsf I = \begin{pmatrix} I_{xx}&I_{xy}&I_{xz}\\ I_{yx}&I_{yy}&I_{yz}\\
@@ -1152,6 +1166,7 @@ zusammen, eine symmetrische $3\times3$-Matrix:
   \;\xrightarrow{\text{Hauptachsen}}\;
   \begin{pmatrix} I_1&0&0\\0&I_2&0\\0&0&I_3\end{pmatrix} .
 \end{equation}
+\end{kernformel}
 Die Hauptträgheitsachsen sind die Eigenvektoren von $\mathsf I$. Dass es stets
 drei aufeinander senkrechte gibt, ist der Spektralsatz für symmetrische
 Matrizen (\cref{sec:matrizen}). Im Hauptachsensystem ist
@@ -1292,10 +1307,12 @@ abgerollten Bogenlänge ist:
   \abs{\Delta\vec r_S} = \Delta x_S = \Delta s = R\,\Delta\varphi .
 \end{equation*}
 Daraus folgt
+\begin{kernformel}
 \begin{equation}
   v_S = \dv{s}{t} = R\,\dv{\varphi}{t} = \omega R ,
   \qquad a_S = \dot v_S = \alpha R .
 \end{equation}
+\end{kernformel}
 Der Kontaktpunkt ist dann momentan in Ruhe, der oberste Punkt bewegt sich mit
 $2v_S$.
 \end{satz}

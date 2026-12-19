@@ -257,10 +257,12 @@ mikroskopischen Freiheitsgrade verteilt wird.
 \label{def:waermekapazitaet}
 Erhöht die zugeführte Wärme $\Delta Q$ die Temperatur eines Körpers von $T_a$
 auf $T_e$, so ist seine \emph{Wärmekapazität}
+\begin{kernformel}
 \begin{equation}
   C = \frac{\Delta Q}{T_e - T_a} = \frac{\Delta Q}{\Delta T},
   \qquad \einh C = \si{J/K}.
 \end{equation}
+\end{kernformel}
 Bezogen auf die Masse bzw.\ die Stoffmenge erhält man die stoffspezifischen
 Grössen
 \begin{equation}
@@ -530,9 +532,11 @@ Ergebnis als Postulat übernommen.
 Im thermischen Gleichgewicht verteilt sich die innere Energie gleichmässig
 auf alle verfügbaren Freiheitsgrade. Auf jeden Freiheitsgrad, der
 quadratisch in die Energie eingeht, entfällt im Mittel
+\begin{kernformel}
 \begin{equation}
   \mittel\varepsilon = \tfrac12k_\tx BT .
 \end{equation}
+\end{kernformel}
 \end{satz}
 
 Daraus folgen die innere Energie und mit $C_V = \dd U/\dd T$ (bei
@@ -661,12 +665,10 @@ $p\,\Delta V = p\,A\,\Delta h$.}
 
 \begin{satz}[Erster Hauptsatz mit Volumenarbeit]
 Ist Volumenarbeit die einzige Form von Arbeit, so lautet der erste Hauptsatz
-\begin{kernformel}
 \begin{equation}
   \dd U = \delta Q - p\,\dd V .
   \label{eq:erster-hs-volumen}
 \end{equation}
-\end{kernformel}
 \end{satz}
 
 Mit \cref{eq:erster-hs-volumen} lassen sich nun alle Zustandsänderungen des
@@ -1558,10 +1560,12 @@ Die folgenden Aussagen sind gleichwertig:
   \item[(Ca)] \emph{Carnot}: Keine Wärmekraftmaschine zwischen zwei
         Reservoirs hat einen grösseren Wirkungsgrad als die reversible
         Carnot-Maschine,
+        \begin{kernformel}
         \begin{equation}
           \eta_\tx{WKM}\le\eta_\tx C = 1 - \frac{T_\tx k}{T_\tx h} ,
           \label{eq:carnot-grenze}
         \end{equation}
+        \end{kernformel}
         mit Gleichheit genau für reversible Maschinen.
 \end{enumerate}
 \end{satz}
@@ -2057,13 +2061,11 @@ $\Delta S = Q/T$:
 \schritt{Umformung}Multiplikation von
 $Q_\tx{ab}/T_\tx k\ge Q_\tx{zu}/T_\tx h$ mit $T_\tx k/Q_\tx{zu}>0$ gibt
 $Q_\tx{ab}/Q_\tx{zu}\ge T_\tx k/T_\tx h$, und damit
-\begin{kernformel}
 \begin{equation}
   \eta_\tx{WKM} = 1 - \frac{Q_\tx{ab}}{Q_\tx{zu}}
   \le 1 - \frac{T_\tx k}{T_\tx h} = \eta_\tx C .
   \label{eq:eta-max}
 \end{equation}
-\end{kernformel}
 \schritt{Deutung}
 \begin{itemize}
   \item Es gibt einen maximalen Wirkungsgrad für \emph{jede}
@@ -2183,13 +2185,11 @@ Mit der Abwärme muss nicht nur die aufgenommene, sondern auch die erzeugte
 Entropie das Arbeitsmittel verlassen.
 
 \schritt{Wirkungsgrad}Eingesetzt in $\eta = W/Q_\tx{zu} = 1 - Q_\tx{ab}/Q_\tx{zu}$:
-\begin{kernformel}
 \begin{equation}
   \eta = 1 - \frac{T_\tx k}{T_\tx h} - \frac{T_\tx k\,\Delta S_\tx{produziert}}{Q_\tx{zu}}
        = \eta_\tx C - \frac{T_\tx k\,\Delta S_\tx{produziert}}{Q_\tx{zu}} .
   \label{eq:eta-irreversibel}
 \end{equation}
-\end{kernformel}
 
 \schritt{Deutung}
 \begin{itemize}
@@ -2584,12 +2584,10 @@ verschwindet:
 \schritt{Kinetische Energie}Die Anziehung ändert die Verteilung der
 Geschwindigkeiten nicht; der Gleichverteilungssatz gibt weiterhin
 $\frac f2\nu RT$. Zusammen:
-\begin{kernformel}
 \begin{equation}
   U(T,V) = \frac f2\,\nu RT - \frac{a\nu^2}{V} .
   \label{eq:vdw-energie}
 \end{equation}
-\end{kernformel}
 \schritt{Deutung}
 \begin{itemize}
   \item Das Kovolumen $b$ kommt in $U$ nicht vor: Es beschränkt den Raum,
