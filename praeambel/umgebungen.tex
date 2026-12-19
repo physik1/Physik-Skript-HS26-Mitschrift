@@ -89,11 +89,14 @@
 \newtcolorbox{kernformel}{enhanced,colback=fZentral!6,colframe=fZentral!75,
   boxrule=0.8pt,arc=1.5pt,width=0.9\linewidth,center,
   before skip=0.6\baselineskip,after skip=0.6\baselineskip,
-  top=0pt,bottom=2pt,left=4pt,right=4pt,
-  % Formel bündig in der Box: alle vier Display-Abstände explizit klein,
-  % sonst greift nach der leeren Startzeile der (grosse) Short-Skip
-  before upper={\abovedisplayskip=3pt\abovedisplayshortskip=3pt%
-    \belowdisplayskip=3pt\belowdisplayshortskip=3pt}}
+  top=0pt,bottom=0pt,left=4pt,right=4pt,
+  % Formel vertikal zentriert: alle vier Display-Abstände gleich klein
+  % (sonst greift nach der leeren Startzeile der grosse Short-Skip), und
+  % kein Zeilenabstand-Leim (1,5-zeilig) zwischen leerer Startzeile und
+  % Formel, der die Formel sonst nach unten schiebt
+  before upper={\abovedisplayskip=5pt\abovedisplayshortskip=5pt%
+    \belowdisplayskip=5pt\belowdisplayshortskip=5pt%
+    \baselineskip=0pt\lineskip=0pt\lineskiplimit=0pt}}
 
 % Rückblick am Ende eines Kapitels (Fliesstext: Kernaussagen, Zusammenhänge)
 \newcommand{\rueckblick}{%
