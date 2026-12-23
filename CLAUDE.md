@@ -233,7 +233,8 @@ anpassen.
   bewusst ein `\pagebreak`.
 - Steht eine Kernformel direkt am Anfang eines Satzes, vorher `\leavevmode\par`.
 - `werkzeuge/gliederung.py` (Gliederung als JSON für das Rückmeldeformular)
-  und `werkzeuge/kapitel_pdf.py` (Kapitel-PDFs mit angehängten Lösungen)
+  und `werkzeuge/kapitel_pdf.py` (Inhaltsverzeichnis,
+  Kapitel-PDFs mit angehängten Lösungen, Anhang-PDFs)
   laufen im Workflow; neue Kapitel brauchen dort nichts Zusätzliches.
 - Cloud-Sitzungen können Repository-Einstellungen, Secrets, Releases und
   Actions nicht direkt ändern; das erledigt eine Person mit Owner-Rechten auf

@@ -200,7 +200,7 @@ Bei jedem Push auf `main` läuft der Workflow
    Gibt es das Release `stand-vlNN` noch nicht, wird es mit dem PDF erstellt;
    sonst wird das PDF des bestehenden Releases durch die korrigierte Fassung
    ersetzt.
-4. Das PDF, ein Titelseitenbild und die Kapitel-PDFs werden auf die Website
+4. Das PDF, ein Titelseitenbild und die PDFs der Kapitel und Anhänge werden auf die Website
    [physik1.github.io](https://physik1.github.io/skript/) kopiert (braucht das
    Secret `WEBSITE_TOKEN`; fehlt es, wird dieser Schritt übersprungen).
 

@@ -80,6 +80,12 @@
 \input{kapitel/07_thermodynamik}
 
 \appendix
+% Verweise in den Anhang heissen «Anhang A.3» statt «Abschnitt A.3». Ausdrücklich
+% gesetzt, weil neuere TeX-Live-Versionen dies nicht mehr von selbst erkennen.
+\crefalias{chapter}{appendix}
+\crefalias{section}{appendix}
+\crefalias{subsection}{appendix}
+\crefalias{subsubsection}{appendix}
 \input{anhang/a_mathematische_hilfsmittel}
 \input{anhang/b_vorlesungsuebersicht}
 \input{anhang/c_formelsammlung}

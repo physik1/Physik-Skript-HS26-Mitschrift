@@ -10,7 +10,7 @@ name: Skript kompilieren
 #      PDF durch die neue Fassung ersetzt,
 #   4. das PDF auf die Website physik1.github.io kopieren (Ordner skript/,
 #      mit Titelseitenbild, stand.json, gliederung.json für das
-#      Rückmeldeformular und den Kapitel-PDFs in skript/kapitel/). Dafür braucht es das Secret
+#      Rückmeldeformular und den PDFs der Kapitel und Anhänge in skript/kapitel/). Dafür braucht es das Secret
 #      WEBSITE_TOKEN (klassischer Token mit Scope public_repo); fehlt es,
 #      wird dieser Schritt übersprungen.
 # Bei Pull Requests wird nur kompiliert (Prüfung, ob das Skript baut); Release
